@@ -1,0 +1,13 @@
+{
+  "0": "Quản trị dự án và phạm vi Phase 0",
+  "1": "Tiểu luận và kho prompt",
+  "2": "Metric đánh giá và quyết định",
+  "3": "Nhật ký lỗi và kiểm thử",
+  "4": "Backend FastAPI /health",
+  "5": "Pipeline thị giác máy tính",
+  "6": "Phối hợp AI và nhiệm vụ",
+  "7": "Script kiểm tra môi trường",
+  "8": "Phụ thuộc và môi trường Python",
+  "9": "Package app Phase 0",
+  "10": "Package backend"
+}

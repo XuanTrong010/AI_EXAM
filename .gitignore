@@ -1,0 +1,61 @@
+# Python và môi trường cục bộ
+.venv/
+venv/
+.tools/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+# JavaScript và bản dựng
+node_modules/
+dist/
+build/
+.next/
+coverage/
+# Bí mật, cấu hình và dữ liệu cá nhân
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets/
+.aws/
+# Dữ liệu và trọng số: chỉ lưu tài liệu hướng dẫn
+datasets/*
+!datasets/README.md
+!datasets/.gitkeep
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.task
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+*.db
+*.sqlite
+*.sqlite3
+uploads/
+recordings/
+exports/
+# Thiết lập cá nhân Obsidian / IDE
+.obsidian/
+.trash/
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log
+# Graphify Knowledge Graph: chỉ commit đầu ra dùng chung, bỏ cache cục bộ
+graphify-out/*
+!graphify-out/graph.json
+!graphify-out/GRAPH_REPORT.md
+!graphify-out/graph.html
+!graphify-out/manifest.json
+!graphify-out/.graphify_labels.json

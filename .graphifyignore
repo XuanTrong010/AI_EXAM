@@ -1,0 +1,100 @@
+# .graphifyignore — phạm vi Knowledge Graph của Graphify
+# Cú pháp giống .gitignore. Graphify đọc .gitignore trước, .graphifyignore sau,
+# nên file này chỉ có thể LOẠI TRỪ THÊM (không thể đưa lại thứ .gitignore đã bỏ).
+# Mục tiêu: chỉ index mã nguồn và tài liệu kỹ thuật của dự án.
+
+# --- Môi trường ảo và toolchain cục bộ ---
+.venv/
+venv/
+env/
+.tools/
+node_modules/
+site-packages/
+
+# --- Cache, build, artefact tạm ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+.next/
+coverage/
+.cache/
+.git/
+graphify-out/
+
+# --- Bí mật và thông tin xác thực ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.keystore
+*.jks
+credentials*.json
+client_secret*.json
+service-account*.json
+token*.json
+secrets/
+.aws/
+.ssh/
+*.secrets.yaml
+
+# --- Video, media nặng và trọng số mô hình ---
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+*.flv
+*.wmv
+*.m4v
+*.mp3
+*.wav
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.task
+*.safetensors
+*.h5
+*.pb
+*.bin
+
+# --- Dữ liệu cá nhân của thí sinh (PII) và dữ liệu thô ---
+datasets/
+uploads/
+recordings/
+exports/
+submissions/
+candidates/
+students/
+proctoring/
+evidence_media/
+faces/
+*_pii.*
+*personal_data*
+*.db
+*.sqlite
+*.sqlite3
+*.csv
+*.parquet
+*.xlsx
+
+# --- Thiết lập cá nhân Obsidian / IDE ---
+docs/.obsidian/
+.obsidian/
+.trash/
+.vscode/
+.idea/
+*.log
+Thumbs.db
+Desktop.ini
+.DS_Store
