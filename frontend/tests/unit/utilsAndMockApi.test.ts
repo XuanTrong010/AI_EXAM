@@ -31,19 +31,21 @@ describe('Tiện ích định dạng và xuất CSV', () => {
   });
 });
 
-describe('MockApiService', () => {
-  it('tạo phiên mới, cập nhật và dừng phiên đúng luồng', async () => {
+describe('MockApiService (đồng bộ schema Backend 0.4.0)', () => {
+  it('tạo phiên created, bắt đầu running, cập nhật và dừng completed đúng luồng', async () => {
     const api = new MockApiService({ delayMs: 0 });
     const created = await api.createSession({
       name: 'Phiên kiểm thử tự động',
-      videoSource: 'synthetic://unit-test.demo',
-      modelName: 'yolov8n-sim-demo',
+      videoSource: 'synthetic_demo_front.avi',
+      sourceType: 'video',
+      modelName: 'combined',
       computeDevice: 'cpu',
       notes: 'Ghi chú kiểm thử',
       consentConfirmed: true,
     });
 
-    expect(created.status).toBe('active');
+    expect(created.status).toBe('created');
+    expect(created.startedAt).toBeNull();
     expect(created.isMock).toBe(true);
 
     const updated = await api.updateSession(created.sessionId, {
@@ -52,8 +54,12 @@ describe('MockApiService', () => {
     });
     expect(updated.name).toBe('Phiên đã đổi tên');
 
+    const started = await api.startSession(created.sessionId, { activateWebcam: false });
+    expect(started.status).toBe('running');
+    expect(started.startedAt).not.toBeNull();
+
     const stopped = await api.stopSession(created.sessionId);
-    expect(stopped.status).toBe('stopped');
+    expect(stopped.status).toBe('completed');
     expect(stopped.endedAt).not.toBeNull();
   });
 
@@ -62,8 +68,9 @@ describe('MockApiService', () => {
     await expect(
       api.createSession({
         name: 'Thiếu xác nhận',
-        videoSource: 'synthetic://no-consent.demo',
-        modelName: 'yolov8n-sim-demo',
+        videoSource: 'synthetic_demo_front.avi',
+        sourceType: 'video',
+        modelName: 'yolo26n',
         computeDevice: 'cpu',
         notes: '',
         consentConfirmed: false,
@@ -103,8 +110,8 @@ describe('MockApiService', () => {
   });
 });
 
-describe('RealApiService', () => {
-  it('đọc GET /health đúng hợp đồng Phase 0', async () => {
+describe('RealApiService (Backend 0.4.0)', () => {
+  it('đọc GET /health đúng hợp đồng', async () => {
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
       new Response(JSON.stringify({ status: 'ok', service: 'ai-exam-guard' }), {
         status: 200,
@@ -120,7 +127,65 @@ describe('RealApiService', () => {
     fetchMock.mockRestore();
   });
 
-  it('ném ApiClientError khi Backend trả HTTP 503', async () => {
+  it('đọc GET /api/v1/cameras và giữ captureStatus=not_tested', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          enabled: false,
+          enumerationSupported: true,
+          devices: [
+            {
+              sourceId: 'webcam:0',
+              index: 0,
+              name: 'Integrated Camera',
+              deviceToken: 'a'.repeat(64),
+              backend: 'dshow',
+              captureStatus: 'not_tested',
+            },
+          ],
+          errorCode: null,
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } },
+      ),
+    );
+
+    const realApi = new RealApiService('http://127.0.0.1:8000');
+    const inv = await realApi.listCameras();
+    expect(inv.devices).toHaveLength(1);
+    expect(inv.devices[0].captureStatus).toBe('not_tested');
+    fetchMock.mockRestore();
+  });
+
+  it('đọc JPEG preview kèm các header CORS (X-Frame-Index, X-Overlay-Rendered)', async () => {
+    const createUrlMock = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:mock-frame');
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response(new Blob(['jpeg-bytes'], { type: 'image/jpeg' }), {
+        status: 200,
+        headers: {
+          'Content-Type': 'image/jpeg',
+          'X-Frame-Index': '7',
+          'X-Offset-Ms': '291',
+          'X-Frame-Width': '640',
+          'X-Frame-Height': '480',
+          'X-Overlay-Rendered': 'true',
+        },
+      }),
+    );
+
+    const realApi = new RealApiService('http://127.0.0.1:8000');
+    const frame = await realApi.fetchSessionPreviewFrame('sess-uuid-1');
+    expect(frame.objectUrl).toBe('blob:mock-frame');
+    expect(frame.frameIndex).toBe(7);
+    expect(frame.offsetMs).toBe(291);
+    expect(frame.width).toBe(640);
+    expect(frame.height).toBe(480);
+    expect(frame.overlayRendered).toBe(true);
+
+    fetchMock.mockRestore();
+    createUrlMock.mockRestore();
+  });
+
+  it('ném ApiClientError khi Backend trả HTTP 503 và không tự chuyển Mock', async () => {
     const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
       new Response(JSON.stringify({ error: { code: 'UNAVAILABLE', message: 'AI chưa sẵn sàng' } }), {
         status: 503,
@@ -129,7 +194,9 @@ describe('RealApiService', () => {
     );
 
     const realApi = new RealApiService('http://127.0.0.1:8000');
+    expect(realApi.mode).toBe('live');
     await expect(realApi.getHealth()).rejects.toMatchObject({
+      code: 'UNAVAILABLE',
       status: 503,
       message: 'AI chưa sẵn sàng',
     });

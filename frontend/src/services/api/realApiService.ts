@@ -11,24 +11,33 @@ import type {
 import { ApiClientError } from '../../types/api';
 import type {
   AnalyticsOverview,
+  CamerasInventory,
   CreateSessionInput,
   DashboardSummary,
   FrameAnalysisResult,
   HealthStatus,
+  MetricSample,
+  ModelsCatalog,
   ObservationEvent,
+  PreviewFrameData,
+  PreviewState,
+  ProcessingSettings,
   ResearchReport,
   Session,
+  SettingsPatchInput,
+  SourceCheckResult,
+  SourceItem,
+  SourceRequestInput,
+  StartSessionInput,
   UpdateEventReviewInput,
   UpdateSessionInput,
-  WebSocketEventEnvelope,
+  WebSocketMessage,
 } from '../../types/domain';
-import { fetchJson } from './httpClient';
+import { fetchJpegFrame, fetchJson } from './httpClient';
 
 /**
- * Triển khai kết nối Backend thật theo docs/02_Architecture/API_CONTRACT.md
- * và các endpoint đề xuất trong docs/02_Architecture/PHASE_3_CONTRACT_PROPOSALS.md.
- *
- * Lưu ý: Phase 0 mới chỉ triển khai GET /health; các endpoint /api/v1/* chờ Backend Phase 2/4.
+ * Triển khai kết nối Backend 0.4.0 thật theo API_CONTRACT.md và OpenAPI schema (33 REST operations + WebSocket).
+ * Không tự chuyển sang Mock Mode khi Backend gặp lỗi.
  */
 export class RealApiService implements ExamGuardApiClient {
   readonly mode = 'live' as const;
@@ -57,8 +66,139 @@ export class RealApiService implements ExamGuardApiClient {
     };
   }
 
+  async getModels(options?: RequestOptions): Promise<ModelsCatalog> {
+    return fetchJson<ModelsCatalog>(this.baseUrl, '/api/v1/models', { method: 'GET' }, options);
+  }
+
+  async getSettings(options?: RequestOptions): Promise<ProcessingSettings> {
+    return fetchJson<ProcessingSettings>(
+      this.baseUrl,
+      '/api/v1/settings',
+      { method: 'GET' },
+      options,
+    );
+  }
+
+  async updateSettings(
+    patch: SettingsPatchInput,
+    options?: RequestOptions,
+  ): Promise<ProcessingSettings> {
+    return fetchJson<ProcessingSettings>(
+      this.baseUrl,
+      '/api/v1/settings',
+      {
+        method: 'PATCH',
+        body: JSON.stringify(patch),
+      },
+      options,
+    );
+  }
+
+  async listSources(options?: RequestOptions): Promise<SourceItem[]> {
+    return fetchJson<SourceItem[]>(this.baseUrl, '/api/v1/sources', { method: 'GET' }, options);
+  }
+
+  async listCameras(options?: RequestOptions): Promise<CamerasInventory> {
+    return fetchJson<CamerasInventory>(
+      this.baseUrl,
+      '/api/v1/cameras',
+      { method: 'GET' },
+      options,
+    );
+  }
+
+  async checkSource(
+    input: SourceRequestInput,
+    options?: RequestOptions,
+  ): Promise<SourceCheckResult> {
+    return fetchJson<SourceCheckResult>(
+      this.baseUrl,
+      '/api/v1/sources/check',
+      {
+        method: 'POST',
+        body: JSON.stringify({
+          videoSource: input.videoSource,
+          sourceType: input.sourceType,
+          consentConfirmed: input.consentConfirmed,
+          activateWebcam: input.activateWebcam,
+          ...(input.cameraToken ? { cameraToken: input.cameraToken } : {}),
+        }),
+      },
+      options,
+    );
+  }
+
+  async startPreview(input: SourceRequestInput, options?: RequestOptions): Promise<PreviewState> {
+    return fetchJson<PreviewState>(
+      this.baseUrl,
+      '/api/v1/previews',
+      {
+        method: 'POST',
+        body: JSON.stringify({
+          videoSource: input.videoSource,
+          sourceType: input.sourceType,
+          consentConfirmed: input.consentConfirmed,
+          activateWebcam: input.activateWebcam,
+          ...(input.cameraToken ? { cameraToken: input.cameraToken } : {}),
+        }),
+      },
+      options,
+    );
+  }
+
+  async getPreviewStatus(previewId: string, options?: RequestOptions): Promise<PreviewState> {
+    return fetchJson<PreviewState>(
+      this.baseUrl,
+      `/api/v1/previews/${encodeURIComponent(previewId)}`,
+      { method: 'GET' },
+      options,
+    );
+  }
+
+  async stopPreview(previewId: string, options?: RequestOptions): Promise<PreviewState> {
+    return fetchJson<PreviewState>(
+      this.baseUrl,
+      `/api/v1/previews/${encodeURIComponent(previewId)}/stop`,
+      { method: 'POST' },
+      options,
+    );
+  }
+
+  async fetchPreviewFrame(
+    previewId: string,
+    frameIndex?: number,
+    options?: RequestOptions,
+  ): Promise<PreviewFrameData> {
+    const qs = frameIndex !== undefined ? `?frame_index=${Math.max(0, Math.round(frameIndex))}` : '';
+    return fetchJpegFrame(
+      this.baseUrl,
+      `/api/v1/previews/${encodeURIComponent(previewId)}/frame.jpg${qs}`,
+      options,
+    );
+  }
+
+  getPreviewStreamUrl(previewId: string): string {
+    return `${this.baseUrl}/api/v1/previews/${encodeURIComponent(previewId)}/stream.mjpeg`;
+  }
+
+  async fetchSessionPreviewFrame(
+    sessionId: string,
+    frameIndex?: number,
+    options?: RequestOptions,
+  ): Promise<PreviewFrameData> {
+    const qs = frameIndex !== undefined ? `?frame_index=${Math.max(0, Math.round(frameIndex))}` : '';
+    return fetchJpegFrame(
+      this.baseUrl,
+      `/api/v1/sessions/${encodeURIComponent(sessionId)}/preview.jpg${qs}`,
+      options,
+    );
+  }
+
+  getSessionPreviewStreamUrl(sessionId: string): string {
+    return `${this.baseUrl}/api/v1/sessions/${encodeURIComponent(sessionId)}/preview.mjpeg`;
+  }
+
   async getDashboardSummary(options?: RequestOptions): Promise<DashboardSummary> {
-    // Đề xuất bổ sung tại PHASE_3_CONTRACT_PROPOSALS.md (chưa phê duyệt chính thức)
     return fetchJson<DashboardSummary>(
       this.baseUrl,
       '/api/v1/dashboard/summary',
@@ -100,7 +240,16 @@ export class RealApiService implements ExamGuardApiClient {
       '/api/v1/sessions',
       {
         method: 'POST',
-        body: JSON.stringify(input),
+        body: JSON.stringify({
+          name: input.name,
+          videoSource: input.videoSource,
+          sourceType: input.sourceType,
+          ...(input.modelName ? { modelName: input.modelName } : {}),
+          ...(input.computeDevice ? { computeDevice: input.computeDevice } : {}),
+          notes: input.notes,
+          consentConfirmed: input.consentConfirmed,
+          ...(input.config ? { config: input.config } : {}),
+        }),
       },
       options,
     );
@@ -117,6 +266,28 @@ export class RealApiService implements ExamGuardApiClient {
       {
         method: 'PATCH',
         body: JSON.stringify(input),
+      },
+      options,
+    );
+  }
+
+  async startSession(
+    sessionId: string,
+    input?: StartSessionInput,
+    options?: RequestOptions,
+  ): Promise<Session> {
+    const payload: Record<string, unknown> = {
+      activateWebcam: Boolean(input?.activateWebcam),
+    };
+    if (input?.cameraToken) {
+      payload.cameraToken = input.cameraToken;
+    }
+    return fetchJson<Session>(
+      this.baseUrl,
+      `/api/v1/sessions/${encodeURIComponent(sessionId)}/start`,
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
       },
       options,
     );
@@ -142,7 +313,7 @@ export class RealApiService implements ExamGuardApiClient {
       query.set('review_status', params.reviewStatus);
     }
     if (params?.page) query.set('page', String(params.page));
-    if (params?.pageSize) query.set('limit', String(params.pageSize));
+    if (params?.pageSize) query.set('page_size', String(params.pageSize));
     const qs = query.toString();
 
     const path =
@@ -153,6 +324,15 @@ export class RealApiService implements ExamGuardApiClient {
     return fetchJson<PaginatedResult<ObservationEvent>>(
       this.baseUrl,
       path,
+      { method: 'GET' },
+      options,
+    );
+  }
+
+  async getEvent(eventId: string, options?: RequestOptions): Promise<ObservationEvent> {
+    return fetchJson<ObservationEvent>(
+      this.baseUrl,
+      `/api/v1/events/${encodeURIComponent(eventId)}`,
       { method: 'GET' },
       options,
     );
@@ -179,12 +359,32 @@ export class RealApiService implements ExamGuardApiClient {
 
   async getFrameAnalysis(
     sessionId: string,
-    offsetMs: number,
+    offsetMs?: number,
     options?: RequestOptions,
   ): Promise<FrameAnalysisResult> {
+    const qs = offsetMs !== undefined ? `?offset_ms=${Math.max(0, Math.round(offsetMs))}` : '';
     return fetchJson<FrameAnalysisResult>(
       this.baseUrl,
-      `/api/v1/sessions/${encodeURIComponent(sessionId)}/frame?offset_ms=${Math.round(offsetMs)}`,
+      `/api/v1/sessions/${encodeURIComponent(sessionId)}/frame${qs}`,
+      { method: 'GET' },
+      options,
+    );
+  }
+
+  async listMetrics(
+    params?: { sessionId?: string; page?: number; pageSize?: number },
+    options?: RequestOptions,
+  ): Promise<PaginatedResult<MetricSample>> {
+    const query = new URLSearchParams();
+    if (params?.sessionId && params.sessionId !== 'all') {
+      query.set('session_id', params.sessionId);
+    }
+    if (params?.page) query.set('page', String(params.page));
+    if (params?.pageSize) query.set('page_size', String(params.pageSize));
+    const qs = query.toString();
+    return fetchJson<PaginatedResult<MetricSample>>(
+      this.baseUrl,
+      `/api/v1/metrics${qs ? `?${qs}` : ''}`,
       { method: 'GET' },
       options,
     );
@@ -203,10 +403,17 @@ export class RealApiService implements ExamGuardApiClient {
     );
   }
 
-  async listReports(options?: RequestOptions): Promise<ResearchReport[]> {
+  async listReports(
+    params?: { limit?: number; offset?: number },
+    options?: RequestOptions,
+  ): Promise<ResearchReport[]> {
+    const query = new URLSearchParams();
+    if (params?.limit) query.set('limit', String(params.limit));
+    if (params?.offset) query.set('offset', String(params.offset));
+    const qs = query.toString();
     return fetchJson<ResearchReport[]>(
       this.baseUrl,
-      '/api/v1/reports',
+      `/api/v1/reports${qs ? `?${qs}` : ''}`,
       { method: 'GET' },
       options,
     );
@@ -220,10 +427,29 @@ export class RealApiService implements ExamGuardApiClient {
       options,
     );
   }
+
+  async createReportSnapshot(
+    sessionId: string,
+    options?: RequestOptions,
+  ): Promise<ResearchReport> {
+    return fetchJson<ResearchReport>(
+      this.baseUrl,
+      `/api/v1/reports/${encodeURIComponent(sessionId)}/snapshots`,
+      { method: 'POST' },
+      options,
+    );
+  }
+
+  getReportExportUrl(sessionId: string, format: 'csv' | 'json'): string {
+    return `${this.baseUrl}/api/v1/reports/${encodeURIComponent(sessionId)}/export?format=${format}`;
+  }
 }
 
 /**
- * WebSocket Client thật cho /ws/v1/sessions/{session_id} với backoff có giới hạn và khử trùng event_id.
+ * WebSocket Client thật cho /ws/v1/sessions/{session_id} theo WEBSOCKET_PROTOCOL.md:
+ * - Chỉ gửi text "ping" (không gửi JSON tùy ý hay >1024 byte).
+ * - Backoff giới hạn; không reconnect vô ích khi 4403/4404/4429.
+ * - Khử trùng event_id và báo onGapDetected khi reconnect hoặc delivery.dropped_messages > 0.
  */
 export class RealWebSocketClient implements RealtimeClient {
   private readonly wsUrl: string;
@@ -236,15 +462,18 @@ export class RealWebSocketClient implements RealtimeClient {
   subscribeSessionEvents(
     sessionId: string,
     handlers: {
-      onMessage: (envelope: WebSocketEventEnvelope) => void;
+      onMessage: (envelope: WebSocketMessage) => void;
       onStateChange?: (state: 'connecting' | 'open' | 'reconnecting' | 'closed' | 'error') => void;
+      onGapDetected?: (reason: 'reconnect' | 'dropped_messages') => void;
+      onCloseCode?: (code: number, reason: string) => void;
     },
   ): RealtimeSubscription {
     let socket: WebSocket | null = null;
     let retries = 0;
+    let hasConnectedOnce = false;
     let closedByUser = false;
     let retryTimer: number | null = null;
-    const seenIds = new Set<string>();
+    const seenEventIds = new Set<string>();
 
     const connect = () => {
       if (closedByUser) return;
@@ -258,16 +487,26 @@ export class RealWebSocketClient implements RealtimeClient {
       }
 
       socket.onopen = () => {
+        const wasReconnect = hasConnectedOnce;
+        hasConnectedOnce = true;
         retries = 0;
         handlers.onStateChange?.('open');
+        if (wasReconnect) {
+          handlers.onGapDetected?.('reconnect');
+        }
       };
 
       socket.onmessage = (event) => {
         try {
-          const parsed = JSON.parse(String(event.data)) as WebSocketEventEnvelope;
-          const eventId = parsed.data?.event_id;
-          if (eventId && seenIds.has(eventId)) return;
-          if (eventId) seenIds.add(eventId);
+          const parsed = JSON.parse(String(event.data)) as WebSocketMessage;
+          if (parsed.delivery && parsed.delivery.dropped_messages > 0) {
+            handlers.onGapDetected?.('dropped_messages');
+          }
+          if (parsed.type === 'event.created') {
+            const eventId = parsed.data?.event_id;
+            if (eventId && seenEventIds.has(eventId)) return;
+            if (eventId) seenEventIds.add(eventId);
+          }
           handlers.onMessage(parsed);
         } catch {
           // Bỏ qua thông điệp sai định dạng
@@ -278,14 +517,20 @@ export class RealWebSocketClient implements RealtimeClient {
         handlers.onStateChange?.('error');
       };
 
-      socket.onclose = () => {
+      socket.onclose = (closeEvent) => {
+        handlers.onCloseCode?.(closeEvent.code, closeEvent.reason);
         if (closedByUser) {
           handlers.onStateChange?.('closed');
           return;
         }
+        // Không reconnect nếu phiên không tồn tại (4404), Origin bị từ chối (4403), hoặc vượt giới hạn client (4429)
+        if ([4403, 4404, 4429, 1009].includes(closeEvent.code)) {
+          handlers.onStateChange?.('error');
+          return;
+        }
         if (retries < this.maxRetries) {
           retries += 1;
-          const delay = Math.min(1000 * 2 ** (retries - 1), 10000);
+          const delay = Math.min(1000 * 2 ** (retries - 1), 8000);
           handlers.onStateChange?.('reconnecting');
           retryTimer = window.setTimeout(connect, delay);
         } else {
@@ -297,6 +542,11 @@ export class RealWebSocketClient implements RealtimeClient {
     connect();
 
     return {
+      sendPing() {
+        if (socket && socket.readyState === WebSocket.OPEN) {
+          socket.send('ping');
+        }
+      },
       close() {
         closedByUser = true;
         if (retryTimer !== null) {

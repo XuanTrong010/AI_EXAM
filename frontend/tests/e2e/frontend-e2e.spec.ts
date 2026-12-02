@@ -29,6 +29,14 @@ test.describe('AI Exam Guard Phase 3 — Kiểm thử trình duyệt thực tế
       pageErrors.push(err.message);
     });
 
+    // Bật Mock Mode chủ động trong localStorage cho bộ E2E ngoại tuyến Phase 3
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'ai_exam_guard_ui_settings_v2',
+        JSON.stringify({ apiMode: 'mock' }),
+      );
+    });
+
     // 1. Dashboard Light Mode
     await page.goto('/');
     await expect(page.getByText('Bảng điều khiển nghiên cứu')).toBeVisible();
@@ -153,6 +161,12 @@ test.describe('AI Exam Guard Phase 3 — Kiểm thử trình duyệt thực tế
       { name: 'mobile-390', width: 390, height: 844 },
     ];
 
+    await page.addInitScript(() => {
+      window.localStorage.setItem(
+        'ai_exam_guard_ui_settings_v2',
+        JSON.stringify({ apiMode: 'mock' }),
+      );
+    });
     for (const vp of viewports) {
       await page.setViewportSize({ width: vp.width, height: vp.height });
       await page.goto('/');

@@ -12,14 +12,14 @@ interface HeaderProps {
 export function Header({ onOpenMobileMenu }: HeaderProps) {
   const { pathname } = useLocation();
   const { theme, toggleTheme } = useTheme();
-  const { settings, connectionState, checkHealth } = useAppContext();
+  const { apiClient, connectionState, checkHealth } = useAppContext();
 
   const currentNav = NAV_ITEMS.find((item) =>
     item.to === '/' ? pathname === '/' : pathname.startsWith(item.to),
   );
 
   const connectionBadge = () => {
-    if (settings.apiMode === 'mock') {
+    if (apiClient.mode === 'mock') {
       return (
         <Badge variant="mock">
           <span className="h-1.5 w-1.5 rounded-full bg-violet-500" />

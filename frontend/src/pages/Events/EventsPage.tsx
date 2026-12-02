@@ -19,18 +19,19 @@ import { EmptyState, ErrorState, MockDataNotice, TableSkeleton } from '../../com
 import { useAppContext } from '../../contexts/AppContext';
 import { useToast } from '../../contexts/ToastContext';
 import { useAsyncData } from '../../hooks/useAsyncData';
-import type { ObservationEvent, ObservationEventType, ReviewStatus } from '../../types/domain';
+import type { ObservationEvent, ReviewStatus } from '../../types/domain';
 import {
   EVENT_TYPE_LABELS,
   formatConfidence,
   formatIsoDateTime,
   formatOffsetMs,
+  getEventTypeLabel,
   REVIEW_STATUS_LABELS,
 } from '../../utils/format';
 
 const EVENT_TYPE_OPTIONS = [
   { value: 'all', label: 'Tất cả loại quan sát' },
-  ...(Object.keys(EVENT_TYPE_LABELS) as ObservationEventType[]).map((key) => ({
+  ...Object.keys(EVENT_TYPE_LABELS).map((key) => ({
     value: key,
     label: EVENT_TYPE_LABELS[key],
   })),
@@ -50,11 +51,11 @@ const MODAL_REVIEW_OPTIONS = (Object.keys(REVIEW_STATUS_LABELS) as ReviewStatus[
 }));
 
 export function EventsPage() {
-  const { apiClient, settings } = useAppContext();
+  const { apiClient } = useAppContext();
   const { pushToast } = useToast();
 
   const [search, setSearch] = useState('');
-  const [eventType, setEventType] = useState<ObservationEventType | 'all'>('all');
+  const [eventType, setEventType] = useState<string>('all');
   const [reviewStatus, setReviewStatus] = useState<ReviewStatus | 'all'>('all');
   const [sessionId, setSessionId] = useState<string>('all');
   const [page, setPage] = useState(1);
@@ -97,7 +98,7 @@ export function EventsPage() {
       pushToast({
         variant: 'success',
         title: 'Đã lưu trạng thái xem xét',
-        description: `Sự kiện ${selectedEvent.eventId} → ${REVIEW_STATUS_LABELS[modalStatus]}.`,
+        description: `Sự kiện ${selectedEvent.eventId.slice(0, 12)} → ${REVIEW_STATUS_LABELS[modalStatus]}.`,
       });
       setSelectedEvent(null);
       refetch();
@@ -116,7 +117,7 @@ export function EventsPage() {
     { value: 'all', label: 'Tất cả phiên thử nghiệm' },
     ...(sessionsQuery.data?.items ?? []).map((s) => ({
       value: s.sessionId,
-      label: `${s.sessionId} — ${s.name.slice(0, 32)}`,
+      label: `${s.sessionId.slice(0, 10)} — ${s.name.slice(0, 32)}`,
     })),
   ];
 
@@ -141,7 +142,7 @@ export function EventsPage() {
         </Button>
       </div>
 
-      {settings.apiMode === 'mock' && <MockDataNotice compact />}
+      {apiClient.mode === 'mock' && <MockDataNotice compact />}
 
       <Card>
         <CardHeader>
@@ -149,7 +150,7 @@ export function EventsPage() {
             <div className="relative">
               <Input
                 label="Tìm kiếm sự kiện"
-                placeholder="Event ID, vật thể, ghi chú..."
+                placeholder="Event ID, loại quan sát, ghi chú..."
                 value={search}
                 onChange={(e) => {
                   setSearch(e.target.value);
@@ -167,7 +168,7 @@ export function EventsPage() {
               value={eventType}
               options={EVENT_TYPE_OPTIONS}
               onChange={(e) => {
-                setEventType(e.target.value as ObservationEventType | 'all');
+                setEventType(e.target.value);
                 setPage(1);
               }}
             />
@@ -205,8 +206,8 @@ export function EventsPage() {
             {data.items.length === 0 ? (
               <CardContent>
                 <EmptyState
-                  title="Không có sự kiện quan sát nào khớp bộ lọc"
-                  description="Hãy mở rộng điều kiện tìm kiếm hoặc đặt lại bộ lọc để xem toàn bộ lịch sử."
+                  title="Chưa có sự kiện quan sát nào khớp bộ lọc"
+                  description="Chạy một phiên AI hoặc mở rộng điều kiện tìm kiếm / bộ lọc để xem lịch sử sự kiện."
                   action={
                     <Button
                       size="sm"
@@ -231,7 +232,7 @@ export function EventsPage() {
                       <TableHeaderCell>Sự kiện</TableHeaderCell>
                       <TableHeaderCell>Mốc thời gian</TableHeaderCell>
                       <TableHeaderCell>Session ID</TableHeaderCell>
-                      <TableHeaderCell>Thông tin vật thể</TableHeaderCell>
+                      <TableHeaderCell>Thông tin vật thể / Cảnh</TableHeaderCell>
                       <TableHeaderCell>Trạng thái xem xét</TableHeaderCell>
                       <TableHeaderCell>Ghi chú thủ công</TableHeaderCell>
                       <TableHeaderCell className="text-right">Chi tiết</TableHeaderCell>
@@ -242,10 +243,10 @@ export function EventsPage() {
                       <TableRow key={ev.eventId}>
                         <TableCell>
                           <div className="font-medium text-slate-900 dark:text-slate-100">
-                            {EVENT_TYPE_LABELS[ev.eventType]}
+                            {getEventTypeLabel(ev.eventType)}
                           </div>
                           <div className="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                            {ev.eventId} • {ev.eventType}
+                            {ev.eventId.slice(0, 12)} • {ev.eventType}
                           </div>
                         </TableCell>
                         <TableCell className="whitespace-nowrap">
@@ -257,18 +258,20 @@ export function EventsPage() {
                           </div>
                         </TableCell>
                         <TableCell className="font-mono text-xs text-slate-500 dark:text-slate-400">
-                          {ev.sessionId}
+                          {ev.sessionId.slice(0, 12)}
                         </TableCell>
                         <TableCell>
                           <div className="flex flex-wrap items-center gap-1">
-                            {ev.detectedObjects.length === 0 ? (
-                              <span className="text-xs text-slate-400">Không có hộp bao</span>
-                            ) : (
+                            {ev.detectedObjects.length > 0 ? (
                               ev.detectedObjects.map((obj, idx) => (
                                 <Badge key={`${ev.eventId}-obj-${idx}`} variant="neutral">
                                   {obj.label} ({formatConfidence(obj.confidence)})
                                 </Badge>
                               ))
+                            ) : (
+                              <Badge variant="neutral">
+                                conf {formatConfidence(ev.confidence)}
+                              </Badge>
                             )}
                           </div>
                         </TableCell>
@@ -307,11 +310,10 @@ export function EventsPage() {
         )}
       </Card>
 
-      {/* Modal xem chi tiết và cập nhật trạng thái xem xét thủ công */}
       <Modal
         open={Boolean(selectedEvent)}
         onClose={() => setSelectedEvent(null)}
-        title={`Xem xét sự kiện ${selectedEvent?.eventId ?? ''}`}
+        title={`Xem xét sự kiện ${selectedEvent?.eventId.slice(0, 16) ?? ''}`}
         description="Quyết định đánh giá thuộc về con người. Trạng thái giữ ngữ nghĩa trung lập."
         size="lg"
       >
@@ -321,7 +323,7 @@ export function EventsPage() {
               <div>
                 <span className="text-slate-500 dark:text-slate-400">Loại quan sát</span>
                 <p className="mt-0.5 font-semibold text-slate-900 dark:text-slate-100">
-                  {EVENT_TYPE_LABELS[selectedEvent.eventType]} ({selectedEvent.eventType})
+                  {getEventTypeLabel(selectedEvent.eventType)} ({selectedEvent.eventType})
                 </p>
               </div>
               <div>
@@ -337,7 +339,7 @@ export function EventsPage() {
                 </p>
               </div>
               <div>
-                <span className="text-slate-500 dark:text-slate-400">Confidence detector & Model</span>
+                <span className="text-slate-500 dark:text-slate-400">Confidence detector &amp; Model</span>
                 <p className="mt-0.5 text-slate-800 dark:text-slate-200">
                   {formatConfidence(selectedEvent.confidence)} • {selectedEvent.modelVersion}
                 </p>
@@ -346,12 +348,18 @@ export function EventsPage() {
                 <span className="text-slate-500 dark:text-slate-400">Danh sách vật thể quan sát</span>
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
                   {selectedEvent.detectedObjects.length === 0 ? (
-                    <span className="text-slate-400">Không có metadata vật thể.</span>
+                    <span className="text-slate-500">
+                      {selectedEvent.sceneStatistics
+                        ? `Thống kê cảnh: ${JSON.stringify(selectedEvent.sceneStatistics)}`
+                        : 'Không lưu hộp bao chi tiết trong bản ghi sự kiện.'}
+                    </span>
                   ) : (
                     selectedEvent.detectedObjects.map((obj, idx) => (
                       <Badge key={idx} variant="info">
-                        {obj.label} • {formatConfidence(obj.confidence)} • bbox[
-                        {obj.bboxNormalized.map((n) => n.toFixed(2)).join(', ')}]
+                        {obj.label} • {formatConfidence(obj.confidence)}
+                        {obj.bboxNormalized
+                          ? ` • bbox[${obj.bboxNormalized.map((n) => n.toFixed(2)).join(', ')}]`
+                          : ''}
                       </Badge>
                     ))
                   )}

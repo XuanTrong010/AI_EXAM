@@ -15,8 +15,8 @@ function parseBoolean(value: string | undefined, fallback: boolean): boolean {
 }
 
 export const ENV: EnvConfig = {
-  apiBaseUrl: (import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000').replace(/\/+$/, ''),
-  wsUrl: (import.meta.env.VITE_WS_URL ?? 'ws://localhost:8000').replace(/\/+$/, ''),
-  defaultUseMockApi: parseBoolean(import.meta.env.VITE_USE_MOCK_API, true),
-  requestTimeoutMs: 8000,
+  apiBaseUrl: (import.meta.env.VITE_API_BASE_URL ?? 'http://127.0.0.1:8000').replace(/\/+$/, ''),
+  wsUrl: (import.meta.env.VITE_WS_URL ?? 'ws://127.0.0.1:8000').replace(/\/+$/, ''),
+  defaultUseMockApi: parseBoolean(import.meta.env.VITE_USE_MOCK_API, false),
+  requestTimeoutMs: 12000,
 };

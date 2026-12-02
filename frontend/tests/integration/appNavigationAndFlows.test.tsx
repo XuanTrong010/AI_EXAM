@@ -1,15 +1,17 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { AppProvider } from '../../src/contexts/AppContext';
 import { ThemeProvider } from '../../src/contexts/ThemeContext';
 import { ToastProvider } from '../../src/contexts/ToastContext';
 import { AppRoutes } from '../../src/routes/AppRoutes';
+import { RealApiService } from '../../src/services/api/realApiService';
 import { MockApiService, MockWebSocketClient } from '../../src/services/mock/mockApiService';
+import type { ExamGuardApiClient } from '../../src/types/api';
 
-function renderApp(initialEntries: string[] = ['/'], mockApi?: MockApiService) {
-  const client = mockApi ?? new MockApiService({ delayMs: 0 });
+function renderApp(initialEntries: string[] = ['/'], clientOverride?: ExamGuardApiClient) {
+  const client = clientOverride ?? new MockApiService({ delayMs: 0 });
   const realtime = new MockWebSocketClient(60000);
 
   return {
@@ -28,7 +30,7 @@ function renderApp(initialEntries: string[] = ['/'], mockApi?: MockApiService) {
   };
 }
 
-describe('Luồng tích hợp và điều hướng các trang Phase 3', () => {
+describe('Luồng tích hợp và điều hướng các trang Phase 4', () => {
   it('hiển thị Dashboard với Mock Data và xử lý Error State khi API lỗi', async () => {
     const api = new MockApiService({ delayMs: 0 });
     api.setSimulatedError('Mô phỏng lỗi kết nối mạng');
@@ -37,13 +39,23 @@ describe('Luồng tích hợp và điều hướng các trang Phase 3', () => {
     expect(await screen.findByText('Không thể tải dữ liệu Dashboard')).toBeInTheDocument();
     expect(screen.getByText('Mô phỏng lỗi kết nối mạng')).toBeInTheDocument();
 
-    // Khôi phục và nhấn Thử tải lại
     api.setSimulatedError(null);
     const user = userEvent.setup();
     await user.click(screen.getByRole('button', { name: /Thử tải lại/i }));
 
     expect(await screen.findByText('Tổng số phiên thử nghiệm')).toBeInTheDocument();
     expect(screen.getByText(/Chế độ Mock \/ Demo Data/i)).toBeInTheDocument();
+  });
+
+  it('không tự động chuyển sang Mock Mode khi Live Backend bị lỗi kết nối', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new TypeError('Failed to fetch'));
+    const realApi = new RealApiService('http://127.0.0.1:8000');
+    renderApp(['/'], realApi);
+
+    expect(await screen.findByText('Không thể tải dữ liệu Dashboard')).toBeInTheDocument();
+    expect(screen.getByText(/không tự chuyển sang Mock Mode/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Chế độ Mock \/ Demo Data/i)).not.toBeInTheDocument();
+    fetchMock.mockRestore();
   });
 
   it('điều hướng qua các trang chính bằng Sidebar', async () => {
@@ -61,24 +73,23 @@ describe('Luồng tích hợp và điều hướng các trang Phase 3', () => {
     ).toBeInTheDocument();
   });
 
-  it('kiểm tra validation biểu mẫu tạo phiên thử nghiệm và tạo phiên thành công', async () => {
+  it('kiểm tra validation biểu mẫu tạo phiên thử nghiệm và tạo phiên ở trạng thái created', async () => {
     const user = userEvent.setup();
     renderApp(['/sessions']);
 
     expect(await screen.findByText('Quản lý phiên thử nghiệm (Sessions)')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Tạo phiên thử nghiệm/i }));
 
-    // Gửi form rỗng -> hiện lỗi validation
     await user.click(screen.getByRole('button', { name: /Khởi tạo phiên/i }));
     expect(await screen.findByText(/Tên phiên phải có ít nhất 3 ký tự/i)).toBeInTheDocument();
     expect(screen.getByText(/Bắt buộc xác nhận nguồn video/i)).toBeInTheDocument();
 
-    // Điền dữ liệu hợp lệ
     await user.type(screen.getByLabelText(/Tên phiên thử nghiệm/i), 'Diễn tập kiểm thử mới');
     await user.click(screen.getByRole('checkbox'));
     await user.click(screen.getByRole('button', { name: /Khởi tạo phiên/i }));
 
     expect(await screen.findByText('Diễn tập kiểm thử mới')).toBeInTheDocument();
+    expect(screen.getByText('Mới tạo')).toBeInTheDocument();
   });
 
   it('cập nhật trạng thái xem xét sự kiện theo nhãn trung lập trên Event History', async () => {
@@ -106,7 +117,7 @@ describe('Luồng tích hợp và điều hướng các trang Phase 3', () => {
     expect(await screen.findByText('Xác nhận vật thể mẫu trong khung hình.')).toBeInTheDocument();
   });
 
-  it('hiển thị trạng thái chưa có dữ liệu thực nghiệm thật ở Analytics và cho bật mẫu bố cục', async () => {
+  it('hiển thị trạng thái chưa có dữ liệu thực nghiệm thật ở Analytics và cho bật mẫu bố cục ở Mock Mode', async () => {
     const user = userEvent.setup();
     renderApp(['/analytics']);
 
@@ -133,7 +144,7 @@ describe('Luồng tích hợp và điều hướng các trang Phase 3', () => {
     ).toBeInTheDocument();
   });
 
-  it('phân biệt rõ Xuất CSV hoạt động và Xuất PDF chờ Backend ở Reports', async () => {
+  it('phân biệt rõ Xuất CSV hoạt động và Xuất PDF chưa hỗ trợ ở Reports', async () => {
     renderApp(['/reports']);
 
     expect(await screen.findByText('Báo cáo thực nghiệm (Reports)')).toBeInTheDocument();

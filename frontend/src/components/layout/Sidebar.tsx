@@ -34,7 +34,7 @@ export function Sidebar({
                 AI Exam Guard
               </p>
               <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
-                Research Console • P3
+                Research Console • P4
               </p>
             </div>
           )}

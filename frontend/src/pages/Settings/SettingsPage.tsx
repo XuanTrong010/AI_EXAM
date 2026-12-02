@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import {
   CheckCircle2,
   Moon,
@@ -22,7 +22,8 @@ import { DEFAULT_APP_SETTINGS } from '../../utils/storage';
 
 export function SettingsPage() {
   const { theme, setTheme } = useTheme();
-  const { settings, updateSettings, checkHealth, health, lastHealthError } = useAppContext();
+  const { apiClient, settings, updateSettings, checkHealth, health, modelsCatalog, lastHealthError } =
+    useAppContext();
   const { pushToast } = useToast();
 
   const [modelName, setModelName] = useState<AiModelOption>(settings.modelName);
@@ -31,11 +32,31 @@ export function SettingsPage() {
     String(settings.confidenceThreshold),
   );
   const [inputImageSize, setInputImageSize] = useState<InputImageSize>(settings.inputImageSize);
+  const [detectionEnabled, setDetectionEnabled] = useState<boolean>(settings.detectionEnabled);
+  const [poseEnabled, setPoseEnabled] = useState<boolean>(settings.poseEnabled);
+  const [previewEnabled, setPreviewEnabled] = useState<boolean>(settings.previewEnabled);
+  const [frameStepInput, setFrameStepInput] = useState<string>(String(settings.frameStep));
   const [overlays, setOverlays] = useState(settings.overlays);
   const [apiMode, setApiMode] = useState<ApiMode>(settings.apiMode);
 
   const [thresholdError, setThresholdError] = useState<string>('');
+  const [frameStepError, setFrameStepError] = useState<string>('');
   const [checkingHealth, setCheckingHealth] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  // Đồng bộ form khi Backend trả về settings mới
+  useEffect(() => {
+    setModelName(settings.modelName);
+    setComputeDevice(settings.computeDevice);
+    setThresholdInput(String(settings.confidenceThreshold));
+    setInputImageSize(settings.inputImageSize);
+    setDetectionEnabled(settings.detectionEnabled);
+    setPoseEnabled(settings.poseEnabled);
+    setPreviewEnabled(settings.previewEnabled);
+    setFrameStepInput(String(settings.frameStep));
+    setOverlays(settings.overlays);
+    setApiMode(settings.apiMode);
+  }, [settings]);
 
   const validateThreshold = (value: string): number | null => {
     const num = Number(value);
@@ -47,25 +68,77 @@ export function SettingsPage() {
     return Number(num.toFixed(2));
   };
 
-  const handleSave = (e: FormEvent) => {
+  const validateFrameStep = (value: string): number | null => {
+    const num = Number(value);
+    if (!Number.isInteger(num) || num < 1 || num > 120) {
+      setFrameStepError('Frame step phải là số nguyên từ 1 đến 120.');
+      return null;
+    }
+    setFrameStepError('');
+    return num;
+  };
+
+  const handleSave = async (e: FormEvent) => {
     e.preventDefault();
     const validThreshold = validateThreshold(thresholdInput);
-    if (validThreshold === null) return;
+    const validFrameStep = validateFrameStep(frameStepInput);
+    if (validThreshold === null || validFrameStep === null) return;
 
-    updateSettings({
-      modelName,
-      computeDevice,
-      confidenceThreshold: validThreshold,
-      inputImageSize,
-      overlays,
-      apiMode,
-    });
-
-    pushToast({
-      variant: 'success',
-      title: 'Đã lưu cấu hình giao diện',
-      description: 'Chỉ các tùy chọn UI không nhạy cảm được lưu cục bộ trong LocalStorage.',
-    });
+    setSaving(true);
+    try {
+      // Nếu đang ở Live Mode và tiếp tục dùng Live Mode -> gọi PATCH /api/v1/settings thật trên Backend
+      if (apiMode === 'live' && apiClient.mode === 'live') {
+        const persisted = await apiClient.updateSettings({
+          modelName,
+          computeDevice,
+          confidenceThreshold: validThreshold,
+          inputImageSize,
+          detectionEnabled,
+          poseEnabled,
+          previewEnabled,
+          frameStep: validFrameStep,
+          overlays,
+        });
+        updateSettings({
+          ...persisted,
+          apiMode,
+        });
+        pushToast({
+          variant: 'success',
+          title: 'Đã đồng bộ cài đặt lên Backend',
+          description: 'Các tùy chọn mặc định mới sẽ áp dụng cho các phiên tạo sau thời điểm này.',
+        });
+      } else {
+        updateSettings({
+          modelName,
+          computeDevice,
+          confidenceThreshold: validThreshold,
+          inputImageSize,
+          detectionEnabled,
+          poseEnabled,
+          previewEnabled,
+          frameStep: validFrameStep,
+          overlays,
+          apiMode,
+        });
+        pushToast({
+          variant: 'success',
+          title: 'Đã lưu cấu hình giao diện',
+          description:
+            apiMode === 'live'
+              ? 'Đã chuyển sang Live API Mode (sẽ kết nối Backend cục bộ).'
+              : 'Chỉ các tùy chọn UI không nhạy cảm được lưu cục bộ trong LocalStorage.',
+        });
+      }
+    } catch (err) {
+      pushToast({
+        variant: 'error',
+        title: 'Backend từ chối cấu hình',
+        description: err instanceof Error ? err.message : 'Kiểm tra lại tham số mô hình / GPU.',
+      });
+    } finally {
+      setSaving(false);
+    }
   };
 
   const handleReset = () => {
@@ -73,14 +146,19 @@ export function SettingsPage() {
     setComputeDevice(DEFAULT_APP_SETTINGS.computeDevice);
     setThresholdInput(String(DEFAULT_APP_SETTINGS.confidenceThreshold));
     setInputImageSize(DEFAULT_APP_SETTINGS.inputImageSize);
+    setDetectionEnabled(DEFAULT_APP_SETTINGS.detectionEnabled);
+    setPoseEnabled(DEFAULT_APP_SETTINGS.poseEnabled);
+    setPreviewEnabled(DEFAULT_APP_SETTINGS.previewEnabled);
+    setFrameStepInput(String(DEFAULT_APP_SETTINGS.frameStep));
     setOverlays(DEFAULT_APP_SETTINGS.overlays);
-    setApiMode('mock');
+    setApiMode(DEFAULT_APP_SETTINGS.apiMode);
     setThresholdError('');
+    setFrameStepError('');
     updateSettings(DEFAULT_APP_SETTINGS);
     pushToast({
       variant: 'info',
       title: 'Đã khôi phục cài đặt mặc định',
-      description: 'Ứng dụng đã quay về cấu hình mặc định (Mock Mode, CPU, 640px).',
+      description: 'Ứng dụng đã quay về cấu hình mặc định (combined, CPU, 640px).',
     });
   };
 
@@ -98,7 +176,7 @@ export function SettingsPage() {
       pushToast({
         variant: 'error',
         title: 'Backend chưa phản hồi',
-        description: 'Giữ Mock Mode cho tới khi Backend cục bộ sẵn sàng ở Phase 4.',
+        description: 'Hệ thống giữ nguyên chế độ hiện tại, không tự động chuyển sang Mock Mode.',
       });
     }
   };
@@ -108,10 +186,10 @@ export function SettingsPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">
-            Cài đặt hệ thống & Giao diện (Settings)
+            Cài đặt hệ thống &amp; Giao diện (Settings)
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Quản lý chủ đề hiển thị, tham số mô hình dự kiến, lớp phủ video, quyền riêng tư và chế độ API.
+            Quản lý chủ đề hiển thị, tham số AI mặc định (`GET/PATCH /api/v1/settings`), danh mục mô hình (`GET /api/v1/models`), quyền riêng tư và chế độ API.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -123,14 +201,13 @@ export function SettingsPage() {
           >
             Khôi phục mặc định
           </Button>
-          <Button type="submit" size="sm" icon={<Save className="h-3.5 w-3.5" />}>
+          <Button type="submit" size="sm" loading={saving} icon={<Save className="h-3.5 w-3.5" />}>
             Lưu cài đặt
           </Button>
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
-        {/* Giao diện Sáng / Tối */}
         <Card>
           <CardHeader>
             <CardTitle>Giao diện hiển thị (Theme)</CardTitle>
@@ -176,7 +253,6 @@ export function SettingsPage() {
           </CardContent>
         </Card>
 
-        {/* Chế độ Mock Mode & Live API Mode */}
         <Card>
           <CardHeader
             action={
@@ -187,10 +263,10 @@ export function SettingsPage() {
           >
             <CardTitle className="flex items-center gap-2">
               <Server className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-              Kết nối Backend & Chế độ API
+              Kết nối Backend &amp; Chế độ API
             </CardTitle>
             <CardDescription>
-              Không tự động chuyển sang Live Mode khi Backend hoàn chỉnh chưa sẵn sàng.
+              Không tự động chuyển sang Mock Mode khi Backend gặp lỗi; chuyển chế độ luôn do người dùng chủ động chọn.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -198,11 +274,10 @@ export function SettingsPage() {
               label="Chế độ nguồn dữ liệu"
               value={apiMode}
               options={[
-                { value: 'mock', label: 'Mock Mode (Khuyến nghị cho Phase 3)' },
-                { value: 'live', label: 'Live API Mode (Yêu cầu Backend cục bộ)' },
+                { value: 'live', label: 'Live API Mode (Backend 0.4.0 thật)' },
+                { value: 'mock', label: 'Mock Mode (Kiểm thử ngoại tuyến)' },
               ]}
               onChange={(e) => setApiMode(e.target.value as ApiMode)}
-              helperText="Chuyển sang Live Mode cần Backend cung cấp các endpoint trong API_CONTRACT."
             />
 
             <div className="space-y-1.5 rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-[11px] dark:border-slate-800 dark:bg-slate-950/60">
@@ -215,6 +290,12 @@ export function SettingsPage() {
               {health && (
                 <div className="text-emerald-700 dark:text-emerald-400">
                   Health: {health.status} ({health.service})
+                </div>
+              )}
+              {modelsCatalog && (
+                <div className="text-slate-700 dark:text-slate-300">
+                  Runtime: CPU={modelsCatalog.cpuAvailable ? 'OK' : 'NO'} • GPU=
+                  {modelsCatalog.gpuAvailable ? 'CUDA OK' : 'Không khả dụng'}
                 </div>
               )}
               {lastHealthError && (
@@ -234,12 +315,11 @@ export function SettingsPage() {
           </CardContent>
         </Card>
 
-        {/* Cấu hình mô hình và tham số suy luận */}
         <Card>
           <CardHeader>
-            <CardTitle>Tham số mô hình & Suy luận</CardTitle>
+            <CardTitle>Tham số mô hình &amp; Suy luận (Backend 0.4.0)</CardTitle>
             <CardDescription>
-              Tham số sẽ áp dụng trực tiếp cho bộ lọc Overlay và gửi kèm khi kết nối Backend thật.
+              Các tham số mặc định sẽ chốt thành snapshot khi tạo phiên mới (không thay đổi giữa chừng khi phiên đang chạy).
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -247,11 +327,16 @@ export function SettingsPage() {
               label="Model selection"
               value={modelName}
               options={[
-                { value: 'yolov8n-sim-demo', label: 'YOLOv8n (Nhẹ — ưu tiên tốc độ CPU)' },
-                { value: 'yolov8s-sim-demo', label: 'YOLOv8s (Cân bằng độ chính xác/tốc độ)' },
-                { value: 'yolov8n-pose-sim-demo', label: 'YOLOv8n + MediaPipe Pose (Diễn tập)' },
+                { value: 'combined', label: 'combined — YOLO26n + MediaPipe Pose Lite' },
+                { value: 'yolo26n', label: 'yolo26n — Chỉ phát hiện vật thể' },
+                { value: 'pose-lite', label: 'pose-lite — Chỉ ước lượng tư thế (CPU)' },
               ]}
-              onChange={(e) => setModelName(e.target.value as AiModelOption)}
+              onChange={(e) => {
+                const next = e.target.value as AiModelOption;
+                setModelName(next);
+                setDetectionEnabled(next !== 'pose-lite');
+                setPoseEnabled(next !== 'yolo26n');
+              }}
             />
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -259,8 +344,13 @@ export function SettingsPage() {
                 label="Thiết bị xử lý (CPU / GPU)"
                 value={computeDevice}
                 options={[
-                  { value: 'cpu', label: 'CPU (Mặc định Phase 1)' },
-                  { value: 'gpu', label: 'GPU (Chỉ dùng sau khi kiểm chứng CUDA)' },
+                  { value: 'cpu', label: 'CPU (Mặc định)' },
+                  {
+                    value: 'gpu',
+                    label: modelsCatalog?.gpuAvailable
+                      ? 'GPU (CUDA khả dụng — Pose vẫn chạy CPU)'
+                      : 'GPU (Chờ CUDA runtime)',
+                  },
                 ]}
                 onChange={(e) => setComputeDevice(e.target.value as ComputeDevice)}
               />
@@ -268,7 +358,7 @@ export function SettingsPage() {
                 label="Input image size"
                 value={String(inputImageSize)}
                 options={[
-                  { value: '320', label: '320 × 320 px' },
+                  { value: '320', label: '320 × 320 px (Nhanh)' },
                   { value: '416', label: '416 × 416 px' },
                   { value: '640', label: '640 × 640 px (Mặc định)' },
                   { value: '1280', label: '1280 × 1280 px' },
@@ -277,35 +367,75 @@ export function SettingsPage() {
               />
             </div>
 
-            <Input
-              label="Confidence threshold (0.10 – 0.95)"
-              type="number"
-              step="0.05"
-              min="0.10"
-              max="0.95"
-              value={thresholdInput}
-              onChange={(e) => {
-                setThresholdInput(e.target.value);
-                validateThreshold(e.target.value);
-              }}
-              error={thresholdError}
-              helperText="Ngưỡng lọc hiển thị Bounding Box trên Live Monitoring."
-            />
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <Input
+                label="Confidence threshold (0.10 – 0.95)"
+                type="number"
+                step="0.05"
+                min="0.10"
+                max="0.95"
+                value={thresholdInput}
+                onChange={(e) => {
+                  setThresholdInput(e.target.value);
+                  validateThreshold(e.target.value);
+                }}
+                error={thresholdError}
+              />
+              <Input
+                label="Frame step (1 – 120)"
+                type="number"
+                min="1"
+                max="120"
+                value={frameStepInput}
+                onChange={(e) => {
+                  setFrameStepInput(e.target.value);
+                  validateFrameStep(e.target.value);
+                }}
+                error={frameStepError}
+              />
+            </div>
+
+            <div className="space-y-1 border-t border-slate-100 pt-3 dark:border-slate-800">
+              <Switch
+                label="Bật phát hiện vật thể (detectionEnabled)"
+                checked={detectionEnabled}
+                onChange={setDetectionEnabled}
+              />
+              <Switch
+                label="Bật ước lượng tư thế (poseEnabled)"
+                checked={poseEnabled}
+                onChange={setPoseEnabled}
+              />
+              <Switch
+                label="Bật xem trước ảnh AI mặc định (previewEnabled)"
+                description="Mặc định false để tiết kiệm băng thông RAM/JPEG; có thể bật cho từng phiên."
+                checked={previewEnabled}
+                onChange={setPreviewEnabled}
+              />
+            </div>
           </CardContent>
         </Card>
 
-        {/* Tùy chọn lớp hiển thị & Quyền riêng tư */}
         <div className="space-y-5">
           <Card>
             <CardHeader>
-              <CardTitle>Tùy chọn hiển thị Overlay</CardTitle>
-              <CardDescription>Cấu hình mặc định cho trang Live Monitoring.</CardDescription>
+              <CardTitle>Tùy chọn Overlay chốt trước khi start phiên</CardTitle>
+              <CardDescription>
+                Ở Live Mode, Backend vẽ trực tiếp overlay lên khung hình JPEG/MJPEG; thay đổi cờ này áp dụng cho phiên mới.
+              </CardDescription>
             </CardHeader>
             <CardContent className="space-y-1">
               <Switch
                 label="Hiển thị Bounding Box"
                 checked={overlays.showBoundingBox}
                 onChange={(v) => setOverlays((prev) => ({ ...prev, showBoundingBox: v }))}
+              />
+              <Switch
+                label="Hiển thị nhãn lớp & Confidence"
+                checked={overlays.showLabelsAndConfidence}
+                onChange={(v) =>
+                  setOverlays((prev) => ({ ...prev, showLabelsAndConfidence: v }))
+                }
               />
               <Switch
                 label="Hiển thị Pose Landmark"
@@ -332,12 +462,12 @@ export function SettingsPage() {
                 Cấu hình quyền riêng tư (Bắt buộc)
               </CardTitle>
               <CardDescription>
-                Các chính sách bảo vệ quyền riêng tư của dự án luôn được duy trì cố định.
+                Các chính sách bảo vệ quyền riêng tư của dự án luôn được duy trì cố định ở cả Frontend lẫn Backend.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-2.5 text-xs">
               <div className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2 dark:border-slate-800">
-                <span>Không lưu video mặc định</span>
+                <span>Không lưu video / khung hình / pose landmark vào DB</span>
                 <Badge variant="success">
                   <CheckCircle2 className="h-3 w-3" /> Đang bật
                 </Badge>
@@ -355,7 +485,7 @@ export function SettingsPage() {
                 </Badge>
               </div>
               <p className="pt-1 text-[11px] text-slate-500 dark:text-slate-400">
-                LocalStorage chỉ lưu tùy chọn giao diện (theme, bộ lọc overlay, tham số UI), tuyệt đối không lưu token bí mật, video hay thông tin cá nhân.
+                LocalStorage chỉ lưu tùy chọn giao diện không nhạy cảm, tuyệt đối không lưu cameraToken, bí mật hay dữ liệu cá nhân.
               </p>
             </CardContent>
           </Card>

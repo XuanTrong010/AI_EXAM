@@ -21,7 +21,7 @@ import { useAsyncData } from '../../hooks/useAsyncData';
 import { formatMetric } from '../../utils/format';
 
 export function AnalyticsPage() {
-  const { apiClient, settings } = useAppContext();
+  const { apiClient } = useAppContext();
   const [selectedSessionId, setSelectedSessionId] = useState<string>('all');
   const [showDemoTemplate, setShowDemoTemplate] = useState<boolean>(false);
 
@@ -39,14 +39,19 @@ export function AnalyticsPage() {
     { value: 'all', label: 'Toàn bộ các phiên thử nghiệm' },
     ...(sessionsQuery.data?.items ?? []).map((s) => ({
       value: s.sessionId,
-      label: `${s.sessionId} — ${s.name.slice(0, 36)}`,
+      label: `${s.sessionId.slice(0, 10)} — ${s.name.slice(0, 36)}`,
     })),
   ];
+
+  // Chỉ cho phép xem mẫu bố cục minh họa trong Mock Mode; ở Live Mode tuyệt đối không dựng số liệu giả
+  const canShowDemoTemplate = Boolean(
+    data && data.isMock && data.realEvaluationResults.length === 0 && data.demoEvaluationTemplates.length > 0,
+  );
 
   const evaluationRows =
     data && data.realEvaluationResults.length > 0
       ? data.realEvaluationResults
-      : showDemoTemplate && data
+      : canShowDemoTemplate && showDemoTemplate && data
         ? data.demoEvaluationTemplates
         : [];
 
@@ -58,7 +63,7 @@ export function AnalyticsPage() {
             Phân tích hiệu năng mô hình (Analytics)
           </h2>
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Theo dõi FPS, Latency, thời gian inference, thống kê lớp vật thể và bảng đánh giá mô hình.
+            Theo dõi FPS, Latency, thời gian inference, thống kê lớp vật thể và trạng thái đánh giá khoa học.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -81,8 +86,8 @@ export function AnalyticsPage() {
         </div>
       </div>
 
-      {settings.apiMode === 'mock' && (
-        <MockDataNotice text="Biểu đồ hiệu năng và thống kê vật thể đang sử dụng dữ liệu minh họa (Mock Mode). Các chỉ số đánh giá khoa học (Precision, Recall, F1, mAP) chỉ hiển thị khi có kết quả thực nghiệm thật từ AI Engine / Backend." />
+      {apiClient.mode === 'mock' && (
+        <MockDataNotice text="Biểu đồ hiệu năng và thống kê vật thể đang sử dụng dữ liệu minh họa (Mock Mode). Các chỉ số đánh giá khoa học (Precision, Recall, F1, mAP) chỉ hiển thị khi có kết quả thực nghiệm thật." />
       )}
 
       {loading && (
@@ -98,22 +103,27 @@ export function AnalyticsPage() {
 
       {!loading && !error && data && (
         <>
-          {/* KPI hiệu năng xử lý */}
           <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <StatCard
               title="FPS trung bình"
               value={formatMetric(data.avgFps, 'FPS')}
-              subtitle={data.isMock ? 'Dữ liệu minh họa' : 'Đo thực tế'}
-              badgeText={data.isMock ? 'Mock' : 'Measured'}
-              badgeVariant={data.isMock ? 'mock' : 'info'}
+              subtitle={
+                data.isMock
+                  ? 'Dữ liệu minh họa'
+                  : data.avgFps !== null
+                    ? 'Đo thực tế từ Backend'
+                    : 'Chưa có phiên hoàn tất'
+              }
+              badgeText={data.isMock ? 'Mock' : data.avgFps !== null ? 'Measured' : 'Chưa có dữ liệu'}
+              badgeVariant={data.isMock ? 'mock' : data.avgFps !== null ? 'info' : 'neutral'}
               icon={<Gauge className="h-4.5 w-4.5" />}
             />
             <StatCard
               title="Latency trung bình"
               value={formatMetric(data.avgLatencyMs, 'ms')}
               subtitle={`Inference: ${formatMetric(data.avgInferenceMs, 'ms')}`}
-              badgeText={data.isMock ? 'Mock' : 'Measured'}
-              badgeVariant={data.isMock ? 'mock' : 'info'}
+              badgeText={data.isMock ? 'Mock' : data.avgLatencyMs !== null ? 'Measured' : 'Chưa có dữ liệu'}
+              badgeVariant={data.isMock ? 'mock' : data.avgLatencyMs !== null ? 'info' : 'neutral'}
               icon={<Timer className="h-4.5 w-4.5" />}
             />
             <StatCard
@@ -131,26 +141,32 @@ export function AnalyticsPage() {
                   ? `${data.cpuUsageAvgPercent ?? 0}% / ${data.gpuUsageAvgPercent ?? 'N/A'}`
                   : 'Chưa có dữ liệu'
               }
-              subtitle="Chờ telemetry từ Backend (Phase 4)"
-              badgeText="Chờ Backend"
+              subtitle="Backend 0.4.0 chưa thu thập telemetry phần cứng"
+              badgeText="Không khả dụng"
               badgeVariant="neutral"
               icon={<Cpu className="h-4.5 w-4.5" />}
             />
           </section>
 
-          {/* Biểu đồ FPS / Latency / Inference & Lớp vật thể */}
           <section className="grid grid-cols-1 gap-4 xl:grid-cols-2">
             <Card>
               <CardHeader
                 action={data.isMock ? <Badge variant="mock">Mock Data</Badge> : undefined}
               >
-                <CardTitle>FPS, Latency & Thời gian Inference</CardTitle>
+                <CardTitle>FPS, Latency &amp; Thời gian Inference</CardTitle>
                 <CardDescription>
                   So sánh tốc độ xử lý khung hình cùng độ trễ tổng và thời gian suy luận.
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <PerformanceChart data={data.timeSeries} showInference />
+                {data.timeSeries.length === 0 ? (
+                  <EmptyState
+                    title="Chưa có dữ liệu chuỗi thời gian"
+                    description="Chạy ít nhất một phiên AI trong phạm vi đang chọn để hiển thị biểu đồ hiệu năng thực tế."
+                  />
+                ) : (
+                  <PerformanceChart data={data.timeSeries} showInference />
+                )}
               </CardContent>
             </Card>
 
@@ -160,35 +176,43 @@ export function AnalyticsPage() {
               >
                 <CardTitle>Thống kê theo lớp vật thể quan sát</CardTitle>
                 <CardDescription>
-                  Phân bố số lần phát hiện các lớp vật thể mẫu trong cảnh diễn tập.
+                  Phân bố số lần phát hiện các lớp vật thể nghiên cứu trong cảnh diễn tập.
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <ObjectClassChart data={data.objectClassStats} />
+                {data.objectClassStats.length === 0 ? (
+                  <EmptyState
+                    title="Chưa có thống kê lớp vật thể"
+                    description="Biểu đồ sẽ hiển thị khi có khung hình phát hiện được đối tượng (person, cell phone, book, laptop, backpack, bottle)."
+                  />
+                ) : (
+                  <ObjectClassChart data={data.objectClassStats} />
+                )}
               </CardContent>
             </Card>
           </section>
 
-          {/* Đánh giá mô hình: Precision, Recall, F1, mAP & So sánh cấu hình */}
           <Card>
             <CardHeader
               action={
-                data.realEvaluationResults.length === 0 ? (
+                canShowDemoTemplate ? (
                   <Switch
                     label="Xem bố cục minh họa (Mock)"
                     checked={showDemoTemplate}
                     onChange={setShowDemoTemplate}
                   />
-                ) : (
+                ) : data.realEvaluationResults.length > 0 ? (
                   <Badge variant="success">Kết quả thực nghiệm thật</Badge>
+                ) : (
+                  <Badge variant="neutral">Chưa có tập gán nhãn</Badge>
                 )
               }
             >
               <CardTitle>
-                Chỉ số đánh giá mô hình (Precision, Recall, F1-Score, mAP) & So sánh cấu hình
+                Chỉ số đánh giá mô hình (Precision, Recall, F1-Score, mAP) &amp; So sánh cấu hình
               </CardTitle>
               <CardDescription>
-                Chỉ hiển thị số liệu nghiên cứu thật khi AI Engine (Phase 1) và Backend hoàn tất đánh giá trên tập kiểm thử được duyệt.
+                Chỉ hiển thị số liệu nghiên cứu thật khi có bộ dữ liệu gán nhãn và kết quả đánh giá được duyệt. Không hiển thị kết quả thực nghiệm giả.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -196,7 +220,7 @@ export function AnalyticsPage() {
                 <EmptyState
                   icon={<FlaskConical className="h-5 w-5" />}
                   title="Chưa có dữ liệu đánh giá thực nghiệm thật"
-                  description="Hiện chưa có kết quả Precision, Recall, F1-Score hoặc mAP từ Backend/Phase 1. Giao diện giữ trạng thái trống theo nguyên tắc trung thực khoa học (không tự tạo số liệu thực nghiệm giả). Bạn có thể bật công tắc phía trên nếu muốn xem trước bố cục bảng so sánh minh họa."
+                  description="Backend hiện trả mảng kết quả đánh giá rỗng vì chưa có tập kiểm thử gán nhãn độc lập để tính Precision, Recall, F1-Score hoặc mAP. Giao diện giữ trạng thái trống trung thực, tuyệt đối không bịa số liệu."
                 />
               ) : (
                 <div className="space-y-4">

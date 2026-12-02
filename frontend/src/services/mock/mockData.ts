@@ -1,29 +1,98 @@
 import type {
+  CamerasInventory,
   DetectionBox,
   EvaluationMetricsSummary,
   FrameAnalysisResult,
+  ModelsCatalog,
   ObjectClassStat,
   ObservationEvent,
   PerformancePoint,
   PoseKeypoint,
   PoseSkeletonConnection,
   Session,
+  SourceItem,
 } from '../../types/domain';
 
 /**
- * Dữ liệu tổng hợp (Mock / Demo) dùng cho phát triển giao diện độc lập ở Phase 3.
- * Tuyệt đối không chứa thông tin cá nhân thật hay kết luận gian lận.
+ * Dữ liệu tổng hợp (Mock / Demo) dùng cho chế độ kiểm thử ngoại tuyến (Mock Mode).
+ * Đồng bộ schema Backend 0.4.0; tuyệt đối không chứa thông tin cá nhân thật hay kết luận gian lận.
  */
+
+export const MOCK_MODELS_CATALOG: ModelsCatalog = {
+  cpuAvailable: true,
+  gpuAvailable: false,
+  models: [
+    {
+      modelId: 'yolo26n',
+      name: 'YOLO26n (Mock)',
+      available: true,
+      detectionEnabled: true,
+      poseEnabled: false,
+      devices: ['cpu'],
+      classes: ['person', 'cell phone', 'book', 'laptop', 'backpack', 'bottle'],
+    },
+    {
+      modelId: 'pose-lite',
+      name: 'MediaPipe Pose Lite (Mock)',
+      available: true,
+      detectionEnabled: false,
+      poseEnabled: true,
+      devices: ['cpu'],
+      classes: [],
+    },
+    {
+      modelId: 'combined',
+      name: 'Combined YOLO26n + Pose Lite (Mock)',
+      available: true,
+      detectionEnabled: true,
+      poseEnabled: true,
+      devices: ['cpu'],
+      classes: ['person', 'cell phone', 'book', 'laptop', 'backpack', 'bottle'],
+    },
+  ],
+};
+
+export const MOCK_SOURCES: SourceItem[] = [
+  { sourceId: 'synthetic_demo_front.avi', sourceType: 'video', bytes: 539992 },
+  { sourceId: 'synthetic_demo_angle.avi', sourceType: 'video', bytes: 612400 },
+  { sourceId: 'synthetic_person.png', sourceType: 'image', bytes: 1701168 },
+];
+
+export const MOCK_CAMERAS: CamerasInventory = {
+  enabled: false,
+  enumerationSupported: true,
+  devices: [
+    {
+      sourceId: 'webcam:0',
+      index: 0,
+      name: '[Mock] Integrated Camera (Chưa kiểm chứng vật lý)',
+      deviceToken: '0'.repeat(64),
+      backend: 'dshow',
+      captureStatus: 'not_tested',
+    },
+    {
+      sourceId: 'webcam:1',
+      index: 1,
+      name: '[Mock] DroidCam Video (Chưa kiểm chứng vật lý)',
+      deviceToken: '1'.repeat(64),
+      backend: 'dshow',
+      captureStatus: 'not_tested',
+    },
+  ],
+  errorCode: null,
+};
 
 export const INITIAL_MOCK_SESSIONS: Session[] = [
   {
     sessionId: 'sim-sess-001',
     name: 'Diễn tập góc chính diện — Kịch bản đặt điện thoại trên bàn',
-    videoSource: 'synthetic://exam-room-sim-front-01.demo',
+    videoSource: 'synthetic_demo_front.avi',
+    sourceType: 'video',
+    createdAt: '2026-12-01T07:14:50Z',
     startedAt: '2026-12-01T07:15:00Z',
     endedAt: null,
-    status: 'active',
-    modelName: 'yolov8n-sim-demo',
+    status: 'running',
+    modelName: 'combined',
     computeDevice: 'cpu',
     notes: 'Video mô phỏng ánh sáng chuẩn phòng học, không chứa dữ liệu cá nhân thật.',
     totalFrames: 4320,
@@ -31,15 +100,18 @@ export const INITIAL_MOCK_SESSIONS: Session[] = [
     avgFps: 24.4,
     avgLatencyMs: 41.2,
     isMock: true,
+    stopReason: null,
   },
   {
     sessionId: 'sim-sess-002',
     name: 'Diễn tập góc nghiêng 30° — Kiểm tra che khuất vùng tay',
-    videoSource: 'synthetic://exam-room-sim-angle-02.demo',
+    videoSource: 'synthetic_demo_angle.avi',
+    sourceType: 'video',
+    createdAt: '2026-12-01T06:09:40Z',
     startedAt: '2026-12-01T06:10:00Z',
     endedAt: '2026-12-01T06:24:30Z',
     status: 'completed',
-    modelName: 'yolov8n-pose-sim-demo',
+    modelName: 'pose-lite',
     computeDevice: 'cpu',
     notes: 'Đánh giá ổn định ước lượng tư thế khi có vật cản trên mặt bàn.',
     totalFrames: 20880,
@@ -47,47 +119,56 @@ export const INITIAL_MOCK_SESSIONS: Session[] = [
     avgFps: 19.8,
     avgLatencyMs: 50.6,
     isMock: true,
+    stopReason: 'eof',
   },
   {
     sessionId: 'sim-sess-003',
-    name: 'Diễn tập ánh sáng yếu — Kiểm tra độ nhạy confidence 0.45',
-    videoSource: 'synthetic://exam-room-sim-lowlight-03.demo',
+    name: 'Diễn tập ánh sáng yếu — Kiểm tra độ nhạy confidence 0.25',
+    videoSource: 'synthetic_demo_front.avi',
+    sourceType: 'video',
+    createdAt: '2026-11-30T14:19:30Z',
     startedAt: '2026-11-30T14:20:00Z',
     endedAt: '2026-11-30T14:32:10Z',
     status: 'completed',
-    modelName: 'yolov8s-sim-demo',
+    modelName: 'yolo26n',
     computeDevice: 'cpu',
     notes: 'Thử nghiệm độ nhiễu khung hình khi đèn phòng giảm cường độ.',
     totalFrames: 17520,
-    observationCount: 3,
+    observationCount: 2,
     avgFps: 14.6,
     avgLatencyMs: 68.4,
     isMock: true,
+    stopReason: 'eof',
   },
   {
     sessionId: 'sim-sess-004',
     name: 'Diễn tập nhiều người di chuyển qua nền phòng',
-    videoSource: 'synthetic://exam-room-sim-multi-04.demo',
+    videoSource: 'synthetic_demo_angle.avi',
+    sourceType: 'video',
+    createdAt: '2026-11-30T08:59:10Z',
     startedAt: '2026-11-30T09:00:00Z',
     endedAt: '2026-11-30T09:08:45Z',
-    status: 'stopped',
-    modelName: 'yolov8n-sim-demo',
+    status: 'completed',
+    modelName: 'yolo26n',
     computeDevice: 'cpu',
     notes: 'Dừng thủ công sau khi kiểm tra kịch bản có người đi ngang nền.',
     totalFrames: 12600,
-    observationCount: 2,
+    observationCount: 1,
     avgFps: 23.1,
     avgLatencyMs: 43.3,
     isMock: true,
+    stopReason: 'user_stop',
   },
   {
     sessionId: 'sim-sess-005',
     name: 'Kiểm tra nguồn cục bộ lỗi định dạng giả lập',
-    videoSource: 'synthetic://exam-room-sim-corrupt-05.demo',
+    videoSource: 'synthetic_person.png',
+    sourceType: 'image',
+    createdAt: '2026-11-29T16:39:50Z',
     startedAt: '2026-11-29T16:40:00Z',
     endedAt: '2026-11-29T16:40:12Z',
-    status: 'error',
-    modelName: 'yolov8n-sim-demo',
+    status: 'failed',
+    modelName: 'yolo26n',
     computeDevice: 'cpu',
     notes: 'Mô phỏng trạng thái lỗi đọc nguồn video để kiểm thử xử lý lỗi UI.',
     totalFrames: 0,
@@ -95,6 +176,7 @@ export const INITIAL_MOCK_SESSIONS: Session[] = [
     avgFps: null,
     avgLatencyMs: null,
     isMock: true,
+    stopReason: 'source_error',
   },
 ];
 
@@ -115,7 +197,7 @@ export const INITIAL_MOCK_EVENTS: ObservationEvent[] = [
     reviewStatus: 'unreviewed',
     reviewerNote: '',
     reviewedAt: null,
-    modelVersion: 'mock-yolov8n-v0',
+    modelVersion: 'mock-yolo26n-v0',
     isMock: true,
   },
   {
@@ -133,7 +215,7 @@ export const INITIAL_MOCK_EVENTS: ObservationEvent[] = [
     reviewStatus: 'confirmed_observation',
     reviewerNote: 'Xác nhận góc đầu xoay sang trái trong kịch bản diễn tập số 2.',
     reviewedAt: '2026-12-01T07:18:10Z',
-    modelVersion: 'mock-yolov8n-v0',
+    modelVersion: 'mock-yolo26n-v0',
     isMock: true,
   },
   {
@@ -151,7 +233,7 @@ export const INITIAL_MOCK_EVENTS: ObservationEvent[] = [
     reviewStatus: 'dismissed',
     reviewerNote: 'Vật thể là giấy nháp hợp lệ đặt sẵn trong cảnh mô phỏng.',
     reviewedAt: '2026-12-01T07:19:02Z',
-    modelVersion: 'mock-yolov8n-v0',
+    modelVersion: 'mock-yolo26n-v0',
     isMock: true,
   },
   {
@@ -169,7 +251,7 @@ export const INITIAL_MOCK_EVENTS: ObservationEvent[] = [
     reviewStatus: 'uncertain',
     reviewerNote: 'Ánh sáng phản chiếu vào vỏ máy tính cầm tay, cần đối chiếu lại đoạn clip.',
     reviewedAt: '2026-12-01T07:20:45Z',
-    modelVersion: 'mock-yolov8n-v0',
+    modelVersion: 'mock-yolo26n-v0',
     isMock: true,
   },
   {
@@ -187,7 +269,7 @@ export const INITIAL_MOCK_EVENTS: ObservationEvent[] = [
     reviewStatus: 'unreviewed',
     reviewerNote: '',
     reviewedAt: null,
-    modelVersion: 'mock-yolov8n-v0',
+    modelVersion: 'mock-yolo26n-v0',
     isMock: true,
   },
   {
@@ -205,7 +287,7 @@ export const INITIAL_MOCK_EVENTS: ObservationEvent[] = [
     reviewStatus: 'confirmed_observation',
     reviewerNote: 'Điểm khớp cổ tay phải bị khuất bởi mép bàn diễn tập.',
     reviewedAt: '2026-12-01T06:26:00Z',
-    modelVersion: 'mock-yolov8n-pose-v0',
+    modelVersion: 'mock-pose-lite-v0',
     isMock: true,
   },
   {
@@ -223,7 +305,7 @@ export const INITIAL_MOCK_EVENTS: ObservationEvent[] = [
     reviewStatus: 'unreviewed',
     reviewerNote: '',
     reviewedAt: null,
-    modelVersion: 'mock-yolov8n-pose-v0',
+    modelVersion: 'mock-pose-lite-v0',
     isMock: true,
   },
   {
@@ -239,7 +321,7 @@ export const INITIAL_MOCK_EVENTS: ObservationEvent[] = [
     reviewStatus: 'dismissed',
     reviewerNote: 'Mất điểm khớp ngắn do chuyển động nhanh; không xem là sự kiện đáng chú ý.',
     reviewedAt: '2026-12-01T06:28:15Z',
-    modelVersion: 'mock-yolov8n-pose-v0',
+    modelVersion: 'mock-pose-lite-v0',
     isMock: true,
   },
   {
@@ -255,15 +337,15 @@ export const INITIAL_MOCK_EVENTS: ObservationEvent[] = [
       { label: 'cell phone', confidence: 0.84, bboxNormalized: [0.64, 0.61, 0.08, 0.13] },
     ],
     reviewStatus: 'confirmed_observation',
-    reviewerNote: 'Thiết bị mô phỏng đặt cạnh cạnh bàn phía phải.',
+    reviewerNote: 'Thiết bị mô phỏng đặt cạnh bàn phía phải.',
     reviewedAt: '2026-12-01T06:29:40Z',
-    modelVersion: 'mock-yolov8n-pose-v0',
+    modelVersion: 'mock-pose-lite-v0',
     isMock: true,
   },
   {
     eventId: 'evt-sim-1010',
     sessionId: 'sim-sess-003',
-    sessionName: 'Diễn tập ánh sáng yếu — Kiểm tra độ nhạy confidence 0.45',
+    sessionName: 'Diễn tập ánh sáng yếu — Kiểm tra độ nhạy confidence 0.25',
     eventType: 'phone_visible',
     startOffsetMs: 36500,
     endOffsetMs: 41000,
@@ -275,25 +357,25 @@ export const INITIAL_MOCK_EVENTS: ObservationEvent[] = [
     reviewStatus: 'uncertain',
     reviewerNote: 'Độ sáng thấp khiến confidence giảm dưới 0.65.',
     reviewedAt: '2026-11-30T14:40:00Z',
-    modelVersion: 'mock-yolov8s-v0',
+    modelVersion: 'mock-yolo26n-v0',
     isMock: true,
   },
   {
     eventId: 'evt-sim-1011',
     sessionId: 'sim-sess-003',
-    sessionName: 'Diễn tập ánh sáng yếu — Kiểm tra độ nhạy confidence 0.45',
+    sessionName: 'Diễn tập ánh sáng yếu — Kiểm tra độ nhạy confidence 0.25',
     eventType: 'object_near_desk',
     startOffsetMs: 74200,
     endOffsetMs: 77800,
     occurredAt: '2026-11-30T14:21:14Z',
     confidence: 0.63,
     detectedObjects: [
-      { label: 'notebook', confidence: 0.63, bboxNormalized: [0.22, 0.67, 0.15, 0.11] },
+      { label: 'book', confidence: 0.63, bboxNormalized: [0.22, 0.67, 0.15, 0.11] },
     ],
     reviewStatus: 'unreviewed',
     reviewerNote: '',
     reviewedAt: null,
-    modelVersion: 'mock-yolov8s-v0',
+    modelVersion: 'mock-yolo26n-v0',
     isMock: true,
   },
   {
@@ -312,7 +394,7 @@ export const INITIAL_MOCK_EVENTS: ObservationEvent[] = [
     reviewStatus: 'confirmed_observation',
     reviewerNote: 'Người hỗ trợ diễn tập đi ngang phía sau bàn để kiểm thử phát hiện đa đối tượng.',
     reviewedAt: '2026-11-30T09:15:00Z',
-    modelVersion: 'mock-yolov8n-v0',
+    modelVersion: 'mock-yolo26n-v0',
     isMock: true,
   },
 ];
@@ -335,18 +417,18 @@ export const MOCK_OBJECT_CLASS_STATS: ObjectClassStat[] = [
   { className: 'cell phone', displayLabel: 'Điện thoại (vật thể mẫu)', count: 47, avgConfidence: 0.79 },
   { className: 'book', displayLabel: 'Tài liệu / Sổ tay', count: 31, avgConfidence: 0.68 },
   { className: 'laptop', displayLabel: 'Thiết bị màn hình', count: 18, avgConfidence: 0.74 },
-  { className: 'cup', displayLabel: 'Vật dụng bàn học', count: 24, avgConfidence: 0.71 },
+  { className: 'bottle', displayLabel: 'Vật dụng bàn học', count: 24, avgConfidence: 0.71 },
 ];
 
 /**
- * Mẫu cấu hình minh họa UI (chỉ hiện khi người dùng bật công tắc xem mẫu bố cục).
+ * Mẫu cấu hình minh họa UI (chỉ hiện trong Mock Mode khi người dùng chủ động bật).
  * Ghi nhãn rõ ràng không phải kết quả thực nghiệm thật.
  */
 export const DEMO_EVALUATION_TEMPLATES: EvaluationMetricsSummary[] = [
   {
     configId: 'demo-cfg-1',
     configName: '[Minh họa UI] Baseline CPU 640px',
-    modelName: 'yolov8n-sim-demo',
+    modelName: 'yolo26n',
     inputSize: 640,
     device: 'cpu',
     precision: 0.84,
@@ -360,9 +442,9 @@ export const DEMO_EVALUATION_TEMPLATES: EvaluationMetricsSummary[] = [
   },
   {
     configId: 'demo-cfg-2',
-    configName: '[Minh họa UI] Cấu hình nhỏ 416px',
-    modelName: 'yolov8n-sim-demo',
-    inputSize: 416,
+    configName: '[Minh họa UI] Cấu hình nhỏ 320px',
+    modelName: 'yolo26n',
+    inputSize: 320,
     device: 'cpu',
     precision: 0.79,
     recall: 0.74,
@@ -375,8 +457,8 @@ export const DEMO_EVALUATION_TEMPLATES: EvaluationMetricsSummary[] = [
   },
   {
     configId: 'demo-cfg-3',
-    configName: '[Minh họa UI] Mô hình lớn hơn 640px',
-    modelName: 'yolov8s-sim-demo',
+    configName: '[Minh họa UI] Combined 640px',
+    modelName: 'combined',
     inputSize: 640,
     device: 'cpu',
     precision: 0.88,
@@ -403,10 +485,6 @@ export const POSE_SKELETON_CONNECTIONS: PoseSkeletonConnection[] = [
   { from: 'left_hip', to: 'right_hip' },
 ];
 
-/**
- * Tạo khung kết quả phân tích mô phỏng đồng bộ với offsetMs của cảnh diễn tập tổng hợp.
- * Mọi tọa độ được chuẩn hóa trong [0..1] để VideoOverlay tự co giãn chính xác.
- */
 export function buildSyntheticFrameAnalysis(offsetMs: number): FrameAnalysisResult {
   const sec = (offsetMs % 60000) / 1000;
   const swayX = Math.sin(sec * 0.7) * 0.025;
@@ -445,8 +523,8 @@ export function buildSyntheticFrameAnalysis(offsetMs: number): FrameAnalysisResu
   if (deskObjectVisible) {
     detections.push({
       id: 'det-book-1',
-      label: 'notebook',
-      displayLabel: 'notebook (bàn học)',
+      label: 'book',
+      displayLabel: 'book (bàn học)',
       confidence: 0.72,
       x: 0.18,
       y: 0.66,
@@ -495,5 +573,10 @@ export function buildSyntheticFrameAnalysis(offsetMs: number): FrameAnalysisResu
     detections,
     poseKeypoints,
     isMock: true,
+    detectionEnabled: true,
+    poseEnabled: true,
+    width: 960,
+    height: 540,
+    previewAvailable: true,
   };
 }

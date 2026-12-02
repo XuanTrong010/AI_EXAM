@@ -1,5 +1,5 @@
 import type { ResearchReport } from '../types/domain';
-import { EVENT_TYPE_LABELS, formatOffsetMs, REVIEW_STATUS_LABELS } from './format';
+import { formatOffsetMs, getEventTypeLabel, REVIEW_STATUS_LABELS } from './format';
 
 /**
  * Chuyển giá trị sang ô CSV an toàn, chống công thức Excel (=, +, -, @).
@@ -42,7 +42,7 @@ export function buildReportCsv(report: ResearchReport): string {
     report.modelName,
     ev.eventId,
     ev.eventType,
-    EVENT_TYPE_LABELS[ev.eventType],
+    getEventTypeLabel(ev.eventType),
     ev.startOffsetMs,
     formatOffsetMs(ev.startOffsetMs),
     ev.endOffsetMs,

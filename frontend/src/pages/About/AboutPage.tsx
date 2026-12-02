@@ -11,7 +11,7 @@ const AI_ROLES = [
   {
     name: 'Codex',
     role: 'AI Engine & Backend',
-    scope: 'Xây dựng nền tảng Phase 0, AI Engine (Phase 1), Backend FastAPI, WebSocket và SQLite.',
+    scope: 'Phát triển AI Engine (YOLO26n + MediaPipe Pose Lite), quản lý nguồn/camera DirectShow, preview JPEG/MJPEG, FastAPI 0.4.0 (33 REST operations), SQLite và WebSocket.',
   },
   {
     name: 'Claude Code',
@@ -20,24 +20,26 @@ const AI_ROLES = [
   },
   {
     name: 'Google Antigravity',
-    role: 'Frontend & UI/UX',
-    scope: 'Thiết kế Design System, phát triển giao diện React/TypeScript/Tailwind và kiểm thử trải nghiệm người dùng (Phase 3).',
+    role: 'Frontend & Tích hợp hệ thống',
+    scope: 'Thiết kế Design System, phát triển 8 trang React/TypeScript/Tailwind và tích hợp end-to-end với Backend 0.4.0 ở Phase 4.',
   },
 ];
 
 const TECH_STACK = [
   'React 19',
   'TypeScript 5',
-  'Vite',
+  'Vite 8',
   'Tailwind CSS v4',
-  'React Router',
+  'React Router 7',
   'Lucide Icons',
-  'Recharts',
-  'Vitest + RTL',
-  'FastAPI (Backend)',
-  'WebSocket (Metadata)',
-  'OpenCV / YOLO / MediaPipe (AI Engine)',
-  'Obsidian Vault (Bộ nhớ chung)',
+  'Recharts 3',
+  'Vitest + RTL + Playwright',
+  'FastAPI 0.4.0 (33 REST ops)',
+  'WebSocket Metadata',
+  'YOLO26n + MediaPipe Pose Lite',
+  'OpenCV DirectShow + JPEG/MJPEG',
+  'SQLite Metadata',
+  'Obsidian Vault',
 ];
 
 export function AboutPage() {
@@ -52,7 +54,6 @@ export function AboutPage() {
         </p>
       </div>
 
-      {/* Giải thích quan trọng nhất: Nhận diện vật thể != Kết luận gian lận */}
       <div className="rounded-xl border border-amber-200 bg-amber-50/80 p-5 dark:border-amber-900/70 dark:bg-amber-950/30">
         <div className="flex items-start gap-3">
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
@@ -61,7 +62,7 @@ export function AboutPage() {
               Mô hình nhận diện vật thể KHÔNG phải mô hình kết luận gian lận
             </h3>
             <p className="text-xs leading-relaxed text-amber-900 dark:text-amber-300">
-              Trong AI Exam Guard, các mô hình thị giác máy tính (như YOLO hoặc ước lượng tư thế) chỉ phát hiện sự hiện diện của vật thể (ví dụ: <code>phone_visible</code>) hoặc thay đổi tư thế ở một mốc thời gian nhất định kèm độ tin cậy kỹ thuật (confidence). Độ tin cậy này phản ánh mức độ chắc chắn về hình ảnh vật thể, <strong>không phải xác suất gian lận hay ý định cá nhân</strong>. Mọi đánh giá ngữ cảnh và quyết định cuối cùng hoàn toàn thuộc về con người.
+              Trong AI Exam Guard, các mô hình thị giác máy tính (YOLO26n và MediaPipe Pose Lite) chỉ phát hiện sự hiện diện của vật thể (ví dụ: <code>phone_visible</code>, <code>multiple_persons_in_frame</code>) ở một mốc thời gian nhất định kèm độ tin cậy kỹ thuật (confidence). Độ tin cậy này phản ánh mức độ chắc chắn về hình ảnh vật thể, <strong>không phải xác suất gian lận hay ý định cá nhân</strong>. Mọi đánh giá ngữ cảnh và quyết định cuối cùng hoàn toàn thuộc về con người.
             </p>
           </div>
         </div>
@@ -81,7 +82,7 @@ export function AboutPage() {
               Nghiên cứu và xây dựng hệ thống cục bộ hỗ trợ giảng viên hoặc nhóm nghiên cứu rà soát nhanh các đoạn video diễn tập phòng thi dựa trên các quan sát trung lập có mốc thời gian (<code>offset_ms</code>).
             </p>
             <p>
-              Hệ thống cung cấp giao diện quản lý phiên thử nghiệm, xem lại lịch sử sự kiện để con người xác nhận hoặc bỏ qua, đo lường hiệu năng xử lý (FPS, Latency) và xuất báo cáo thực nghiệm có thể truy ngược cấu hình mô hình.
+              Hệ thống cung cấp giao diện chọn nguồn video/camera, xem trước JPEG/MJPEG, quản lý phiên thử nghiệm, xem lại lịch sử sự kiện để con người xác nhận hoặc bỏ qua, đo lường hiệu năng xử lý (FPS, Latency) và xuất báo cáo thực nghiệm (CSV/JSON) có thể truy ngược cấu hình mô hình.
             </p>
           </CardContent>
         </Card>
@@ -90,16 +91,16 @@ export function AboutPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Layers className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-              Kiến trúc tổng quan
+              Kiến trúc tích hợp (Phase 4)
             </CardTitle>
             <CardDescription>Kiến trúc module cục bộ một máy, tách biệt rõ trách nhiệm.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
             <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 font-mono text-[11px] dark:border-slate-800 dark:bg-slate-950/60">
-              Video mô phỏng cục bộ → ai_engine/ (OpenCV + YOLO/Pose) → backend/ (FastAPI + SQLite + WebSocket) → frontend/ (React + TypeScript) → Con người xem xét
+              File/Camera DirectShow → ai_engine/ (YOLO26n + Pose Lite) → backend/ (FastAPI 0.4.0 + SQLite + JPEG/MJPEG + WebSocket) → frontend/ (React + TypeScript) → Con người xem xét
             </div>
             <p>
-              Ở Phase 3, <code>frontend/</code> phát triển độc lập trên lớp <code>ExamGuardApiClient</code> với <code>MockApiService</code>, sẵn sàng chuyển đổi sang <code>RealApiService</code> khi Backend hoàn thiện ở Phase 4 mà không cần viết lại giao diện.
+              <code>frontend/</code> kết nối trực tiếp Backend thật qua <code>RealApiService</code> và <code>RealWebSocketClient</code>, đồng thời giữ chế độ Mock Mode riêng dành cho kiểm thử ngoại tuyến (không tự chuyển sang Mock khi Backend lỗi).
             </p>
           </CardContent>
         </Card>
@@ -134,7 +135,7 @@ export function AboutPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Lock className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-              Nguyên tắc quyền riêng tư & Giới hạn hệ thống
+              Nguyên tắc quyền riêng tư &amp; Giới hạn hệ thống
             </CardTitle>
             <CardDescription>Ranh giới đạo đức và kỹ thuật bắt buộc.</CardDescription>
           </CardHeader>
@@ -144,9 +145,9 @@ export function AboutPage() {
                 Nguyên tắc bảo vệ quyền riêng tư
               </h4>
               <ul className="mt-1 list-disc space-y-1 pl-4">
-                <li>Chỉ sử dụng video mô phỏng hoặc dữ liệu đã có sự đồng ý rõ ràng.</li>
-                <li>Xử lý cục bộ trên máy; mặc định không lưu video, không truyền dữ liệu cá nhân ra ngoài.</li>
-                <li>Không nhận dạng danh tính khuôn mặt, không suy luận cảm xúc, không chấm điểm cá nhân.</li>
+                <li>Chỉ sử dụng video mô phỏng hoặc dữ liệu diễn tập đã có sự đồng ý rõ ràng.</li>
+                <li>Xử lý cục bộ trên máy; không lưu video, ảnh JPEG hay pose landmark vào cơ sở dữ liệu.</li>
+                <li>Không tự động bật camera; không nhận dạng danh tính, cảm xúc hay chấm điểm cá nhân.</li>
               </ul>
             </div>
             <div>
@@ -155,8 +156,8 @@ export function AboutPage() {
               </h4>
               <ul className="mt-1 list-disc space-y-1 pl-4">
                 <li>Chịu ảnh hưởng bởi ánh sáng yếu, góc máy khuất và vật thể tương tự nhau.</li>
-                <li>Mất khớp tư thế hoặc che khuất phải ghi nhận là thiếu dữ liệu (<code>unknown</code>), không suy diễn bất thường.</li>
-                <li>Phase 3 hoạt động với Mock API; kết nối AI Engine và Backend thật thuộc Phase 4.</li>
+                <li>Chưa có tập kiểm thử gán nhãn độc lập để công bố Precision/Recall/F1/mAP thực nghiệm.</li>
+                <li>Chỉ hỗ trợ một nguồn hoạt động tại một thời điểm trên một tiến trình Uvicorn cục bộ.</li>
               </ul>
             </div>
           </CardContent>

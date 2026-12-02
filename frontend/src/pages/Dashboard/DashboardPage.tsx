@@ -28,7 +28,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../..
 import { CardSkeleton, EmptyState, ErrorState, MockDataNotice } from '../../components/ui/States';
 import { useAppContext } from '../../contexts/AppContext';
 import { useAsyncData } from '../../hooks/useAsyncData';
-import { formatIsoDateTime, formatMetric } from '../../utils/format';
+import { formatIsoDateTime, formatMetric, getModelLabel } from '../../utils/format';
 
 export function DashboardPage() {
   const { apiClient, settings, connectionState, health } = useAppContext();
@@ -42,16 +42,16 @@ export function DashboardPage() {
       case 'mock_ready':
         return 'Mô phỏng sẵn sàng (Mock)';
       case 'running':
-        return 'Đang xử lý';
+        return 'Đang xử lý AI';
       case 'idle':
-        return 'Chờ nguồn video';
+        return 'Sẵn sàng (Chờ phiên)';
       default:
-        return 'Chưa kết nối AI Engine';
+        return 'Chưa sẵn sàng';
     }
   };
 
   const backendStatusText =
-    settings.apiMode === 'mock'
+    apiClient.mode === 'mock'
       ? 'Mock Mode'
       : connectionState === 'connected'
         ? 'Đã kết nối (/health OK)'
@@ -87,7 +87,7 @@ export function DashboardPage() {
         </div>
       </div>
 
-      {settings.apiMode === 'mock' && <MockDataNotice />}
+      {apiClient.mode === 'mock' && <MockDataNotice />}
 
       {loading && (
         <div className="space-y-4">
@@ -114,7 +114,6 @@ export function DashboardPage() {
 
       {!loading && !error && data && (
         <>
-          {/* Hàng KPI chính */}
           <section
             aria-label="Chỉ số tổng quan"
             className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
@@ -131,8 +130,8 @@ export function DashboardPage() {
             <StatCard
               title="Phiên đang hoạt động"
               value={data.activeSessions}
-              subtitle="Nguồn mô phỏng cục bộ"
-              badgeText={data.activeSessions > 0 ? 'Đang mở' : 'Nghỉ'}
+              subtitle="Nguồn mô phỏng / diễn tập cục bộ"
+              badgeText={data.activeSessions > 0 ? 'Đang chạy' : 'Nghỉ'}
               badgeVariant={data.activeSessions > 0 ? 'success' : 'neutral'}
               icon={<Activity className="h-4.5 w-4.5" />}
               accentClass="bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400"
@@ -149,7 +148,7 @@ export function DashboardPage() {
             <StatCard
               title="Trạng thái xử lý AI"
               value={aiStatusLabel(data.aiStatus)}
-              subtitle={`Mô hình cấu hình: ${settings.modelName}`}
+              subtitle={`Mặc định: ${getModelLabel(settings.modelName)}`}
               badgeText={settings.computeDevice.toUpperCase()}
               badgeVariant="neutral"
               icon={<Cpu className="h-4.5 w-4.5" />}
@@ -157,7 +156,6 @@ export function DashboardPage() {
             />
           </section>
 
-          {/* Hàng KPI hiệu năng & kết nối */}
           <section
             aria-label="Hiệu năng và kết nối"
             className="grid grid-cols-1 gap-4 md:grid-cols-3"
@@ -165,17 +163,27 @@ export function DashboardPage() {
             <StatCard
               title="FPS trung bình"
               value={formatMetric(data.avgFps, 'FPS')}
-              subtitle={data.isMock ? 'Số liệu minh họa (Demo)' : 'Đo theo phiên xử lý'}
-              badgeText={data.isMock ? 'Demo' : 'Measured'}
-              badgeVariant={data.isMock ? 'mock' : 'info'}
+              subtitle={
+                data.isMock
+                  ? 'Số liệu minh họa (Demo)'
+                  : data.avgFps === null
+                    ? 'Chưa có dữ liệu đo từ phiên chạy'
+                    : 'FPS xử lý đo thực tế'
+              }
+              badgeText={data.isMock ? 'Demo' : data.avgFps !== null ? 'Measured' : 'Chưa có dữ liệu'}
+              badgeVariant={data.isMock ? 'mock' : data.avgFps !== null ? 'info' : 'neutral'}
               icon={<Gauge className="h-4.5 w-4.5" />}
             />
             <StatCard
               title="Latency trung bình"
               value={formatMetric(data.avgLatencyMs, 'ms')}
-              subtitle="Độ trễ khung hình đầu-cuối"
-              badgeText={data.isMock ? 'Demo' : 'Measured'}
-              badgeVariant={data.isMock ? 'mock' : 'info'}
+              subtitle={
+                data.avgLatencyMs === null
+                  ? 'Chạy một phiên AI để ghi nhận độ trễ'
+                  : 'Độ trễ xử lý khung hình'
+              }
+              badgeText={data.isMock ? 'Demo' : data.avgLatencyMs !== null ? 'Measured' : 'Chưa có dữ liệu'}
+              badgeVariant={data.isMock ? 'mock' : data.avgLatencyMs !== null ? 'info' : 'neutral'}
               icon={<Timer className="h-4.5 w-4.5" />}
             />
             <StatCard
@@ -183,12 +191,12 @@ export function DashboardPage() {
               value={backendStatusText}
               subtitle={
                 health
-                  ? `Dịch vụ: ${health.service}`
-                  : 'Chưa nối Backend thật (thuộc Phase 4)'
+                  ? `Dịch vụ: ${health.service}${health.latencyMs !== undefined ? ` (${health.latencyMs}ms)` : ''}`
+                  : 'Kiểm tra tiến trình Backend tại cổng 8000'
               }
-              badgeText={settings.apiMode === 'mock' ? 'Mock API' : connectionState}
+              badgeText={apiClient.mode === 'mock' ? 'Mock API' : connectionState}
               badgeVariant={
-                settings.apiMode === 'mock'
+                apiClient.mode === 'mock'
                   ? 'mock'
                   : connectionState === 'connected'
                     ? 'success'
@@ -198,29 +206,31 @@ export function DashboardPage() {
             />
           </section>
 
-          {/* Biểu đồ hiệu năng và sự kiện */}
           <section className="grid grid-cols-1 gap-4 xl:grid-cols-2">
             <Card>
               <CardHeader
-                action={
-                  data.isMock ? <Badge variant="mock">Mock Data</Badge> : undefined
-                }
+                action={data.isMock ? <Badge variant="mock">Mock Data</Badge> : undefined}
               >
-                <CardTitle>Biểu đồ hiệu năng (FPS & Latency)</CardTitle>
+                <CardTitle>Biểu đồ hiệu năng (FPS &amp; Latency)</CardTitle>
                 <CardDescription>
                   Diễn biến tốc độ xử lý khung hình và độ trễ theo mốc thời gian phiên thử nghiệm.
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <PerformanceChart data={data.performanceSeries} />
+                {data.performanceSeries.length === 0 ? (
+                  <EmptyState
+                    title="Chưa có chuỗi dữ liệu hiệu năng"
+                    description="Hãy tạo và chạy một phiên AI trong mục Giám sát trực tiếp hoặc Phiên thử nghiệm để ghi nhận FPS và Latency thực tế."
+                  />
+                ) : (
+                  <PerformanceChart data={data.performanceSeries} />
+                )}
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader
-                action={
-                  data.isMock ? <Badge variant="mock">Mock Data</Badge> : undefined
-                }
+                action={data.isMock ? <Badge variant="mock">Mock Data</Badge> : undefined}
               >
                 <CardTitle>Số lượng sự kiện quan sát theo thời gian</CardTitle>
                 <CardDescription>
@@ -228,12 +238,18 @@ export function DashboardPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <EventsTimelineChart data={data.performanceSeries} />
+                {data.performanceSeries.length === 0 ? (
+                  <EmptyState
+                    title="Chưa có dữ liệu sự kiện theo thời gian"
+                    description="Các mốc quan sát sẽ hiển thị sau khi phiên phân tích AI ghi nhận dữ liệu."
+                  />
+                ) : (
+                  <EventsTimelineChart data={data.performanceSeries} />
+                )}
               </CardContent>
             </Card>
           </section>
 
-          {/* Danh sách phiên thử nghiệm gần đây */}
           <Card>
             <CardHeader
               action={
@@ -255,7 +271,7 @@ export function DashboardPage() {
               <CardContent>
                 <EmptyState
                   title="Chưa có phiên thử nghiệm nào"
-                  description="Tạo phiên thử nghiệm mới từ video mô phỏng cục bộ để bắt đầu quan sát."
+                  description="Tạo phiên thử nghiệm mới từ nguồn video/ảnh mô phỏng trên máy chủ để bắt đầu."
                   action={
                     <Link to="/sessions">
                       <Button size="sm">Đi tới trang Phiên thử nghiệm</Button>
@@ -272,21 +288,21 @@ export function DashboardPage() {
                     <TableHeaderCell>Mô hình</TableHeaderCell>
                     <TableHeaderCell>Trạng thái</TableHeaderCell>
                     <TableHeaderCell>Sự kiện</TableHeaderCell>
-                    <TableHeaderCell>Bắt đầu</TableHeaderCell>
+                    <TableHeaderCell>Tạo / Bắt đầu</TableHeaderCell>
                   </tr>
                 </TableHead>
                 <TableBody>
                   {data.recentSessions.map((session) => (
                     <TableRow key={session.sessionId}>
                       <TableCell className="font-mono text-xs text-slate-500 dark:text-slate-400">
-                        {session.sessionId}
+                        {session.sessionId.slice(0, 12)}
                       </TableCell>
                       <TableCell>
                         <div className="font-medium text-slate-900 dark:text-slate-100">
                           {session.name}
                         </div>
                         <div className="text-xs text-slate-500 dark:text-slate-400">
-                          {session.videoSource}
+                          {session.videoSource} ({session.sourceType})
                         </div>
                       </TableCell>
                       <TableCell>
@@ -297,7 +313,7 @@ export function DashboardPage() {
                       </TableCell>
                       <TableCell>{session.observationCount}</TableCell>
                       <TableCell className="text-xs whitespace-nowrap text-slate-500 dark:text-slate-400">
-                        {formatIsoDateTime(session.startedAt)}
+                        {formatIsoDateTime(session.startedAt ?? session.createdAt)}
                       </TableCell>
                     </TableRow>
                   ))}

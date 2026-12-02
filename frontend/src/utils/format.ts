@@ -1,13 +1,17 @@
-import type { ObservationEventType, ReviewStatus, SessionStatus } from '../types/domain';
+import type { ReviewStatus, SessionStatus } from '../types/domain';
 
-export const EVENT_TYPE_LABELS: Record<ObservationEventType, string> = {
+export const EVENT_TYPE_LABELS: Record<string, string> = {
   phone_visible: 'Phát hiện vật thể dạng điện thoại',
+  multiple_persons_in_frame: 'Nhiều người trong khung hình',
   object_near_desk: 'Vật thể gần khu vực bàn',
   head_turn_sustained: 'Hướng đầu xoay kéo dài',
   hand_occlusion_region: 'Vùng tay bị che khuất',
-  multiple_persons_in_frame: 'Nhiều người trong khung hình',
   unknown: 'Thiếu dữ liệu quan sát',
 };
+
+export function getEventTypeLabel(eventType: string): string {
+  return EVENT_TYPE_LABELS[eventType] ?? `Quan sát (${eventType})`;
+}
 
 export const REVIEW_STATUS_LABELS: Record<ReviewStatus, string> = {
   unreviewed: 'Chưa xem xét',
@@ -17,11 +21,31 @@ export const REVIEW_STATUS_LABELS: Record<ReviewStatus, string> = {
 };
 
 export const SESSION_STATUS_LABELS: Record<SessionStatus, string> = {
-  active: 'Đang hoạt động',
+  created: 'Mới tạo',
+  starting: 'Đang khởi động',
+  running: 'Đang chạy',
+  stopping: 'Đang dừng',
   completed: 'Đã hoàn thành',
-  stopped: 'Đã dừng',
-  error: 'Lỗi xử lý',
+  failed: 'Lỗi / Thất bại',
 };
+
+export const MODEL_LABELS: Record<string, string> = {
+  yolo26n: 'YOLO26n (Phát hiện vật thể)',
+  'pose-lite': 'MediaPipe Pose Lite (Ước lượng tư thế CPU)',
+  combined: 'Combined (YOLO26n + MediaPipe Pose)',
+};
+
+export function getModelLabel(modelName: string): string {
+  return MODEL_LABELS[modelName] ?? modelName;
+}
+
+export function isTerminalSessionStatus(status: SessionStatus): boolean {
+  return status === 'completed' || status === 'failed';
+}
+
+export function isActiveSessionStatus(status: SessionStatus): boolean {
+  return status === 'starting' || status === 'running' || status === 'stopping';
+}
 
 /**
  * Định dạng offset_ms trong video thành chuỗi mm:ss.S (ví dụ: 01:12.4).
@@ -38,7 +62,7 @@ export function formatOffsetMs(offsetMs: number): string {
 /**
  * Định dạng mốc thời gian ISO 8601 sang định dạng đọc được theo tiếng Việt.
  */
-export function formatIsoDateTime(iso: string | null): string {
+export function formatIsoDateTime(iso: string | null | undefined): string {
   if (!iso) return '—';
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso;
@@ -62,4 +86,10 @@ export function formatMetric(value: number | null | undefined, unit = '', decima
     return 'Chưa có dữ liệu';
   }
   return `${value.toFixed(decimals)}${unit ? ` ${unit}` : ''}`;
+}
+
+export function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
