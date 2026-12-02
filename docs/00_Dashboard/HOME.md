@@ -76,3 +76,7 @@ Mốc mới nhất **PARTIAL/NOT_READY toàn Phase 5**; cácREADYPhase 4 phía t
 ## Đưa mã nguồn lên GitHub — 2026-12-02
 
 Repository đích [AI_EXAM](https://github.com/XuanTrong010/AI_EXAM), chuẩn bị publish theo yêu cầu mới. [[GITHUB_PUBLISH_HANDOFF]], [[GITHUB_PUBLISH_RESULTS]].
+
+### Xác minh sau push
+
+Đã push và đối chiếu SHA GitHub: main/phase-5 chứa AI/Backend/Colab, feature/frontend giữ sourceFrontend riêng. Không force/merge, không đổi visibility. Notebook27cell đọc qua API thành công; chưa chạy Colab thật. [[GITHUB_PUBLISH_HANDOFF]], [[GITHUB_PUBLISH_RESULTS]].

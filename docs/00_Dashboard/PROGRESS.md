@@ -86,3 +86,7 @@ Colab: PREPARED_NOT_COLAB_TESTED.166pytestPASS,9cell offline WindowsPASS, wheelL
 ## Đưa mã nguồn lên GitHub — 2026-12-02
 
 GitHub publication PREPARED theo ủy quyền mới; trạng thái sẽ cập nhật sau đối chiếu refs. [[GITHUB_PUBLISH_HANDOFF]].
+
+### Xác minh sau push
+
+Đã push và đối chiếu SHA GitHub: main/phase-5 chứa AI/Backend/Colab, feature/frontend giữ sourceFrontend riêng. Không force/merge, không đổi visibility. Notebook27cell đọc qua API thành công; chưa chạy Colab thật. [[GITHUB_PUBLISH_HANDOFF]], [[GITHUB_PUBLISH_RESULTS]].

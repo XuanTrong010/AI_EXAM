@@ -19,8 +19,11 @@ vẫn BLOCKED; notebook không tự tạo nhãn hoặc checkpoint để thay th�
 
 ## 2. Chuẩn bị mã nguồn trên GitHub
 
-Checkout hiện tại ở nhánh `phase-5/ai-performance-research`, HEAD `dcb4f7ecb0667b540bb3d5255bd43931d35e4aed`.
-HEAD là mốc Phase 0; AI Engine/Backend/research và tài liệu các phase sau có nhiều thay đổi chưa commit.
+Khi bắt đầu chuẩn bị Colab, checkout ở nhánh phase-5 với HEADPhase0 và phần AI/research chưa commit.
+Sau yêu cầu publish mới, code đã được commit/push lên [AI_EXAM](https://github.com/XuanTrong010/AI_EXAM):
+`main` và `phase-5/ai-performance-research` chứa AI/Backend/Colab; `feature/frontend` chứa Frontend riêng.
+Notebook điền sẵn URL và REPO_REF=main, không cần tự tạo repo hoặc push lại để bắt đầu dùng.
+Chưa merge các nhánh thành một bản tích hợp Frontend mới; đây là công bố mã nguồn theo các nhánh hiện có.
 **Chỉ push notebook không đủ:** bản clone cần cả AI Engine, research và các file hỗ trợ đã review.
 Repository đích cho nhiệm vụ publish mới: https://github.com/XuanTrong010/AI_EXAM (Public).
 Người dùng đã yêu cầu Codex commit/push vào repository này sau nhiệm vụ chuẩn bị Colab.

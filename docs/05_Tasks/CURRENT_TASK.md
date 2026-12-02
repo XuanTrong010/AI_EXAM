@@ -58,3 +58,7 @@ Nhiệm vụ chuẩn bị Colab đã thực hiện; còn chưa xác minh runtime
 ## Đưa mã nguồn lên GitHub — 2026-12-02
 
 Yêu cầu mới: commit/push mã nguồn vào repository do người dùng chỉ định. [[GITHUB_PUBLISH_TASK]], [[GITHUB_PUBLISH_HANDOFF]]. Phase5 vẫn PARTIAL.
+
+### Xác minh sau push
+
+Đã push và đối chiếu SHA GitHub: main/phase-5 chứa AI/Backend/Colab, feature/frontend giữ sourceFrontend riêng. Không force/merge, không đổi visibility. Notebook27cell đọc qua API thành công; chưa chạy Colab thật. [[GITHUB_PUBLISH_HANDOFF]], [[GITHUB_PUBLISH_RESULTS]].

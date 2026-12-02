@@ -70,3 +70,7 @@ COLAB-01: workflow offline, không sửa AI Engine/Backend/Frontend. COLAB-02: d
 ## Đưa mã nguồn lên GitHub — 2026-12-02
 
 PUB-01: Người dùng đã yêu cầu commit/push vào URL GitHub chỉ định, repository Public có sẵn đang trống. PUB-02: tạo main/nhánhAI và snapshot Frontend riêng, không tự merge. PUB-03: chỉ stage file đã rà, không force-push; xác minh SHA từ server. Không publish env/dữ liệu/model/cache. [[GITHUB_PUBLISH_HANDOFF]].
+
+### Xác minh sau push
+
+Đã push và đối chiếu SHA GitHub: main/phase-5 chứa AI/Backend/Colab, feature/frontend giữ sourceFrontend riêng. Không force/merge, không đổi visibility. Notebook27cell đọc qua API thành công; chưa chạy Colab thật. [[GITHUB_PUBLISH_HANDOFF]], [[GITHUB_PUBLISH_RESULTS]].

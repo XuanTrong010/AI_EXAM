@@ -63,3 +63,7 @@ Colabnative/dependencygraph/clone/Drive chưa kiểm; Python3.13 bị guard đ�
 ## Đưa mã nguồn lên GitHub — 2026-12-02
 
 Không phát hiện issue trong scanner trước publish; heuristic có giới hạn. BundleFrontend>500kB và Graphify lỗi uvtrampoline giữ nguyên; camera/dataset/Colabnative vẫn chưa nghiệm thu. [[GITHUB_PUBLISH_RESULTS]].
+
+### Xác minh sau push
+
+Đã push và đối chiếu SHA GitHub: main/phase-5 chứa AI/Backend/Colab, feature/frontend giữ sourceFrontend riêng. Không force/merge, không đổi visibility. Notebook27cell đọc qua API thành công; chưa chạy Colab thật. [[GITHUB_PUBLISH_HANDOFF]], [[GITHUB_PUBLISH_RESULTS]].

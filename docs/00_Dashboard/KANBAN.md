@@ -71,4 +71,8 @@ Không còn công việc triển khai bướcCodex đang chạy. [[PHASE_4_TASKS
 ## Đưa mã nguồn lên GitHub — 2026-12-02
 
 - [x] Kiểm nguồn trước publish GitHub.
-- [ ] Commit/push và xác minh SHA server. [[GITHUB_PUBLISH_TASK]].
+- [x] Commit/push và xác minh SHA server. [[GITHUB_PUBLISH_TASK]].
+
+### Xác minh sau push
+
+Đã push và đối chiếu SHA GitHub: main/phase-5 chứa AI/Backend/Colab, feature/frontend giữ sourceFrontend riêng. Không force/merge, không đổi visibility. Notebook27cell đọc qua API thành công; chưa chạy Colab thật. [[GITHUB_PUBLISH_HANDOFF]], [[GITHUB_PUBLISH_RESULTS]].

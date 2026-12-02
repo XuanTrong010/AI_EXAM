@@ -58,3 +58,7 @@ Tạo requirements-colab/notebook27cell/COLAB_GUIDE/research.colab_workflow/publ
 ## Đưa mã nguồn lên GitHub — 2026-12-02
 
 Chuẩn bị snapshot nguồn theo yêu cầu push GitHub; notebook điền URL thật/REPO_REFmain và README/guide liên kết repo. Source Frontend giữ nguyên, nhánh riêng. [[GITHUB_PUBLISH_HANDOFF]].
+
+### Xác minh sau push
+
+Đã push và đối chiếu SHA GitHub: main/phase-5 chứa AI/Backend/Colab, feature/frontend giữ sourceFrontend riêng. Không force/merge, không đổi visibility. Notebook27cell đọc qua API thành công; chưa chạy Colab thật. [[GITHUB_PUBLISH_HANDOFF]], [[GITHUB_PUBLISH_RESULTS]].

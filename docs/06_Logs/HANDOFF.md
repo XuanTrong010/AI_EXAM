@@ -84,3 +84,7 @@ Bàn giao [[COLAB_SETUP_HANDOFF]] và [COLAB_GUIDE](../../COLAB_GUIDE.md). Ngư�
 ## Đưa mã nguồn lên GitHub — 2026-12-02
 
 Đang chuẩn bị commit/push được người dùng yêu cầu. [[GITHUB_PUBLISH_HANDOFF]] ghi repository/nhánh, phạm vi và bằng chứng; không đổi trạng thái nghiệm thu Phase5.
+
+### Xác minh sau push
+
+Đã push và đối chiếu SHA GitHub: main/phase-5 chứa AI/Backend/Colab, feature/frontend giữ sourceFrontend riêng. Không force/merge, không đổi visibility. Notebook27cell đọc qua API thành công; chưa chạy Colab thật. [[GITHUB_PUBLISH_HANDOFF]], [[GITHUB_PUBLISH_RESULTS]].

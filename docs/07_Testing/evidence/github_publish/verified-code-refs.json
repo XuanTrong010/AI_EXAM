@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/XuanTrong010/AI_EXAM",
+  "visibility": "public",
+  "heads": {
+    "feature/frontend": "1ef93cb4349c6f76a0669469c57401019f5a56b9",
+    "main": "00772c0a9b412a91eda32961b12c4e1a2c09e6d4",
+    "phase-5/ai-performance-research": "00772c0a9b412a91eda32961b12c4e1a2c09e6d4"
+  },
+  "notebook_api_verified": true,
+  "notebook_cells": 27,
+  "main_source_directories_verified": true,
+  "colab_executed": false,
+  "main_has_frontend_source": false,
+  "frontend_source_branch": "feature/frontend"
+}

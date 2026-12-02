@@ -87,3 +87,7 @@ HTTPX kiểm /health200/statusok, Frontend200/HTML, Swagger /docs200. Không s�
 ## Đưa mã nguồn lên GitHub — 2026-12-02
 
 Trước publish: Frontend23testsPASS/buildPASS; scanner current363file vàFrontend207file không issue;198blob lịch sử nền không phát hiện secret pattern. Không coi đây là kiểm Colabnative. [[GITHUB_PUBLISH_RESULTS]].
+
+### Xác minh sau push
+
+Đã push và đối chiếu SHA GitHub: main/phase-5 chứa AI/Backend/Colab, feature/frontend giữ sourceFrontend riêng. Không force/merge, không đổi visibility. Notebook27cell đọc qua API thành công; chưa chạy Colab thật. [[GITHUB_PUBLISH_HANDOFF]], [[GITHUB_PUBLISH_RESULTS]].

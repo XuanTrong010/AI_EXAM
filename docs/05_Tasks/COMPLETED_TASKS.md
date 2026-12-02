@@ -52,3 +52,7 @@ Không đánh dấu xong toàn Phase 5 hoặc camera/training/evaluation. [[PHAS
 ## Đưa mã nguồn lên GitHub — 2026-12-02
 
 Đã rà phạm vi và kiểm trước publish; chưa đánh dấu push hoàn tất cho đến khi GitHub refs khớp. [[GITHUB_PUBLISH_TASK]].
+
+### Xác minh sau push
+
+Đã push và đối chiếu SHA GitHub: main/phase-5 chứa AI/Backend/Colab, feature/frontend giữ sourceFrontend riêng. Không force/merge, không đổi visibility. Notebook27cell đọc qua API thành công; chưa chạy Colab thật. [[GITHUB_PUBLISH_HANDOFF]], [[GITHUB_PUBLISH_RESULTS]].
