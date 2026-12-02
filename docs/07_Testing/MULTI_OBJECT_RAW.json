@@ -1,0 +1,501 @@
+{
+  "device": "cpu",
+  "image_size": 640,
+  "model": "yolo26n + pose_landmarker_lite",
+  "num_poses_configured": 4,
+  "model_initialization_ms": 1491.720299993176,
+  "class_metadata": {
+    "0": "person",
+    "1": "bicycle",
+    "2": "car",
+    "3": "motorcycle",
+    "4": "airplane",
+    "5": "bus",
+    "6": "train",
+    "7": "truck",
+    "8": "boat",
+    "9": "traffic light",
+    "10": "fire hydrant",
+    "11": "stop sign",
+    "12": "parking meter",
+    "13": "bench",
+    "14": "bird",
+    "15": "cat",
+    "16": "dog",
+    "17": "horse",
+    "18": "sheep",
+    "19": "cow",
+    "20": "elephant",
+    "21": "bear",
+    "22": "zebra",
+    "23": "giraffe",
+    "24": "backpack",
+    "25": "umbrella",
+    "26": "handbag",
+    "27": "tie",
+    "28": "suitcase",
+    "29": "frisbee",
+    "30": "skis",
+    "31": "snowboard",
+    "32": "sports ball",
+    "33": "kite",
+    "34": "baseball bat",
+    "35": "baseball glove",
+    "36": "skateboard",
+    "37": "surfboard",
+    "38": "tennis racket",
+    "39": "bottle",
+    "40": "wine glass",
+    "41": "cup",
+    "42": "fork",
+    "43": "knife",
+    "44": "spoon",
+    "45": "bowl",
+    "46": "banana",
+    "47": "apple",
+    "48": "sandwich",
+    "49": "orange",
+    "50": "broccoli",
+    "51": "carrot",
+    "52": "hot dog",
+    "53": "pizza",
+    "54": "donut",
+    "55": "cake",
+    "56": "chair",
+    "57": "couch",
+    "58": "potted plant",
+    "59": "bed",
+    "60": "dining table",
+    "61": "toilet",
+    "62": "tv",
+    "63": "laptop",
+    "64": "mouse",
+    "65": "remote",
+    "66": "keyboard",
+    "67": "cell phone",
+    "68": "microwave",
+    "69": "oven",
+    "70": "toaster",
+    "71": "sink",
+    "72": "refrigerator",
+    "73": "book",
+    "74": "clock",
+    "75": "vase",
+    "76": "scissors",
+    "77": "teddy bear",
+    "78": "hair drier",
+    "79": "toothbrush"
+  },
+  "cases": [
+    {
+      "scenario": "cgi_copies_1",
+      "cgi_copies_placed": 1,
+      "frame_size": [
+        320,
+        320
+      ],
+      "frame_index": 0,
+      "timestamp_s": 0.0,
+      "class_counts": {
+        "person": 1
+      },
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.897771418094635,
+          "bbox": [
+            38.39764404296875,
+            4.25640869140625,
+            276.34527587890625,
+            317.0860595703125
+          ],
+          "frame_index": 0,
+          "timestamp": 0.0
+        }
+      ],
+      "pose_count": 1,
+      "latency_ms": 1041.0199000034481,
+      "processing_fps": 0.9605964304781184,
+      "pose_landmarks_persisted": false
+    },
+    {
+      "scenario": "cgi_copies_3",
+      "cgi_copies_placed": 3,
+      "frame_size": [
+        960,
+        320
+      ],
+      "frame_index": 1,
+      "timestamp_s": 1.0,
+      "class_counts": {
+        "person": 3
+      },
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.9305163025856018,
+          "bbox": [
+            37.21412658691406,
+            3.669445276260376,
+            277.8781433105469,
+            308.1539306640625
+          ],
+          "frame_index": 1,
+          "timestamp": 1.0
+        },
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.9235513806343079,
+          "bbox": [
+            357.99737548828125,
+            3.7873892784118652,
+            596.9522705078125,
+            308.6131591796875
+          ],
+          "frame_index": 1,
+          "timestamp": 1.0
+        },
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.9235238432884216,
+          "bbox": [
+            678.1271362304688,
+            3.531855344772339,
+            917.0805053710938,
+            309.13201904296875
+          ],
+          "frame_index": 1,
+          "timestamp": 1.0
+        }
+      ],
+      "pose_count": 3,
+      "latency_ms": 68.68769999709912,
+      "processing_fps": 1.8022765636632692,
+      "pose_landmarks_persisted": false
+    },
+    {
+      "scenario": "cgi_copies_5",
+      "cgi_copies_placed": 5,
+      "frame_size": [
+        1600,
+        320
+      ],
+      "frame_index": 2,
+      "timestamp_s": 2.0,
+      "class_counts": {
+        "person": 5
+      },
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.8997092843055725,
+          "bbox": [
+            357.04595947265625,
+            3.2537269592285156,
+            597.2930297851562,
+            314.7740478515625
+          ],
+          "frame_index": 2,
+          "timestamp": 2.0
+        },
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.8953917026519775,
+          "bbox": [
+            676.8796997070312,
+            3.4152603149414062,
+            917.10888671875,
+            314.7606201171875
+          ],
+          "frame_index": 2,
+          "timestamp": 2.0
+        },
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.8948649168014526,
+          "bbox": [
+            37.72987365722656,
+            3.2775115966796875,
+            276.4177551269531,
+            313.68902587890625
+          ],
+          "frame_index": 2,
+          "timestamp": 2.0
+        },
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.8942957520484924,
+          "bbox": [
+            996.9329833984375,
+            3.417034149169922,
+            1237.161865234375,
+            314.7861328125
+          ],
+          "frame_index": 2,
+          "timestamp": 2.0
+        },
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.8863015174865723,
+          "bbox": [
+            1317.369384765625,
+            3.8739967346191406,
+            1556.15478515625,
+            314.9864501953125
+          ],
+          "frame_index": 2,
+          "timestamp": 2.0
+        }
+      ],
+      "pose_count": 0,
+      "latency_ms": 52.40449999109842,
+      "processing_fps": 2.5815065517531113,
+      "pose_landmarks_persisted": false
+    },
+    {
+      "scenario": "cgi_copies_10",
+      "cgi_copies_placed": 10,
+      "frame_size": [
+        1600,
+        640
+      ],
+      "frame_index": 3,
+      "timestamp_s": 3.0,
+      "class_counts": {
+        "person": 10
+      },
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.9094623923301697,
+          "bbox": [
+            356.9862976074219,
+            3.3209609985351562,
+            596.9458618164062,
+            313.2696533203125
+          ],
+          "frame_index": 3,
+          "timestamp": 3.0
+        },
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.9087358713150024,
+          "bbox": [
+            38.04109573364258,
+            3.7592124938964844,
+            275.4638366699219,
+            312.2441101074219
+          ],
+          "frame_index": 3,
+          "timestamp": 3.0
+        },
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.9039834141731262,
+          "bbox": [
+            676.7562255859375,
+            3.5137367248535156,
+            916.8366088867188,
+            313.1229553222656
+          ],
+          "frame_index": 3,
+          "timestamp": 3.0
+        },
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.9019992351531982,
+          "bbox": [
+            996.83349609375,
+            3.5915756225585938,
+            1236.880126953125,
+            313.0868225097656
+          ],
+          "frame_index": 3,
+          "timestamp": 3.0
+        },
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.8944621682167053,
+          "bbox": [
+            1317.4019775390625,
+            3.9744186401367188,
+            1555.61181640625,
+            313.7800598144531
+          ],
+          "frame_index": 3,
+          "timestamp": 3.0
+        },
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.8736139535903931,
+          "bbox": [
+            38.14607620239258,
+            324.7548522949219,
+            277.930419921875,
+            631.7926635742188
+          ],
+          "frame_index": 3,
+          "timestamp": 3.0
+        },
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.8734691143035889,
+          "bbox": [
+            678.0515747070312,
+            324.404052734375,
+            917.9020385742188,
+            631.5654907226562
+          ],
+          "frame_index": 3,
+          "timestamp": 3.0
+        },
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.8729882836341858,
+          "bbox": [
+            358.0938720703125,
+            324.3971252441406,
+            597.8976440429688,
+            631.69873046875
+          ],
+          "frame_index": 3,
+          "timestamp": 3.0
+        },
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.8729127049446106,
+          "bbox": [
+            998.0374145507812,
+            324.418701171875,
+            1237.8927001953125,
+            631.6497192382812
+          ],
+          "frame_index": 3,
+          "timestamp": 3.0
+        },
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.8703405857086182,
+          "bbox": [
+            1318.092041015625,
+            324.58837890625,
+            1556.9140625,
+            631.5521850585938
+          ],
+          "frame_index": 3,
+          "timestamp": 3.0
+        }
+      ],
+      "pose_count": 0,
+      "latency_ms": 46.32989998208359,
+      "processing_fps": 3.310047151693633,
+      "pose_landmarks_persisted": false
+    },
+    {
+      "scenario": "empty",
+      "cgi_copies_placed": 0,
+      "frame_size": [
+        640,
+        640
+      ],
+      "frame_index": 4,
+      "timestamp_s": 4.0,
+      "class_counts": {},
+      "detections": [],
+      "pose_count": 0,
+      "latency_ms": 45.961399999214336,
+      "processing_fps": 3.985958584063026,
+      "pose_landmarks_persisted": false
+    },
+    {
+      "scenario": "partial_occlusion",
+      "cgi_copies_placed": null,
+      "frame_size": [
+        640,
+        640
+      ],
+      "frame_index": 5,
+      "timestamp_s": 5.0,
+      "class_counts": {
+        "person": 1
+      },
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.9345106482505798,
+          "bbox": [
+            78.45088195800781,
+            7.261871337890625,
+            551.5101928710938,
+            316.6826171875
+          ],
+          "frame_index": 5,
+          "timestamp": 5.0
+        }
+      ],
+      "pose_count": 1,
+      "latency_ms": 55.84149999776855,
+      "processing_fps": 4.57929658809137,
+      "pose_landmarks_persisted": false
+    },
+    {
+      "scenario": "small_person",
+      "cgi_copies_placed": null,
+      "frame_size": [
+        640,
+        640
+      ],
+      "frame_index": 6,
+      "timestamp_s": 6.0,
+      "class_counts": {
+        "person": 1
+      },
+      "detections": [
+        {
+          "class_id": 0,
+          "class_name": "person",
+          "confidence": 0.8641951084136963,
+          "bbox": [
+            289.6806945800781,
+            280.81475830078125,
+            348.9662780761719,
+            357.06622314453125
+          ],
+          "frame_index": 6,
+          "timestamp": 6.0
+        }
+      ],
+      "pose_count": 0,
+      "latency_ms": 44.8024999932386,
+      "processing_fps": 5.165870950482047,
+      "pose_landmarks_persisted": false
+    }
+  ],
+  "is_mock": false,
+  "camera_opened": false,
+  "limitations": [
+    "Ghép lặp một ảnh CGI, không là cảnh phòng thi thật hoặc dataset độc lập.",
+    "N bản sao đặt vào ảnh không bảo đảm N detection/pose, không tính Precision/Recall/F1/mAP.",
+    "Chưa có fixture vật thể nhỏ/che khuất điện thoại, sách, laptop, backpack, bottle được gán nhãn."
+  ]
+}

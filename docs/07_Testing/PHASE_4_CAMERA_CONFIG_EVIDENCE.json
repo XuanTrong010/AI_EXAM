@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-01",
+  "scope": "Chỉ cấu hình quyền camera Phase4, không thay kiến trúc/Frontend hoặc mở camera.",
+  "tests": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "6",
+    "tests": "135",
+    "time": "17.756",
+    "timestamp": "2026-12-01T23:27:03.524789+07:00"
+  },
+  "passed": 129,
+  "failed": 0,
+  "skipped": 6,
+  "groups": {
+    "ai_engine": 51,
+    "backend": 82,
+    "test_health": 2
+  },
+  "command": ".\\.venv\\Scripts\\python.exe -X utf8 -m pytest -q -o faulthandler_timeout=20 --junitxml=.tools\\camera-config-tests.xml",
+  "skips": "3 test model Phase1,1 integration model Phase2,2 preview CPU/GPU; không bật opt-in model thật trong lượt cấu hình.",
+  "live": {
+    "before_restart": {
+      "enabled": false,
+      "devices": [
+        {
+          "sourceId": "webcam:0",
+          "name": "Integrated Camera"
+        },
+        {
+          "sourceId": "webcam:1",
+          "name": "DroidCam Video"
+        }
+      ]
+    },
+    "fresh_config_enabled": true,
+    "reason": "Missing local .env and unset process flag before fix; running process holds old snapshot.",
+    "after_restart": {
+      "enabled": true,
+      "enumeration_supported": true,
+      "devices": [
+        {
+          "sourceId": "webcam:0",
+          "name": "Integrated Camera",
+          "index": 0,
+          "selection_verified_without_capture": true,
+          "capture_status": "NOT_TESTED"
+        },
+        {
+          "sourceId": "webcam:1",
+          "name": "DroidCam Video",
+          "index": 1,
+          "selection_verified_without_capture": true,
+          "capture_status": "NOT_TESTED"
+        }
+      ],
+      "activation_guards": [
+        {
+          "sourceId": "webcam:0",
+          "without_activation_http": 403,
+          "error_code": "WEBCAM_DISABLED"
+        },
+        {
+          "sourceId": "webcam:1",
+          "without_activation_http": 403,
+          "error_code": "WEBCAM_DISABLED"
+        }
+      ],
+      "health_status": 200,
+      "frontend_status": 200,
+      "active_sessions": 0,
+      "cors_allowlist_preserved": true,
+      "capture_performed": false,
+      "physical_usb_camera": "NOT_TESTED; không có thiết bị USB riêng trong inventory hiện tại",
+      "phone_frames": "NOT_TESTED; driver DroidCam được liệt kê không chứng minh điện thoại đang truyền hình"
+    }
+  },
+  "local_dotenv_ignored": true,
+  "camera_capture": "NOT_PERFORMED",
+  "graphify_query": "Application Control policy blocked graphify.exe; không đổi Windows hoặc bypass."
+}

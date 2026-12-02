@@ -1,0 +1,9 @@
+{
+  "mode": "tracked_and_unignored",
+  "checked_files": 363,
+  "issues": [],
+  "limitations": [
+    "Heuristic, không chứng nhận không có secret hoặc dữ liệu cá nhân.",
+    ".gitignore không loại file đã được track; cần xem diff trước commit."
+  ]
+}

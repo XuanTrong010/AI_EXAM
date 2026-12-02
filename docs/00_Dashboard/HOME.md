@@ -11,7 +11,11 @@ tags:
 
 # Trang chủ AI Exam Guard
 
-## Trạng thái hiện tại
+## Mốc hiện tại — Phase 4 bước 1
+Backend/AI/nguồn/preview đã hoàn tất bước Codex, **READY_FOR_FRONTEND_INTEGRATION**.
+Xem [[PHASE_4_PROGRESS]] và [[PHASE_4_BACKEND_HANDOFF]]. Frontend và thiết bị vật lý chưa nghiệm thu.
+
+## Mốc Phase 0 — lịch sử
 Phase 0: khởi tạo dự án, bộ nhớ chung và Backend kiểm tra dịch vụ.
 Trạng thái nghiệm thu chính thức và bằng chứng nằm tại [[PROGRESS]] và [[TEST_RESULTS]].
 Chưa triển khai AI Engine, giao diện React, WebSocket hay SQLite.
@@ -45,3 +49,30 @@ Bật core plugin Templates và chọn `11_Templates` nếu cần chèn mẫu; t
 
 Dashboard và [[KANBAN]] đọc được khi chưa cài plugin cộng đồng.
 Truy vấn Dataview tùy chọn nằm ở [[PROGRESS]]; bảng thủ công là thông tin dự phòng.
+
+## Bàn giao Phase 2 — 2026-12-01
+## Mốc hiện tại
+Phase2 Backend đã triển khai/kiểm chứng, chờ review độc lập; các mục Phase0 bên trên là lịch sử.
+[[PHASE_2_PROGRESS]], [[PHASE_2_REPORT]], [[PHASE_2_HANDOFF]], [[PHASE_2_INTEGRATION_MATRIX]].
+
+## Bàn giao Phase 4 bước 1 — 2026-12-01
+Mốc mới nhất: **READY_FOR_FRONTEND_INTEGRATION**, Phase4 chỉ bướcCodex.
+[[PHASE_4_PROGRESS]], [[PHASE_4_BACKEND_HANDOFF]], [[PHASE_4_BACKEND_REPORT]], [[PHASE_4_TASKS]].
+Nội dung Phase0/2 phía trên giữ lịch sử; bướcUI/Claude và camera vật lý chưa nghiệm thu.
+
+## Sửa cấu hình camera Phase 4 — 2026-12-01
+[[PHASE_4_CAMERA_CONFIG_FIX]]: đã sửa quyền server và restart xác minh enabled=true, chưa mở camera.
+Hướng dẫn và kết quả [[PHASE_4_CAMERA_CONFIG_RESULTS]].
+
+## Phase 5 — 2026-12-02
+
+Mốc mới nhất **PARTIAL/NOT_READY toàn Phase 5**; cácREADYPhase 4 phía trên là lịch sử.157 pytestPASS,4 PlaywrightPASS,CGIA/B42run; cameraopenFAIL/dataset nhãnthiếu.
+[[PHASE_5_PROGRESS]], [[PHASE_5_REPORT]], [[PHASE_5_TASKS]], [[PHASE_5_CODEX_HANDOFF]].
+
+## Google Colab setup — 2026-12-02
+
+Đã chuẩn bị notebook Colab tổng hợp, dependencies riêng và hướng dẫn GitHub. Chưa chạy Colab thật; toàn Phase5 vẫn PARTIAL. [[COLAB_SETUP_HANDOFF]], [[COLAB_SETUP_RESULTS]], [[COLAB_SETUP_TASK]].
+
+## Đưa mã nguồn lên GitHub — 2026-12-02
+
+Repository đích [AI_EXAM](https://github.com/XuanTrong010/AI_EXAM), chuẩn bị publish theo yêu cầu mới. [[GITHUB_PUBLISH_HANDOFF]], [[GITHUB_PUBLISH_RESULTS]].

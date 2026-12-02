@@ -1,0 +1,67 @@
+{
+  "method": "pip --dry-run --no-deps --ignore-installed --only-binary=:all:, target Linux cp312 x86_64",
+  "installed_locally": false,
+  "full_linux_dependency_resolution": false,
+  "selected": [
+    {
+      "name": "ultralytics",
+      "version": "8.4.223",
+      "wheel": "ultralytics-8.4.223-py3-none-any.whl",
+      "sha256": "5ad521f0c8b15b5f73b0abb471e8691ca89fdce657f25dd929fa2d908f7eeed7"
+    },
+    {
+      "name": "mediapipe",
+      "version": "0.10.31",
+      "wheel": "mediapipe-0.10.31-py3-none-manylinux_2_28_x86_64.whl",
+      "sha256": "360de896205822419b14d7574c2812e08946769228f7548c31dd871b150d9bcc"
+    },
+    {
+      "name": "opencv-python",
+      "version": "4.11.0.86",
+      "wheel": "opencv_python-4.11.0.86-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "6b02611523803495003bd87362db3e1d2a0454a6a63025dc6658a9830570aa0d"
+    },
+    {
+      "name": "numpy",
+      "version": "2.2.6",
+      "wheel": "numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "fd83c01228a688733f1ded5201c678f0c53ecc1006ffbc404db9f7a899ac6249"
+    },
+    {
+      "name": "pytest",
+      "version": "8.3.5",
+      "wheel": "pytest-8.3.5-py3-none-any.whl",
+      "sha256": "c69214aa47deac29fad6c2a4f590b9c4a9fdb16a403176fe154b79c0b4d4d820"
+    },
+    {
+      "name": "onnx",
+      "version": "1.17.0",
+      "wheel": "onnx-1.17.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "4f3fb5cc4e2898ac5312a7dc03a65133dd2abf9a5e520e69afb880a7251ec97a"
+    },
+    {
+      "name": "onnxruntime",
+      "version": "1.20.1",
+      "wheel": "onnxruntime-1.20.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "bb71a814f66517a65628c9e4a2bb530a6edd2cd5d87ffa0af0f6f773a027d99e"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "wheel": "pydantic-2.14.4-py3-none-any.whl",
+      "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc"
+    },
+    {
+      "name": "psutil",
+      "version": "7.2.2",
+      "wheel": "psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "076a2d2f923fd4821644f5ba89f059523da90dc9014e85f8e45a5774ca5bc6f9"
+    },
+    {
+      "name": "matplotlib",
+      "version": "3.11.2",
+      "wheel": "matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "df4f7784aca81a94f254c0a2767d592ee25f407e488f5fa7203e51093fb6ca27"
+    }
+  ]
+}

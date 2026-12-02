@@ -1,0 +1,10 @@
+{
+  "branch": "phase-5/ai-performance-research",
+  "head": "dcb4f7ecb0667b540bb3d5255bd43931d35e4aed",
+  "remote_configured": false,
+  "staged_files": [],
+  "committed_or_pushed_by_agent": false,
+  "limitations": [
+    "Working tree gồm thay đổi các phase trước chưa commit; không gán toàn bộ cho nhiệm vụ Colab."
+  ]
+}

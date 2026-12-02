@@ -1,0 +1,41 @@
+{
+  "checks": [
+    {
+      "command": "C:\\Users\\LEGION\\.codex\\worktrees\\ai-engine\\AI-EXAM\\.venv\\Scripts\\python.exe -X utf8 scripts/validate_vault.py",
+      "exit_code": 0,
+      "stdout": "{\n  \"notes\": 147,\n  \"wikilinks\": 1031,\n  \"tasks\": 7,\n  \"task_statuses\": {\n    \"done\": 7\n  },\n  \"canvas_nodes\": 9,\n  \"canvas_edges\": 7,\n  \"errors\": []\n}",
+      "stderr": ""
+    },
+    {
+      "command": "C:\\Users\\LEGION\\.codex\\worktrees\\ai-engine\\AI-EXAM\\.venv\\Scripts\\python.exe -m pip check",
+      "exit_code": 0,
+      "stdout": "No broken requirements found.",
+      "stderr": ""
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "git check-ignore .env",
+      "exit_code": 0,
+      "stdout": ".env",
+      "stderr": ""
+    }
+  ],
+  "ai_frontend_security_and_dependency_files_unchanged": true,
+  "deleted_files": 0,
+  "configuration_precedence": "process environment > Backend ROOT/.env > defaultfalse",
+  "repo_default_camera_enabled": false,
+  "local_dotenv_camera_enabled": true,
+  "live_enabled_after_restart": true,
+  "physical_capture_performed": false,
+  "graphify": {
+    "query": "Bị Application Control chặn ở lần thử đầu.",
+    "update_exit_code": 1,
+    "update_error": "error: uv trampoline failed to canonicalize script path",
+    "status": "NOT_UPDATED; không thay Windows hoặc bypass."
+  }
+}

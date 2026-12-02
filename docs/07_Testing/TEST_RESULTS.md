@@ -51,3 +51,39 @@ Chưa có kiểm thử AI, benchmark CPU/GPU, DB, WebSocket hoặc Frontend. Cá
 Dataview chưa được cài/chạy; Dashboard/Kanban có bản Markdown dự phòng.
 
 Liên quan: [[TEST_PLAN]], [[TEST_CASES]], [[PROGRESS]], [[ENVIRONMENT]], [[HANDOFF]].
+
+## Bàn giao Phase 2 — 2026-12-01
+Phase2:95PASS/0FAIL/0SKIP, Python3.11.9, DB tạm,4testmodel thật.
+Lệnh/môi trường/kết quả thực tế [[PHASE_2_RESULTS]], số đo [[PHASE_2_BENCHMARK]].
+Không suy ra FrontendE2E hoặc webcam/GPU đã kiểm thử.
+
+## Bàn giao Phase 4 bước 1 — 2026-12-01
+Phase4cuối123PASS/0FAIL/0SKIP có6testmodelthật, Python3.11.9/database tạm; [[PHASE_4_BACKEND_RESULTS]].
+Bằngchứngbenchmark [[PHASE_4_BACKEND_BENCHMARK]], physicalcamera [[MOBILE_CAMERA_TEST]], đađốitượng [[MULTI_OBJECT_TEST]].
+Không dùng lượtintermediateFAIL/hung hoặc inventorythay capturePASS.
+
+## Sửa cấu hình camera Phase 4 — 2026-12-01
+
+Nhiệm vụ cấu hình camera:129PASS/0FAIL/6SKIP, Python3.11.9, DB/camera kiểm thử độc lập;
+6modelsmoke skip theo opt-in, không làm bằng chứng model thật. Live enabledfalse→true sau restart,
+discovery/selection2thiết bị không mởcapture và activationguard403/CORS giữ nguyên.
+[[PHASE_4_CAMERA_CONFIG_RESULTS]], [[PHASE_4_CAMERA_CONFIG_FIX]].
+
+## Phase 5 — 2026-12-02
+
+Baseline135PASS36.95s; final157PASS0FAIL0SKIP21.36s(1HTTPXwarning); pipcheckPASS;4 PlaywrightPASS9.8s.
+CGI 42A/Brun/840frame;3 realAIcycles riêng;30 metadatamockcycles33.03s cleanupđạt.
+2 cameraopenFAIL→compatibilityNOT_TESTED; training/evalBLOCKEDthiếu nhãn; E2EdisplaylatencyNOT_MEASURED.
+[[PHASE_5_BACKEND_RESULTS]], [[PERFORMANCE_OPTIMIZATION_RESULTS]], [[STABILITY_TEST_REPORT]].
+
+## Bật web cục bộ — 2026-12-02
+
+HTTPX kiểm /health200/statusok, Frontend200/HTML, Swagger /docs200. Không sửa mã nguồn; không mở camera. Chi tiết [[WEB_RUN_2026_12_02]].
+
+## Google Colab setup — 2026-12-02
+
+166PASS/0FAIL/0SKIP,21.07s,1HTTPXwarning. nbformat/14cellcompile/9cellWindowsPASS; ONNXchecker/ORTCPU thựcPASS;10Linuxwheel trực tiếp. Colab thật/Drive/clone NOT_TESTED; training thật BLOCKED. [[COLAB_SETUP_RESULTS]].
+
+## Đưa mã nguồn lên GitHub — 2026-12-02
+
+Trước publish: Frontend23testsPASS/buildPASS; scanner current363file vàFrontend207file không issue;198blob lịch sử nền không phát hiện secret pattern. Không coi đây là kiểm Colabnative. [[GITHUB_PUBLISH_RESULTS]].

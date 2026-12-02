@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-01 Asia/Bangkok",
+  "python": "3.11.9",
+  "tests": 50,
+  "passed": 50,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "seconds": 7.371,
+  "warnings": [
+    "Starlette TestClient HTTPX deprecation"
+  ],
+  "real_model_tests": 3,
+  "ai_logic_tests": 45,
+  "backend_regression_tests": 2
+}

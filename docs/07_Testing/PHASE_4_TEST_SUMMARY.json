@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-01",
+  "command": "$env:AI_ENGINE_REAL_MODELS='1'; $env:BACKEND_REAL_AI='1'; .\\.venv\\Scripts\\python.exe -X utf8 -m pytest -vv -o faulthandler_timeout=20 --junitxml=.tools\\phase4-final-tests.xml",
+  "tests": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "123",
+    "time": "24.926",
+    "timestamp": "2026-12-01T22:33:44.115512+07:00"
+  },
+  "groups": {
+    "ai_engine": 51,
+    "backend": 70,
+    "test_health": 2
+  },
+  "real_model_tests": [
+    {
+      "classname": "tests.ai_engine.test_real_models",
+      "name": "test_official_models_on_synthetic_person[yolo]",
+      "time": "2.938"
+    },
+    {
+      "classname": "tests.ai_engine.test_real_models",
+      "name": "test_official_models_on_synthetic_person[pose]",
+      "time": "0.417"
+    },
+    {
+      "classname": "tests.ai_engine.test_real_models",
+      "name": "test_official_models_on_synthetic_person[combined]",
+      "time": "0.690"
+    },
+    {
+      "classname": "tests.backend.test_real_integration",
+      "name": "test_backend_real_combined_pipeline_sqlite_metadata",
+      "time": "1.109"
+    },
+    {
+      "classname": "tests.backend.test_real_preview",
+      "name": "test_real_preview_has_same_frame_identity_and_does_not_persist_media[cpu]",
+      "time": "0.912"
+    },
+    {
+      "classname": "tests.backend.test_real_preview",
+      "name": "test_real_preview_has_same_frame_identity_and_does_not_persist_media[gpu]",
+      "time": "1.563"
+    }
+  ],
+  "launcher": {
+    "launcher": "scripts/start_backend.ps1 -Port 18004",
+    "health_status": 200,
+    "health_body": {
+      "status": "ok",
+      "service": "ai-exam-guard"
+    },
+    "swagger_status": 200,
+    "camera_enabled": false,
+    "database": "test-only .tools/phase4-launcher-data",
+    "graceful_shutdown_log_observed": true,
+    "port_closed_after_ctrl_c": true,
+    "powershell7_check_only": "PASS",
+    "windows_powershell5_execution": "BLOCKED_BY_EXISTING_EXECUTION_POLICY"
+  },
+  "camera_inventory": {
+    "enumeration_only": true,
+    "capture_opened": false,
+    "devices": [
+      {
+        "index": 0,
+        "name": "Integrated Camera",
+        "backend": "dshow"
+      },
+      {
+        "index": 1,
+        "name": "DroidCam Video",
+        "backend": "dshow"
+      }
+    ],
+    "physical_capture": "NOT_TESTED",
+    "mobile_camera": "NOT_TESTED"
+  },
+  "hardware": {
+    "cpu_name": "Intel(R) Core(TM) i7-14650HX",
+    "physical_cores": 16,
+    "logical_processors": 24,
+    "ram_bytes": 16890322944,
+    "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "gpu_vram_bytes": 8546484224,
+    "os": "Windows-10-10.0.26200-SP0",
+    "video": {
+      "fps": 12.0,
+      "frames": 24.0,
+      "width": 640.0,
+      "height": 640.0
+    }
+  },
+  "frontend_e2e": "NOT_TESTED",
+  "physical_camera_capture": "NOT_TESTED",
+  "prior_findings": [
+    "Baseline94PASS/1FAIL: MediaPipe WinError4551; không đổi Windows, recheck3PASS.",
+    "Một lượt chờ bị dừng đúng tiến trình pytest; không tính PASS.",
+    "Close-handshake test tái hiện sender chưa dừng trước gather; thêm closing flag/timeout.",
+    "120PASS/1FAIL: stop transaction ghi đè terminal; serialize bằng cùng worker lock.",
+    "Script đa đối tượng sửa class_names thành thuộc tính names thật trước khi chạy thành công."
+  ],
+  "core_without_ai_runtime": "PASS subprocess cô lập: health200, POST sources/check503 SOURCE_RUNTIME_UNAVAILABLE; không mở camera."
+}

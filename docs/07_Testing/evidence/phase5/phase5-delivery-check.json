@@ -1,0 +1,23 @@
+{
+  "camera_opened": false,
+  "api": {
+    "/api/v1/performance/profiles": 200,
+    "/api/v1/system": 200,
+    "/api/v1/research/status": 200,
+    "/api/v1/experiments": 200,
+    "/api/v1/experiments/ff58bc05-e767-4499-be36-10ef5ce5d83b": 200,
+    "/api/v1/experiments/ff58bc05-e767-4499-be36-10ef5ce5d83b/export?format=json": 200,
+    "/api/v1/experiments/ff58bc05-e767-4499-be36-10ef5ce5d83b/export?format=csv": 200
+  },
+  "cli": {
+    "validate": "PASS_SYNTHETIC_ORACLE",
+    "evaluate-actions": "PASS_SYNTHETIC_ORACLE",
+    "evaluate-detection": "PASS_SYNTHETIC_ORACLE"
+  },
+  "data_scope": "TemporaryDirectory",
+  "limitations": [
+    "CLI dùng fixture số học synthetic, không phải dataset hoặc accuracy thực."
+  ],
+  "artifact_records": 16,
+  "server_stopped": true
+}

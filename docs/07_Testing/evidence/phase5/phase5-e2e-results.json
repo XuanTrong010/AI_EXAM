@@ -1,0 +1,16 @@
+{
+  "command": "E2E_LIVE_BACKEND=1 npm.cmd run test:e2e",
+  "backend": "0.5.0",
+  "frontend_checkout": "D:/AI-EXAM",
+  "passed": 4,
+  "failed": 0,
+  "skipped": 0,
+  "elapsed_s": 9.8,
+  "camera_enabled": false,
+  "database": ".tools/phase5-e2e-data",
+  "sensor_to_display_latency_measured": false,
+  "limitations": [
+    "Hai bài Phase3 chạy mock; hai bài Phase4 dùng Backend thật, bao gồm CGI AI/REST/WS/preview.",
+    "Không sửa mã Frontend; không mở camera."
+  ]
+}

@@ -1,0 +1,393 @@
+{
+  "date": "2026-12-01",
+  "branch": "feature/backend",
+  "baseline_preserved_dirty_files": 60,
+  "deleted_files": [],
+  "phase2_files": [
+    {
+      "path": ".env.example",
+      "change": "added",
+      "sha256": "c697ff28b24c04e4519157e7ad9ea1b525f8a4bb641f3297f4f6c22acd2a4cbd"
+    },
+    {
+      "path": "backend/README.md",
+      "change": "added",
+      "sha256": "fc0b84b8ab2ef4b138fa3c96b3f268b73102d9a9de679fa2c60212b2b10c648c"
+    },
+    {
+      "path": "backend/app/ai_adapter.py",
+      "change": "added",
+      "sha256": "d818ddefef291d169910c561b3f2d8bec17ce9fce2cab137bb424ab19ec35665"
+    },
+    {
+      "path": "backend/app/catalog.py",
+      "change": "added",
+      "sha256": "25ff41f393a41af83066ae4f4a27820ca789dca4c26216a9e46a90361888361a"
+    },
+    {
+      "path": "backend/app/config.py",
+      "change": "added",
+      "sha256": "545a5f368aff74933e61175207fe874b2839d37bc43aa583c6710622a2be5005"
+    },
+    {
+      "path": "backend/app/database.py",
+      "change": "added",
+      "sha256": "faefa1b5eb89d7a8349ebd9b113d06940dfd278ab529bdf3066a8f0ffbb47111"
+    },
+    {
+      "path": "backend/app/errors.py",
+      "change": "added",
+      "sha256": "d2f5b9e11bb69193b17539a96cd7cd201334fda7f73bfdca3630a3d920415114"
+    },
+    {
+      "path": "backend/app/main.py",
+      "change": "modified",
+      "sha256": "5b1595e1158a0aacf59257956b287cf9d7c50f56ccfc438b8c08a470f032fc9e"
+    },
+    {
+      "path": "backend/app/models.py",
+      "change": "added",
+      "sha256": "dcebb3889d7d9622ee30fe512806d89e18e0a61b15a8f6ff287b6c7370c40170"
+    },
+    {
+      "path": "backend/app/repositories.py",
+      "change": "added",
+      "sha256": "b356ba9d7b1d661684c5114b5a7907f37d5457dcc73562d0a04147d68212653a"
+    },
+    {
+      "path": "backend/app/routers.py",
+      "change": "added",
+      "sha256": "0d6ae68d3edf77a6193cab4b604c0f870e7e8fae20210add784c3a7eab834b13"
+    },
+    {
+      "path": "backend/app/schemas.py",
+      "change": "added",
+      "sha256": "9e91e514abe27a06716166732b1dbd173522d5f5cbd970d214c610027dd1977a"
+    },
+    {
+      "path": "backend/app/services.py",
+      "change": "added",
+      "sha256": "d299de56b9d2249a134281cb61e3f940a17bf554faffd4b997399206c9ec9d48"
+    },
+    {
+      "path": "backend/app/websocket.py",
+      "change": "added",
+      "sha256": "abbff572adbd9c0a1a5e21579e1f4168d97e1cd11edeedb05cdd17f8ec73ec84"
+    },
+    {
+      "path": "backend/app/worker.py",
+      "change": "added",
+      "sha256": "cfc01588e1eb3eaeb0a17f36d1dc06ee7cc646b1c536732da9cf11cd9c7cef7c"
+    },
+    {
+      "path": "backend/init_db.py",
+      "change": "added",
+      "sha256": "428a84cc6478f96a7b47657af0c2087ae5580434bfab8a2eb1579c9b52df3fb6"
+    },
+    {
+      "path": "backend/openapi.json",
+      "change": "added",
+      "sha256": "e968fb0780944a1f92a05ae5550dab8fc1307fc6e85b963193ce9d57fd9c4f58"
+    },
+    {
+      "path": "backend/requirements-lock.txt",
+      "change": "modified",
+      "sha256": "c9467a6fc56b3aa250a3259a30ecb11bbd23251508faf2efac544c6b8e12ba40"
+    },
+    {
+      "path": "backend/requirements.txt",
+      "change": "modified",
+      "sha256": "f9685d8d20dc84572f5ebcf0e8ea9be1ddc8b2cbaf07eec7406225e9d51f6e28"
+    },
+    {
+      "path": "docs/00_Dashboard/HOME.md",
+      "change": "modified",
+      "sha256": "bb34df83f0e6fb4869b7d64e5653205e68cfa916eaa40f8b1f46d4cf630c8df0"
+    },
+    {
+      "path": "docs/00_Dashboard/KANBAN.md",
+      "change": "modified",
+      "sha256": "1d4b902e06b6862a652742aca347e24a193364af31a4dc40729a7289db1be5a2"
+    },
+    {
+      "path": "docs/00_Dashboard/PHASE_2_PROGRESS.md",
+      "change": "added",
+      "sha256": "2685da227aba61f3183ccdb9722dd87a7f1168102c3d56c64cde31112d3dccf4"
+    },
+    {
+      "path": "docs/00_Dashboard/PROGRESS.md",
+      "change": "modified",
+      "sha256": "0aec2f8ff06dd37d7a84c9b8acdac6b7d4708d05a2769c4a8d4dc9e1657602fb"
+    },
+    {
+      "path": "docs/02_Architecture/BACKEND_ARCHITECTURE.md",
+      "change": "added",
+      "sha256": "c27c30ea0844be8a84b87341024c98298a9266bd0febe77a7fc225e346a6851d"
+    },
+    {
+      "path": "docs/02_Architecture/DATABASE.md",
+      "change": "modified",
+      "sha256": "2655f46f1ffa69f2da698c48363c7a87dd4f204674553dd873df7361f1f2236e"
+    },
+    {
+      "path": "docs/02_Architecture/DATABASE_ERD.md",
+      "change": "added",
+      "sha256": "ea441f23e34deb618b103f8efe43d4f69c9ee459929ff39da10d28f3e4405790"
+    },
+    {
+      "path": "docs/02_Architecture/PHASE_2_CONTRACT_PROPOSALS.md",
+      "change": "added",
+      "sha256": "711cea5322871821df34a1c9d15fe0fe55eaa89c30c4d6367f1a6c9c22245af3"
+    },
+    {
+      "path": "docs/02_Architecture/PHASE_2_INTEGRATION_MATRIX.md",
+      "change": "added",
+      "sha256": "4633a52b0abfd6e3990cc6751b7a8bce474959983d8fb6d8d43136db7b8f7a9c"
+    },
+    {
+      "path": "docs/02_Architecture/WEBSOCKET_PROTOCOL.md",
+      "change": "added",
+      "sha256": "468f0a60f3763336ea0c65db6f8d009e4d7bf5163e0230032ecff03eba4205b5"
+    },
+    {
+      "path": "docs/03_Knowledge/API_Testing.md",
+      "change": "added",
+      "sha256": "94ae219226e97646668b0b12bbaaab90820317fe92d7c9c9eb443d7a0d6f45bb"
+    },
+    {
+      "path": "docs/03_Knowledge/API_Validation.md",
+      "change": "added",
+      "sha256": "d124d7a2462a0ca035a037dc7223a5a9c5699055ea659d4645b5e0b573679fec"
+    },
+    {
+      "path": "docs/03_Knowledge/Async_Programming.md",
+      "change": "added",
+      "sha256": "e0274c6dcb847fd0d8f538678c84bacb7696a97e98f77dc303f1a4363fcd8f1e"
+    },
+    {
+      "path": "docs/03_Knowledge/Backend_Architecture.md",
+      "change": "added",
+      "sha256": "20de3f0c2c92e0c4bfbf51d3a60129f05e673a5debb93112144a21f27e4f5f07"
+    },
+    {
+      "path": "docs/03_Knowledge/Data_Privacy.md",
+      "change": "added",
+      "sha256": "c9437dec41c055086ef3a6323e396ce44eaac90bcd787224167f7698e4aceaf3"
+    },
+    {
+      "path": "docs/03_Knowledge/Database_Design.md",
+      "change": "added",
+      "sha256": "437ab9670894e45f03d778b92a9fdc2051d1286ba1df2056e91e969004bc903a"
+    },
+    {
+      "path": "docs/03_Knowledge/Dependency_Injection.md",
+      "change": "added",
+      "sha256": "c7a9e4ec0f108eefacb636f9aa61c499c402a0f787177d9b90eeba1874395d06"
+    },
+    {
+      "path": "docs/03_Knowledge/FastAPI.md",
+      "change": "modified",
+      "sha256": "9e8c8dad9c495df44618fe9ef9fefa490379f78bc6d1bb64f9cbbc2fef64e907"
+    },
+    {
+      "path": "docs/03_Knowledge/ORM.md",
+      "change": "added",
+      "sha256": "a79dafbf894101b92cfde2bbedbf18d731013915a37ba2b21393680122edd15c"
+    },
+    {
+      "path": "docs/03_Knowledge/Pydantic.md",
+      "change": "added",
+      "sha256": "66aed38f7fef35210ee748cce3493c857d8c25e3adadaceacfd226b50f43f90f"
+    },
+    {
+      "path": "docs/03_Knowledge/REST_API.md",
+      "change": "added",
+      "sha256": "601d42496fe30251106054e9e9d2f75915c3a3aff373e37ca9db3f4d825ec622"
+    },
+    {
+      "path": "docs/03_Knowledge/SQLAlchemy.md",
+      "change": "added",
+      "sha256": "967f8140874d89aa4e3bae908c893cd769c0e0510d743c27b144d6e55bca557c"
+    },
+    {
+      "path": "docs/03_Knowledge/SQLite.md",
+      "change": "added",
+      "sha256": "14225eac25e2e6918fee6fd23ab379ca72e274a2515027f8028ef5c218dc89a3"
+    },
+    {
+      "path": "docs/03_Knowledge/WebSocket.md",
+      "change": "modified",
+      "sha256": "a14754c34fff24bad9acd96bf335a0c7026dd725d5560cdedbc8dd06b8c318a3"
+    },
+    {
+      "path": "docs/03_Knowledge/Worker_Thread.md",
+      "change": "added",
+      "sha256": "a4f64c55f509aa234bec14011f4694b8f2b99f78b1ff25df20ed9222c49d27bc"
+    },
+    {
+      "path": "docs/05_Tasks/COMPLETED_TASKS.md",
+      "change": "modified",
+      "sha256": "62e89975824eb2809ce20735a7b0bcb9546e67359552d106426d8c9d68490678"
+    },
+    {
+      "path": "docs/05_Tasks/CURRENT_TASK.md",
+      "change": "modified",
+      "sha256": "656ec1f40e6707937ed4021257e4be23128d04c06c67ad013de69f5ae89c5558"
+    },
+    {
+      "path": "docs/05_Tasks/PHASE_2_TASKS.md",
+      "change": "added",
+      "sha256": "fc6fd3f4867c0c71c61eb9e343a7a30a0c2194c3c76b87c3c1b39a482b455bd8"
+    },
+    {
+      "path": "docs/06_Logs/BUGS.md",
+      "change": "modified",
+      "sha256": "332953408703a5cd1a9f659fb6020d33558d478294db94d2f2e1a3668dd95887"
+    },
+    {
+      "path": "docs/06_Logs/CHANGELOG.md",
+      "change": "modified",
+      "sha256": "170424302c445e08d8b92b57a837509ca01a269264b7a712c456eee625788bf8"
+    },
+    {
+      "path": "docs/06_Logs/DECISIONS.md",
+      "change": "modified",
+      "sha256": "fe2c2c278534afb01bf7cf01c564e45910a47053ae0137f3b3c3abda65d603fe"
+    },
+    {
+      "path": "docs/06_Logs/HANDOFF.md",
+      "change": "modified",
+      "sha256": "c475147f3916d7385beebfe151ce23e12adb93190878518b819149d2b75493bb"
+    },
+    {
+      "path": "docs/06_Logs/PHASE_2_BUGS.md",
+      "change": "added",
+      "sha256": "80ed7cffb11eccb922ce4f52cf827044026bfc9f917a5ae215484c772c9824bb"
+    },
+    {
+      "path": "docs/06_Logs/PHASE_2_CHANGELOG.md",
+      "change": "added",
+      "sha256": "fee523169ce154c89baba5d45a813519242b3c2e8964d478ece970f3ccc8be0e"
+    },
+    {
+      "path": "docs/06_Logs/PHASE_2_DECISIONS.md",
+      "change": "added",
+      "sha256": "c5d6d5ac6aaa29667467965ad9690cd6c6f64a3e31543d4828b3509c3c6308d4"
+    },
+    {
+      "path": "docs/06_Logs/PHASE_2_HANDOFF.md",
+      "change": "added",
+      "sha256": "1cab0f82849fdbd59eb44728e452aed45b793b1450eb6a70c808c8f3d29a2c83"
+    },
+    {
+      "path": "docs/06_Logs/PHASE_2_REPORT.md",
+      "change": "added",
+      "sha256": "6bab4376904d065600b20ce3777bad6297a19abb88cf4547c4196f52ff225ca9"
+    },
+    {
+      "path": "docs/07_Testing/PHASE_2_BENCHMARK.md",
+      "change": "added",
+      "sha256": "d552c2bd3a9d81671048ea8d0a2bd776f488cba61849c59810e831053609c1fa"
+    },
+    {
+      "path": "docs/07_Testing/PHASE_2_BENCHMARK_RAW.json",
+      "change": "added",
+      "sha256": "2aff89caa711715dd17acf01565cd2df7dd9886fa31cef997a4b64530f889a9d"
+    },
+    {
+      "path": "docs/07_Testing/PHASE_2_RESULTS.md",
+      "change": "added",
+      "sha256": "8d1a6e1308ef5a41fd3ca8ce35072e1e99b94af556ef301687a733c59541a9bf"
+    },
+    {
+      "path": "docs/07_Testing/PHASE_2_TEST_SUMMARY.json",
+      "change": "added",
+      "sha256": "a20709fabe67d565085461d7d5dcec5a1fb4b6f937a9a88e1a74f9281f1fe4f5"
+    },
+    {
+      "path": "docs/07_Testing/TEST_RESULTS.md",
+      "change": "modified",
+      "sha256": "54ef27ecc30e4125d0eb6f9db88f9d02f61a103505b52717d3e34c01e581c4d7"
+    },
+    {
+      "path": "docs/09_Report/03_Phan_Tich_Thiet_Ke.md",
+      "change": "modified",
+      "sha256": "c763e10ae7d8400a9b518f7b221283afe7f7c8449c0913a0d9ade946d943150f"
+    },
+    {
+      "path": "docs/09_Report/04_Xay_Dung_He_Thong.md",
+      "change": "modified",
+      "sha256": "49d667b1b560219e51c606c490c3f535f763f14d6a5a857283cff4d4168a34b7"
+    },
+    {
+      "path": "docs/09_Report/05_Thuc_Nghiem_Danh_Gia.md",
+      "change": "modified",
+      "sha256": "ff97d33e70fc0f0720c3900b330f798b39b5b298fa5061f6a010a68955540334"
+    },
+    {
+      "path": "scripts/benchmark_backend.py",
+      "change": "added",
+      "sha256": "71c856fc04bc797010e9ae15da3a0814c46f53409a99455d90d2c2085e51910b"
+    },
+    {
+      "path": "scripts/watch_session.py",
+      "change": "added",
+      "sha256": "ec00a1ae7889c9c747e6304f93d6e4bc9619ba8febbcccc038395d9d1c638a21"
+    },
+    {
+      "path": "tests/__init__.py",
+      "change": "added",
+      "sha256": "34f1882fe12a54451af1a1dc11d1ba62a5efd6cbea6018a0494b01d42a69fbc3"
+    },
+    {
+      "path": "tests/backend/__init__.py",
+      "change": "added",
+      "sha256": "ddcfeef3fea382d7921d2bd13886b91bce8067d923565c92141126a4c2ab2570"
+    },
+    {
+      "path": "tests/backend/conftest.py",
+      "change": "added",
+      "sha256": "acf91d51f9127affcfa54b019b6ed3fb4454e007219182f46d6aab7ce0844b8c"
+    },
+    {
+      "path": "tests/backend/test_adapter_and_events.py",
+      "change": "added",
+      "sha256": "640b5ac4c3e759fdaa9b4403c896fee21424e5d6dab46c52aa0cdebbc084cbde"
+    },
+    {
+      "path": "tests/backend/test_api.py",
+      "change": "added",
+      "sha256": "c3b63d9edc7c6263cc17e459cbba2526a9f234190a6f2c5a44bbc7c200332633"
+    },
+    {
+      "path": "tests/backend/test_cli.py",
+      "change": "added",
+      "sha256": "7fdc42f6cecbd7dd6fd1ca0c892078ba7f1fc9042c3d48cf2e9c71bfb83b1562"
+    },
+    {
+      "path": "tests/backend/test_database.py",
+      "change": "added",
+      "sha256": "a00d4394ca24083fa6e5b014e84eb5d243307dc897dcac4928e67b88d7a6f267"
+    },
+    {
+      "path": "tests/backend/test_real_integration.py",
+      "change": "added",
+      "sha256": "72b352ee204d5f8e7cabc66f491f175a03dce8c05db94fbb572c0a00e7a6cb19"
+    },
+    {
+      "path": "tests/backend/test_worker_and_websocket.py",
+      "change": "added",
+      "sha256": "232b673b33e950df961fc27bac4f361fb24ff09fe99202b892cd0a56c24c15e5"
+    },
+    {
+      "path": "tests/test_health.py",
+      "change": "modified",
+      "sha256": "44cb28a25e108c9424fa024a04e85d567d1fec990dd303f0c62cd6404f1b46d6"
+    }
+  ],
+  "self_excluded": [
+    "docs/06_Logs/PHASE_2_FILE_MANIFEST.json",
+    "docs/07_Testing/PHASE_2_FINAL_CHECKS.json"
+  ],
+  "note": "SHA256 chỉ cho file Phase2;60filePhase1 đã có từ trước giữ nguyên. Manifest và finalchecks tự loại để tránh hash đệ quy."
+}

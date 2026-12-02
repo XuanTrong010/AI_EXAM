@@ -1,0 +1,4 @@
+{
+  "cpu_model": "Intel(R) Core(TM) i7-14650HX",
+  "method": "Get-CimInstance Win32_Processor | Select-Object -ExpandProperty Name"
+}

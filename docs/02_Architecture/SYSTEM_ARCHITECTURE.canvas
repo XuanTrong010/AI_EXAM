@@ -1,19 +1,178 @@
 {
-	"nodes":[
-		{"id":"scope","type":"text","x":0,"y":-250,"width":1120,"height":140,"text":"# AI Exam Guard\nPhase 0 chỉ hiện thực FastAPI GET /health. Các khối AI/UI/DB bên dưới là thiết kế tương lai.\nDữ liệu mô phỏng/có đồng ý; không lưu video mặc định; con người xem xét."},
-		{"id":"source","type":"text","x":0,"y":0,"width":250,"height":180,"text":"## Nguồn cục bộ\nVideo mô phỏng / webcam được đồng ý\nOpenCV đọc frame và timestamp"},
-		{"id":"ai","type":"text","x":350,"y":0,"width":300,"height":230,"text":"## AI Engine — dự kiến\nYOLO: vật thể/điện thoại\nMediaPipe: điểm khớp\nGom quan sát theo thời gian\nKhông suy luận danh tính/ý định"},
-		{"id":"api","type":"text","x":750,"y":0,"width":320,"height":230,"text":"## FastAPI\nHiện có: GET /health\nDự kiến: phiên, sự kiện, review\nREST + WebSocket metadata"},
-		{"id":"ui","type":"text","x":1200,"y":0,"width":300,"height":230,"text":"## React — dự kiến\nTypeScript + Tailwind\nDanh sách sự kiện\nCon người xác nhận quan sát\nKhông tự kết luận gian lận"},
-		{"id":"db","type":"text","x":750,"y":350,"width":320,"height":170,"text":"## SQLite — dự kiến\nSessions, events, reviews\nMetadata và cấu hình\nKhông video mặc định"},
-		{"id":"design","type":"file","file":"02_Architecture/ARCHITECTURE.md","x":0,"y":350,"width":300,"height":250},
-		{"id":"contract","type":"file","file":"02_Architecture/API_CONTRACT.md","x":350,"y":350,"width":300,"height":250}
-	],
-	"edges":[
-		{"id":"edge1","fromNode":"source","toNode":"ai","label":"frame + offset_ms","fromSide":"right","toSide":"left"},
-		{"id":"edge2","fromNode":"ai","toNode":"api","label":"quan sát / sự kiện","fromSide":"right","toSide":"left"},
-		{"id":"edge3","fromNode":"api","toNode":"ui","label":"REST / WebSocket","fromSide":"right","toSide":"left"},
-		{"id":"edge4","fromNode":"ui","toNode":"api","label":"xem xét thủ công","fromSide":"bottom","toSide":"bottom"},
-		{"id":"edge5","fromNode":"api","toNode":"db","label":"metadata","fromSide":"bottom","toSide":"top"}
-	]
+  "nodes": [
+    {
+      "id": "scope",
+      "type": "text",
+      "x": 0,
+      "y": -250,
+      "width": 1120,
+      "height": 210,
+      "text": "# AI Exam Guard Version 2\nPhase4 bước1: AI/Backend/nguồn/preview đã triển khai, Frontend chờ Antigravity.\nChỉ dữ liệu mô phỏng/có đồng ý, không tự bật camera, không lưu video, không đánh giá cá nhân."
+    },
+    {
+      "id": "source",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 250,
+      "height": 210,
+      "text": "## VideoSourceManager\nFile/ảnh allowlist; laptop/USB/DroidCam nếu DSHOW tương thích.\nInventory không mở camera; chọn token/consent/start rõ ràng.\nMột nguồn cho AI/probe/preview."
+    },
+    {
+      "id": "ai",
+      "type": "text",
+      "x": 350,
+      "y": 0,
+      "width": 300,
+      "height": 230,
+      "text": "## AI Engine thật\nYOLO26n nhiều bbox; Pose Lite CPU IMAGE\nMột model load/phiên, một worker thread, queue8\nOverlay cùng frame; không danh tính/ý định"
+    },
+    {
+      "id": "api",
+      "type": "text",
+      "x": 750,
+      "y": 0,
+      "width": 320,
+      "height": 230,
+      "text": "## FastAPI0.4.0\nREST33operation + WebSocket metadata\nLifecycle phiên, eventreview, metrics, report\nAPI localhost, chưa auth/RBAC"
+    },
+    {
+      "id": "ui",
+      "type": "text",
+      "x": 1200,
+      "y": 0,
+      "width": 300,
+      "height": 230,
+      "text": "## React: bước Antigravity\nTypeScript/Tailwind đã có Mock Mode\nChưa tích hợp LiveE2E ở bước1\nJPEG AI đã có overlay, không vẽ hai lần"
+    },
+    {
+      "id": "db",
+      "type": "text",
+      "x": 750,
+      "y": 350,
+      "width": 320,
+      "height": 210,
+      "text": "## SQLite schema v1\nSessions/observations/metrics/settings/reports\nTransaction/FK/index; không media/landmark"
+    },
+    {
+      "id": "design",
+      "type": "file",
+      "file": "02_Architecture/INTEGRATED_ARCHITECTURE.md",
+      "x": 0,
+      "y": 350,
+      "width": 300,
+      "height": 250
+    },
+    {
+      "id": "contract",
+      "type": "file",
+      "file": "02_Architecture/API_CONTRACT.md",
+      "x": 350,
+      "y": 350,
+      "width": 300,
+      "height": 250
+    },
+    {
+      "id": "preview",
+      "type": "text",
+      "x": 1150,
+      "y": 350,
+      "width": 360,
+      "height": 230,
+      "text": "## JPEG/MJPEG RAM chủ động\nMột latest frame≤512KiB/TTL5s\n4client, encoder≤10FPS/960px ngang\nframe index/offset/dimensions trong headers\nKhông lưu media; WS khác kênh, chưa browser syncE2E"
+    },
+    {
+      "id": "p5-perf",
+      "type": "text",
+      "x": 0,
+      "y": 700,
+      "width": 390,
+      "height": 260,
+      "text": "# Phase5 hiệu năng\nRolling monitor / bulk YOLO transfer\nFP32default; FP16/warmup opt-in\nCamera latest queue1 tùy chọn; file tuần tự\n[[OPTIMIZED_AI_ARCHITECTURE]]\n[[PERFORMANCE_OPTIMIZATION_RESULTS]]"
+    },
+    {
+      "id": "p5-offline",
+      "type": "text",
+      "x": 450,
+      "y": 700,
+      "width": 430,
+      "height": 300,
+      "text": "# Nghiên cứu OFFLINE độc lập\nDataset validator/group split/metrics/geometry prototype\nChưa dataset nhãn: training/eval BLOCKED\nKhông action cá nhân trong worker/WS\nAPI chỉ aggregate\n[[ACTION_RECOGNITION_RESEARCH]]\n[[EXPERIMENT_ARCHITECTURE]]"
+    },
+    {
+      "id": "p5-state",
+      "type": "text",
+      "x": 930,
+      "y": 700,
+      "width": 420,
+      "height": 260,
+      "text": "# Phase5 PARTIAL / NOT_READY\n155pytest +4Playwright PASS\nCamera DirectShow openFAIL2lần\nKhông accuracy/FPS camera/E2E đã đo\n[[PHASE_5_PROGRESS]]\n[[PHASE_5_CODEX_HANDOFF]]"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge1",
+      "fromNode": "source",
+      "toNode": "ai",
+      "label": "frame + offset_ms",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "edge2",
+      "fromNode": "ai",
+      "toNode": "api",
+      "label": "quan sát / sự kiện",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "edge3",
+      "fromNode": "api",
+      "toNode": "ui",
+      "label": "REST / WebSocket",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "edge4",
+      "fromNode": "ui",
+      "toNode": "api",
+      "label": "xem xét thủ công",
+      "fromSide": "bottom",
+      "toSide": "bottom"
+    },
+    {
+      "id": "edge5",
+      "fromNode": "api",
+      "toNode": "db",
+      "label": "metadata",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "edge6",
+      "fromNode": "api",
+      "toNode": "preview",
+      "fromSide": "right",
+      "toSide": "left",
+      "label": "latest JPEG cùng frame AI"
+    },
+    {
+      "id": "edge7",
+      "fromNode": "preview",
+      "toNode": "ui",
+      "fromSide": "top",
+      "toSide": "bottom",
+      "label": "HTTP image/multipart"
+    },
+    {
+      "id": "p5-e1",
+      "fromNode": "p5-offline",
+      "toNode": "p5-state",
+      "label": "aggregate và giới hạn",
+      "fromSide": "right",
+      "toSide": "left"
+    }
+  ]
 }

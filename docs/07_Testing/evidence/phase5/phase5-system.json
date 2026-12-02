@@ -1,0 +1,20 @@
+{
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "logicalProcessors": 24,
+  "ramBytes": 16890322944,
+  "gpuAvailable": true,
+  "gpuName": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "cudaRuntime": "12.8",
+  "versions": {
+    "torch": "2.7.1+cu128",
+    "torchvision": "0.22.1+cu128",
+    "ultralytics": "8.4.223",
+    "mediapipe": "0.10.31",
+    "opencv-python": "4.11.0.86",
+    "numpy": "2.2.6",
+    "fastapi": "0.165.0",
+    "sqlalchemy": "2.0.58"
+  }
+}

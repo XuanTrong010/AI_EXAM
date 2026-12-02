@@ -34,3 +34,30 @@ Mã minh họa chưa chạy: results = model(frame); lọc class theo model.name
 
 ## Liên quan
 [[Object_Detection]], [[OpenCV]], [[TECH_STACK]]
+
+
+## Bổ sung triển khai Phase 1 — 2026-12-01
+
+## Khái niệm
+Họ detector một lượt; Phase1 dùng YOLO26n pretrained chính thức.
+
+## Nguyên lý
+Nạp model một lần, predict array BGR, đọc names và boxes từ kết quả, lọc lớp/confidence.
+
+## Công thức và quy ước
+Confidence thuộc detector; không là xác suất gian lận.
+
+## Ví dụ
+Tên cell phone lấy từ model.names, không dùng ID từ một model khác.
+
+## Vai trò Phase 1
+ObjectDetector hỗ trợ CPU/CUDA, weights cục bộ; sync và auto-install tắt.
+
+## Hạn chế
+YOLO26 end-to-end có thể NMS-free; không gán mọi bản YOLO cùng kiến trúc. License AGPL/Enterprise cần xem trước phân phối.
+
+## Nguồn kiểm chứng
+[Tài liệu gốc](https://docs.ultralytics.com/models/yolo26/), truy cập2026-12-01.
+
+## Liên kết
+[[NMS]], [[COCO_Dataset]], [[Confidence_Score]], [[PHASE_1_PROGRESS]].

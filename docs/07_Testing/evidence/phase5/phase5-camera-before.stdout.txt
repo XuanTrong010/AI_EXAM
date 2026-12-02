@@ -1,0 +1,5 @@
+[ WARN:0@0.237] global cap.cpp:459 cv::VideoCapture::open VIDEOIO(DSHOW): raised unknown C++ exception!
+
+
+[ WARN:0@0.238] global cap.cpp:480 cv::VideoCapture::open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+{"capture_permission": "Người dùng cho phép khoảng60s, không lưu media.", "maximum_planned_baseline_s": 25, "records": [], "media_saved": false, "status": "NOT_TESTED", "error_type": "OSError", "capture_released": true, "elapsed_s_including_open_models": 0.125}

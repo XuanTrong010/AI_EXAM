@@ -1,0 +1,36 @@
+{
+  "checks": [
+    {
+      "command": "C:\\Users\\LEGION\\.codex\\worktrees\\ai-engine\\AI-EXAM\\.venv\\Scripts\\python.exe -X utf8 scripts/validate_vault.py",
+      "exit_code": 0,
+      "stdout": "{\n  \"notes\": 122,\n  \"wikilinks\": 860,\n  \"tasks\": 7,\n  \"task_statuses\": {\n    \"done\": 7\n  },\n  \"canvas_nodes\": 8,\n  \"canvas_edges\": 5,\n  \"errors\": []\n}",
+      "stderr": ""
+    },
+    {
+      "command": "C:\\Users\\LEGION\\.codex\\worktrees\\ai-engine\\AI-EXAM\\.venv\\Scripts\\python.exe -m pip check",
+      "exit_code": 0,
+      "stdout": "No broken requirements found.",
+      "stderr": ""
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'ai_engine/README.md', LF will be replaced by CRLF the next time Git touches it"
+    }
+  ],
+  "scope": {
+    "phase1_dirty_files_preserved": 60,
+    "phase2_file_entries": 76,
+    "deleted_files": 0,
+    "ai_engine_frontend_api_contract_unchanged": true
+  },
+  "graphify": {
+    "command": "C:\\Users\\LEGION\\.local\\bin\\graphify.exe update .",
+    "exit_code": 1,
+    "stderr": "error: uv trampoline failed to canonicalize script path",
+    "status": "NOT_UPDATED"
+  },
+  "frontend_e2e": "NOT_RUN; Phase4 chưa thực hiện",
+  "review_phase2": "PENDING"
+}

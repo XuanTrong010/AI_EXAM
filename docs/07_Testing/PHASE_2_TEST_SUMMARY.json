@@ -1,0 +1,45 @@
+{
+  "command": "$env:AI_ENGINE_REAL_MODELS='1'; $env:BACKEND_REAL_AI='1'; .\\.venv\\Scripts\\python.exe -X utf8 -m pytest -q --junitxml=.tools\\phase2-final-tests.xml",
+  "python": "3.11.9",
+  "suite": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "95",
+    "time": "15.109",
+    "timestamp": "2026-12-01T16:37:42.842819+07:00",
+    "hostname": "DESKTOP-U1F3PAV"
+  },
+  "groups": {
+    "ai_engine": 48,
+    "backend": 45,
+    "test_health": 2
+  },
+  "real_model_tests": [
+    {
+      "classname": "tests.ai_engine.test_real_models",
+      "name": "test_official_models_on_synthetic_person[yolo]",
+      "time": "4.851"
+    },
+    {
+      "classname": "tests.ai_engine.test_real_models",
+      "name": "test_official_models_on_synthetic_person[pose]",
+      "time": "0.274"
+    },
+    {
+      "classname": "tests.ai_engine.test_real_models",
+      "name": "test_official_models_on_synthetic_person[combined]",
+      "time": "0.291"
+    },
+    {
+      "classname": "tests.backend.test_real_integration",
+      "name": "test_backend_real_combined_pipeline_sqlite_metadata",
+      "time": "0.445"
+    }
+  ],
+  "limitations": [
+    "Không kiểm thử webcam thật hoặc GUI Frontend.",
+    "Không đo độ chính xác mô hình bằng ground truth."
+  ]
+}

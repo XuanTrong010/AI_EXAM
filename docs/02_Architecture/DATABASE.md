@@ -39,3 +39,29 @@ phân trang ổn định, dữ liệu bị xóa và việc không ghi video mặ
 Xem [[API_CONTRACT]], [[ARCHITECTURE]], [[TEST_PLAN]].
 Nguồn: [SQLite foreign keys](https://www.sqlite.org/foreignkeys.html),
 [Python sqlite3](https://docs.python.org/3.11/library/sqlite3.html).
+
+## Bổ sung Phase 2 — 2026-12-01
+
+### Hiện thực v1
+Thiết kế Phase0 phía trên là dự thảo lịch sử. Phase2 đã triển khai sessions, observations,
+performance_metrics, settings, reports và schema_version bằng SQLAlchemy; xem [[DATABASE_ERD]].
+Tên bảng observations thay cho events là tên lưu trữ nội bộ; API vẫn dùng /events theo hợp đồng.
+Không có bảng định danh/review người; trạng thái xem xét/note cập nhật trong observations, report có snapshot metadata.
+Các cột/kiểu/index/check thể hiện trực tiếp trong backend/app/models.py và ERD.
+
+Mỗi operation có SQLAlchemy Session riêng, commit/rollback/close bằng context manager.
+SQLite bật foreign_keys, busy_timeout5000 và WAL; UTC TEXT chuẩn hóaZ, JSON chỉ config/counts/timing.
+Partial unique index ngăn hơn một active session, process lock ngăn hai Backend cùng một DB.
+Không lưu media/landmark/bbox trong observations, không có xóa tự động.
+
+Khởi tạo: `python -m backend.init_db` hoặc lifespan, create_all cho schema mới và version1.
+Database có bảng không quản lý hoặc version không hỗ trợ sẽ từ chối, không drop hoặc tự migrate.
+Alembic chưa cần cho baseline v1; khi thay schema phải viết migration, backup và test giữ dữ liệu trước.
+[[02_Architecture/BACKEND_ARCHITECTURE]], [[SQLAlchemy]], [[PHASE_2_RESULTS]].
+
+## Phase 4 bước 1 — 2026-12-01
+
+Schema vẫnv1, không thêm cột hoặc xóa dữ liệu. preview_enabled và overlays là phần JSON config,
+Pydantic cấp defaultfalse khi đọc config cũ thiếu trường mới. Camera token dùng tại start/probe, không thêm raw hardware path vào DB.
+JPEG/source preview chỉ RAM, không sessionDB cho preview không AI. Báo cáo/lịch sử chỉ metadata như trước.
+[[CAMERA_ARCHITECTURE]], [[PHASE_4_BACKEND_RESULTS]].

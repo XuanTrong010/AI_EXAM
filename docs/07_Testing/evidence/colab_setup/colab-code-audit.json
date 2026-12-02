@@ -1,0 +1,965 @@
+{
+  "python_files_checked": 83,
+  "files": [
+    {
+      "path": "ai_engine/benchmark.py",
+      "syntax": "PASS",
+      "imports": [
+        "config",
+        "contextlib",
+        "dataclasses",
+        "importlib",
+        "pathlib",
+        "performance",
+        "pipeline",
+        "time",
+        "video_capture"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "ai_engine/camera_sources.py",
+      "syntax": "PASS",
+      "imports": [
+        "ctypes",
+        "dataclasses",
+        "uuid"
+      ],
+      "platform_specific_markers": [
+        "WinDLL"
+      ]
+    },
+    {
+      "path": "ai_engine/config.py",
+      "syntax": "PASS",
+      "imports": [
+        "dataclasses",
+        "pathlib"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "ai_engine/demo.py",
+      "syntax": "PASS",
+      "imports": [
+        "config",
+        "contextlib",
+        "pathlib",
+        "pipeline"
+      ],
+      "platform_specific_markers": [
+        "imshow",
+        "waitKey"
+      ]
+    },
+    {
+      "path": "ai_engine/detection_result.py",
+      "syntax": "PASS",
+      "imports": [
+        "dataclasses",
+        "utils"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "ai_engine/detector.py",
+      "syntax": "PASS",
+      "imports": [
+        "config",
+        "detection_result",
+        "pathlib",
+        "time",
+        "ultralytics",
+        "utils"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "ai_engine/download_models.py",
+      "syntax": "PASS",
+      "imports": [
+        "config",
+        "pathlib",
+        "urllib.request"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "ai_engine/event_result.py",
+      "syntax": "PASS",
+      "imports": [
+        "dataclasses",
+        "utils"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "ai_engine/live_capture.py",
+      "syntax": "PASS",
+      "imports": [
+        "queue",
+        "video_capture"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "ai_engine/performance.py",
+      "syntax": "PASS",
+      "imports": [
+        "collections",
+        "statistics"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "ai_engine/pipeline.py",
+      "syntax": "PASS",
+      "imports": [
+        "camera_sources",
+        "config",
+        "contextlib",
+        "dataclasses",
+        "detection_result",
+        "detector",
+        "event_result",
+        "live_capture",
+        "performance",
+        "pose_estimator",
+        "pose_result",
+        "temporal_analyzer",
+        "time",
+        "utils",
+        "video_capture",
+        "visualization"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "ai_engine/pose_estimator.py",
+      "syntax": "PASS",
+      "imports": [
+        "config",
+        "mediapipe.tasks",
+        "mediapipe.tasks.python",
+        "pathlib",
+        "pose_result",
+        "time",
+        "utils"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "ai_engine/pose_result.py",
+      "syntax": "PASS",
+      "imports": [
+        "dataclasses",
+        "utils"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "ai_engine/temporal_analyzer.py",
+      "syntax": "PASS",
+      "imports": [
+        "collections",
+        "detection_result",
+        "event_result",
+        "utils"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "ai_engine/utils.py",
+      "syntax": "PASS",
+      "imports": [
+        "dataclasses"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "ai_engine/video_capture.py",
+      "syntax": "PASS",
+      "imports": [
+        "camera_sources",
+        "dataclasses",
+        "pathlib",
+        "time",
+        "utils"
+      ],
+      "platform_specific_markers": [
+        "CAP_DSHOW"
+      ]
+    },
+    {
+      "path": "ai_engine/visualization.py",
+      "syntax": "PASS",
+      "imports": [
+        "config",
+        "utils"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "ai_engine/__init__.py",
+      "syntax": "PASS",
+      "imports": [],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "backend/environment.py",
+      "syntax": "PASS",
+      "imports": [
+        "app.config",
+        "importlib",
+        "pathlib"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "backend/init_db.py",
+      "syntax": "PASS",
+      "imports": [
+        "app.config",
+        "app.database"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "backend/__init__.py",
+      "syntax": "PASS",
+      "imports": [],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "backend/app/ai_adapter.py",
+      "syntax": "PASS",
+      "imports": [
+        "ai_engine.camera_sources",
+        "ai_engine.config",
+        "ai_engine.pipeline",
+        "contextlib",
+        "dataclasses",
+        "preview"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "backend/app/catalog.py",
+      "syntax": "PASS",
+      "imports": [
+        "ai_engine.camera_sources",
+        "ai_engine.download_models",
+        "errors",
+        "functools",
+        "pathlib",
+        "schemas"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "backend/app/config.py",
+      "syntax": "PASS",
+      "imports": [
+        "dataclasses",
+        "dotenv",
+        "pathlib"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "backend/app/database.py",
+      "syntax": "PASS",
+      "imports": [
+        "contextlib",
+        "models",
+        "pathlib",
+        "sqlalchemy",
+        "sqlalchemy.orm"
+      ],
+      "platform_specific_markers": [
+        "fcntl",
+        "msvcrt"
+      ]
+    },
+    {
+      "path": "backend/app/errors.py",
+      "syntax": "PASS",
+      "imports": [],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "backend/app/experiments.py",
+      "syntax": "PASS",
+      "imports": [
+        "errors",
+        "fastapi",
+        "fastapi.responses",
+        "functools",
+        "importlib",
+        "research.experiments",
+        "routers",
+        "schemas",
+        "typing"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "backend/app/main.py",
+      "syntax": "PASS",
+      "imports": [
+        "ai_adapter",
+        "catalog",
+        "config",
+        "contextlib",
+        "database",
+        "errors",
+        "experiments",
+        "fastapi",
+        "fastapi.exceptions",
+        "fastapi.middleware.cors",
+        "fastapi.responses",
+        "routers",
+        "schemas",
+        "services",
+        "sqlalchemy.exc",
+        "starlette.exceptions",
+        "starlette.middleware.trustedhost",
+        "websocket",
+        "worker"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "backend/app/models.py",
+      "syntax": "PASS",
+      "imports": [
+        "sqlalchemy",
+        "sqlalchemy.orm"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "backend/app/preview.py",
+      "syntax": "PASS",
+      "imports": [
+        "dataclasses",
+        "errors"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "backend/app/repositories.py",
+      "syntax": "PASS",
+      "imports": [
+        "errors",
+        "models",
+        "sqlalchemy"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "backend/app/routers.py",
+      "syntax": "PASS",
+      "imports": [
+        "datetime",
+        "errors",
+        "fastapi",
+        "fastapi.responses",
+        "io",
+        "models",
+        "repositories",
+        "schemas",
+        "starlette.background",
+        "typing"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "backend/app/schemas.py",
+      "syntax": "PASS",
+      "imports": [
+        "datetime",
+        "pydantic",
+        "pydantic.alias_generators",
+        "typing"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "backend/app/services.py",
+      "syntax": "PASS",
+      "imports": [
+        "__future__",
+        "catalog",
+        "collections",
+        "config",
+        "database",
+        "errors",
+        "importlib",
+        "models",
+        "repositories",
+        "schemas",
+        "sources",
+        "sqlalchemy",
+        "typing",
+        "uuid",
+        "websocket",
+        "worker"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "backend/app/sources.py",
+      "syntax": "PASS",
+      "imports": [
+        "ai_engine.camera_sources",
+        "ai_engine.video_capture",
+        "errors",
+        "preview",
+        "schemas",
+        "uuid"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "backend/app/websocket.py",
+      "syntax": "PASS",
+      "imports": [
+        "dataclasses",
+        "datetime",
+        "errors",
+        "starlette.websockets"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "backend/app/worker.py",
+      "syntax": "PASS",
+      "imports": [
+        "ai_adapter",
+        "contextlib",
+        "dataclasses",
+        "preview",
+        "queue"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "backend/app/__init__.py",
+      "syntax": "PASS",
+      "imports": [],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "research/action_baseline.py",
+      "syntax": "PASS",
+      "imports": [],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "research/colab_workflow.py",
+      "syntax": "PASS",
+      "imports": [
+        "action_baseline",
+        "ai_engine.config",
+        "ai_engine.detector",
+        "ai_engine.pipeline",
+        "ai_engine.video_capture",
+        "collections",
+        "contextlib",
+        "dataset",
+        "datetime",
+        "importlib",
+        "metrics",
+        "pathlib",
+        "time",
+        "torch",
+        "uuid"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "research/dataset.py",
+      "syntax": "PASS",
+      "imports": [
+        "collections",
+        "pathlib",
+        "pydantic",
+        "typing"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "research/experiments.py",
+      "syntax": "PASS",
+      "imports": [
+        "datetime",
+        "io",
+        "itertools",
+        "pathlib",
+        "pydantic",
+        "pydantic.alias_generators",
+        "typing",
+        "uuid"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "research/metrics.py",
+      "syntax": "PASS",
+      "imports": [
+        "collections",
+        "pydantic",
+        "statistics"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "research/__init__.py",
+      "syntax": "PASS",
+      "imports": [],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "research/__main__.py",
+      "syntax": "PASS",
+      "imports": [
+        "dataset",
+        "metrics",
+        "pathlib"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "scripts/benchmark_backend.py",
+      "syntax": "PASS",
+      "imports": [
+        "backend.app.catalog",
+        "backend.app.config",
+        "backend.app.main",
+        "backend.app.models",
+        "contextlib",
+        "pathlib",
+        "sqlalchemy",
+        "types",
+        "websockets.sync.client"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "scripts/benchmark_phase4.py",
+      "syntax": "PASS",
+      "imports": [
+        "backend.app.config",
+        "backend.app.main",
+        "backend.app.models",
+        "importlib",
+        "pathlib",
+        "scripts.benchmark_backend",
+        "sqlalchemy",
+        "websockets.sync.client"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "scripts/check_multi_object.py",
+      "syntax": "PASS",
+      "imports": [
+        "ai_engine.config",
+        "ai_engine.pipeline",
+        "ai_engine.video_capture",
+        "collections",
+        "pathlib"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "scripts/check_publish_safety.py",
+      "syntax": "PASS",
+      "imports": [
+        "pathlib"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "scripts/profile_phase5.py",
+      "syntax": "PASS",
+      "imports": [
+        "ai_engine.config",
+        "ai_engine.pipeline",
+        "ai_engine.video_capture",
+        "dataclasses",
+        "pathlib",
+        "scripts.benchmark_phase4"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "scripts/register_phase5_experiments.py",
+      "syntax": "PASS",
+      "imports": [
+        "collections",
+        "importlib",
+        "pathlib",
+        "research.experiments"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "scripts/smoke_health.py",
+      "syntax": "PASS",
+      "imports": [
+        "pathlib",
+        "urllib.error",
+        "urllib.request"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "scripts/stability_phase5.py",
+      "syntax": "PASS",
+      "imports": [
+        "backend.app.catalog",
+        "backend.app.config",
+        "backend.app.main",
+        "pathlib",
+        "scripts.benchmark_backend",
+        "scripts.benchmark_phase4",
+        "websockets.sync.client"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "scripts/validate_vault.py",
+      "syntax": "PASS",
+      "imports": [
+        "collections",
+        "pathlib"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "scripts/watch_session.py",
+      "syntax": "PASS",
+      "imports": [
+        "uuid",
+        "websockets.sync.client"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/test_colab_delivery.py",
+      "syntax": "PASS",
+      "imports": [
+        "pathlib",
+        "scripts.check_publish_safety"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/test_health.py",
+      "syntax": "PASS",
+      "imports": [
+        "backend.app.config",
+        "backend.app.main",
+        "fastapi.testclient"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/__init__.py",
+      "syntax": "PASS",
+      "imports": [],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/ai_engine/conftest.py",
+      "syntax": "PASS",
+      "imports": [
+        "ai_engine.detection_result",
+        "types"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/ai_engine/test_detector.py",
+      "syntax": "PASS",
+      "imports": [
+        "ai_engine.config",
+        "ai_engine.detection_result",
+        "ai_engine.detector",
+        "ai_engine.download_models",
+        "types"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/ai_engine/test_performance.py",
+      "syntax": "PASS",
+      "imports": [
+        "ai_engine.performance",
+        "ai_engine.utils"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/ai_engine/test_phase5_performance.py",
+      "syntax": "PASS",
+      "imports": [
+        "ai_engine.config",
+        "ai_engine.live_capture",
+        "ai_engine.performance",
+        "ai_engine.pipeline",
+        "ai_engine.video_capture",
+        "dataclasses",
+        "types"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/ai_engine/test_pipeline.py",
+      "syntax": "PASS",
+      "imports": [
+        "ai_engine.config",
+        "ai_engine.demo",
+        "ai_engine.pipeline",
+        "ai_engine.video_capture",
+        "conftest",
+        "contextlib",
+        "dataclasses"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/ai_engine/test_pose_estimator.py",
+      "syntax": "PASS",
+      "imports": [
+        "ai_engine.config",
+        "ai_engine.pose_estimator",
+        "types"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/ai_engine/test_real_models.py",
+      "syntax": "PASS",
+      "imports": [
+        "ai_engine.config",
+        "ai_engine.pipeline",
+        "ai_engine.video_capture",
+        "contextlib",
+        "pathlib"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/ai_engine/test_temporal_analyzer.py",
+      "syntax": "PASS",
+      "imports": [
+        "ai_engine.temporal_analyzer",
+        "dataclasses"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/ai_engine/test_video_capture.py",
+      "syntax": "PASS",
+      "imports": [
+        "ai_engine.video_capture",
+        "pathlib"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/ai_engine/test_visualization.py",
+      "syntax": "PASS",
+      "imports": [
+        "ai_engine.config",
+        "ai_engine.pose_result",
+        "ai_engine.visualization",
+        "dataclasses"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/backend/conftest.py",
+      "syntax": "PASS",
+      "imports": [
+        "backend.app.catalog",
+        "backend.app.config",
+        "backend.app.main",
+        "fastapi.testclient",
+        "pathlib",
+        "types"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/backend/test_adapter_and_events.py",
+      "syntax": "PASS",
+      "imports": [
+        "backend.app.worker",
+        "conftest",
+        "dataclasses",
+        "types"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/backend/test_api.py",
+      "syntax": "PASS",
+      "imports": [
+        "backend.app.models",
+        "conftest",
+        "sqlalchemy"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/backend/test_camera_config.py",
+      "syntax": "PASS",
+      "imports": [
+        "ai_engine.camera_sources",
+        "backend.app",
+        "backend.app.catalog",
+        "backend.app.config",
+        "backend.app.errors",
+        "backend.app.main",
+        "fastapi.testclient"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/backend/test_cli.py",
+      "syntax": "PASS",
+      "imports": [
+        "pathlib"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/backend/test_database.py",
+      "syntax": "PASS",
+      "imports": [
+        "backend.app.config",
+        "backend.app.database",
+        "backend.app.main",
+        "backend.app.models",
+        "backend.app.schemas",
+        "backend.app.websocket",
+        "conftest",
+        "dataclasses",
+        "fastapi.testclient",
+        "sqlalchemy",
+        "sqlalchemy.exc"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/backend/test_phase5_api.py",
+      "syntax": "PASS",
+      "imports": [
+        "conftest",
+        "research.experiments"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/backend/test_real_integration.py",
+      "syntax": "PASS",
+      "imports": [
+        "backend.app.config",
+        "backend.app.main",
+        "conftest",
+        "fastapi.testclient",
+        "pathlib"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/backend/test_real_preview.py",
+      "syntax": "PASS",
+      "imports": [
+        "backend.app.config",
+        "backend.app.main",
+        "conftest",
+        "dataclasses",
+        "fastapi.testclient",
+        "pathlib"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/backend/test_sources_and_preview.py",
+      "syntax": "PASS",
+      "imports": [
+        "ai_engine.camera_sources",
+        "ai_engine.video_capture",
+        "backend.app.catalog",
+        "backend.app.config",
+        "backend.app.errors",
+        "backend.app.main",
+        "backend.app.preview",
+        "conftest",
+        "dataclasses",
+        "fastapi.testclient",
+        "starlette.websockets",
+        "types"
+      ],
+      "platform_specific_markers": [
+        "CAP_DSHOW"
+      ]
+    },
+    {
+      "path": "tests/backend/test_worker_and_websocket.py",
+      "syntax": "PASS",
+      "imports": [
+        "backend.app.catalog",
+        "backend.app.errors",
+        "backend.app.main",
+        "backend.app.websocket",
+        "conftest",
+        "dataclasses",
+        "fastapi.testclient",
+        "starlette.websockets"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/backend/__init__.py",
+      "syntax": "PASS",
+      "imports": [],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/research/test_colab_workflow.py",
+      "syntax": "PASS",
+      "imports": [
+        "pathlib",
+        "research.colab_workflow"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/research/test_research.py",
+      "syntax": "PASS",
+      "imports": [
+        "pathlib",
+        "pydantic",
+        "research.action_baseline",
+        "research.dataset",
+        "research.experiments",
+        "research.metrics"
+      ],
+      "platform_specific_markers": []
+    },
+    {
+      "path": "tests/research/__init__.py",
+      "syntax": "PASS",
+      "imports": [],
+      "platform_specific_markers": []
+    }
+  ],
+  "linux_execution": "NOT_TESTED_NO_WSL_OR_CONTAINER",
+  "scope": "Đọc toàn bộ file Python trong5module, AST và marker; phân tích sâu các đường notebook gọi, không chứng nhận nativeABI."
+}

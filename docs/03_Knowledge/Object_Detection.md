@@ -34,3 +34,30 @@ IoU >= ngưỡng ghép giúp xác định dự đoán đúng vị trí khi tính
 
 ## Liên quan
 [[YOLO]], [[Computer_Vision]], [[EVALUATION]]
+
+
+## Bổ sung triển khai Phase 1 — 2026-12-01
+
+## Khái niệm
+Trả lớp, độ tin cậy và vị trí hộp trong ảnh.
+
+## Nguyên lý
+Model dự đoán, adapter lọc theo metadata thực tế và chuẩn hóa xyxy/frame_index/timestamp.
+
+## Công thức và quy ước
+TP/FP được xác định qua protocol ghép nhãn/hộp, không chỉ confidence.
+
+## Ví dụ
+cell phone xuất hiện là quan sát; không chứng minh ai sử dụng hoặc gian lận.
+
+## Vai trò Phase 1
+DetectionResult có JSON, bbox theo frame sau resize.
+
+## Hạn chế
+Chưa có nhãn phòng thi; không báo mAP/recall từ smoke test.
+
+## Nguồn kiểm chứng
+[Tài liệu gốc](https://docs.ultralytics.com/tasks/detect/), truy cập2026-12-01.
+
+## Liên kết
+[[Bounding_Box]], [[IoU]], [[Model_Evaluation]], [[PHASE_1_PROGRESS]].

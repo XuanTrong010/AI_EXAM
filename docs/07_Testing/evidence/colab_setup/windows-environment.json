@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-12-02T06:33:27.791690+00:00",
+  "python": "3.11.9",
+  "platform": "Windows",
+  "versions": {
+    "torch": "2.7.1+cu128",
+    "torchvision": "0.22.1+cu128",
+    "ultralytics": "8.4.223",
+    "mediapipe": "0.10.31",
+    "opencv-python": "4.11.0.86",
+    "numpy": "2.2.6",
+    "pydantic": "2.14.4",
+    "onnx": "1.17.0",
+    "onnxruntime": "1.20.1",
+    "psutil": "7.2.2"
+  },
+  "cuda_runtime": "12.8",
+  "gpu_available": true,
+  "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "git_commit": "dcb4f7ecb0667b540bb3d5255bd43931d35e4aed"
+}

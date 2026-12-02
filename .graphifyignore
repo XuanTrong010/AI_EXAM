@@ -98,3 +98,18 @@ docs/.obsidian/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Tài nguyên thử nghiệm Colab; chỉ index notebook nguồn và helper code.
+colab_inputs/
+colab_outputs/
+colab_runtime/
+drive/
+drive_exports/
+runs/
+wandb/
+mlruns/
+.ipynb_checkpoints/
+*.npz
+*.npy
+*.ckpt
+*.onnx.data

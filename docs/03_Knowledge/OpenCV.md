@@ -34,3 +34,30 @@ Minh họa chưa chạy: cap = cv2.VideoCapture(path); ok, frame = cap.read(); c
 
 ## Liên quan
 [[Computer_Vision]], [[YOLO]], [[MediaPipe]], [[ENVIRONMENT]]
+
+
+## Bổ sung triển khai Phase 1 — 2026-12-01
+
+## Khái niệm
+Thư viện xử lý ảnh/video; cv2 là module chung của nhiều distribution.
+
+## Nguyên lý
+VideoCapture đọc frame BGR; imdecode hỗ trợ đường dẫn Unicode; resize và overlay.
+
+## Công thức và quy ước
+Chiều cao sau resize = round(h * new_width / w).
+
+## Ví dụ
+Ảnh128x96 đổi width64 thành64x48.
+
+## Vai trò Phase 1
+video_capture.py và visualization.py; dùng duy nhất opencv-python4.11.0.86.
+
+## Hạn chế
+Codec phụ thuộc máy; không phân biệt EOF/decoder lỗi; không cài nhiều gói cv2.
+
+## Nguồn kiểm chứng
+[Tài liệu gốc](https://pypi.org/project/opencv-python/), truy cập2026-12-01.
+
+## Liên kết
+[[Video_Processing]], [[Bounding_Box]], [[PHASE_1_PROGRESS]].

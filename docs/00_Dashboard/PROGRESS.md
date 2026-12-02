@@ -11,6 +11,9 @@ tags:
 
 # Tiến độ và nghiệm thu Phase 0
 
+Mốc mới nhất: Phase 4 bước Codex **READY_FOR_FRONTEND_INTEGRATION** tại [[PHASE_4_PROGRESS]].
+Phần Phase 0 dưới đây giữ lại bằng chứng lịch sử; không thay cho trạng thái mới nhất.
+
 ## Trạng thái
 Phase 0 hoàn thành theo bằng chứng kỹ thuật và xác nhận hiển thị của người dùng. Dừng ở Phase 0; chưa bắt đầu Phase 1. Cả 7/7 task done; đây là tiến độ công việc, không phải chất lượng mô hình.
 
@@ -54,3 +57,32 @@ GROUP BY status
 ```
 Tham khảo: [Dataview query structure](https://blacksmithgu.github.io/obsidian-dataview/queries/structure/).
 Xem [[TEST_RESULTS]], [[KANBAN]], [[HANDOFF]], [[PHASE_0_REPORT]].
+
+## Bàn giao Phase 2 — 2026-12-01
+Phase2: hoàn tất triển khai Backend,95PASS/0FAIL/0SKIP, benchmark có AI thật; ready_for_review.
+Chưa nghiệm thu E2E Frontend/Phase4; [[PHASE_2_PROGRESS]], [[PHASE_2_RESULTS]], [[PHASE_2_BENCHMARK]].
+
+## Bàn giao Phase 4 bước 1 — 2026-12-01
+Phase4 bướcCodex hoàn tất triển khai/kiểm chứng,123PASS/0FAIL/0SKIP có6modeltest thật.
+[[PHASE_4_PROGRESS]], [[PHASE_4_BACKEND_RESULTS]], [[PHASE_4_BACKEND_BENCHMARK]].
+READY_FOR_FRONTEND_INTEGRATION không là toànPhase4PASS; physical/mobilecamera NOTTESTED riêng.
+
+## Sửa cấu hình camera Phase 4 — 2026-12-01
+Nhiệm vụ cấu hình camera đã hoàn tất: live enabled=true, discovery/selection không capture,129PASS/6SKIP hồi quy.
+[[PHASE_4_CAMERA_CONFIG_TASK]], [[PHASE_4_CAMERA_CONFIG_RESULTS]]. Không nâng physicalcamera thànhPASS.
+
+## Phase 5 — 2026-12-02
+
+Phase 5 phần mềm/tooling/tài liệuđãtriển khai vàkiểm thử; khônghoàn thànhtoàn phase. [[PHASE_5_PROGRESS]], [[PHASE_5_BACKEND_RESULTS]], [[PHASE_5_BUGS]].
+
+## Bật web cục bộ — 2026-12-02
+
+Web localhost5173/Backend8000 đã chạy và kiểm HTTP200. Phase5 vẫn PARTIAL. Chi tiết [[WEB_RUN_2026_12_02]].
+
+## Google Colab setup — 2026-12-02
+
+Colab: PREPARED_NOT_COLAB_TESTED.166pytestPASS,9cell offline WindowsPASS, wheelLinux10candidate; Colabnative/Drive chưa kiểm, datasettraining thực BLOCKED. [[COLAB_SETUP_RESULTS]].
+
+## Đưa mã nguồn lên GitHub — 2026-12-02
+
+GitHub publication PREPARED theo ủy quyền mới; trạng thái sẽ cập nhật sau đối chiếu refs. [[GITHUB_PUBLISH_HANDOFF]].

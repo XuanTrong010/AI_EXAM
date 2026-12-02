@@ -1,0 +1,55 @@
+{
+  "checks": [
+    {
+      "command": "C:\\Users\\LEGION\\.codex\\worktrees\\ai-engine\\AI-EXAM\\.venv\\Scripts\\python.exe -X utf8 scripts/validate_vault.py",
+      "exit_code": 0,
+      "stdout": "{\n  \"notes\": 144,\n  \"wikilinks\": 997,\n  \"tasks\": 7,\n  \"task_statuses\": {\n    \"done\": 7\n  },\n  \"canvas_nodes\": 9,\n  \"canvas_edges\": 7,\n  \"errors\": []\n}",
+      "stderr": ""
+    },
+    {
+      "command": "C:\\Users\\LEGION\\.codex\\worktrees\\ai-engine\\AI-EXAM\\.venv\\Scripts\\python.exe -m pip check",
+      "exit_code": 0,
+      "stdout": "No broken requirements found.",
+      "stderr": ""
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": "C:\\Users\\LEGION\\.codex\\worktrees\\ai-engine\\AI-EXAM\\.venv\\Scripts\\python.exe -X utf8 -m compileall -q ai_engine backend scripts tests",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "scope": {
+    "baseline_files": 221,
+    "preserved_baseline": 188,
+    "phase4_entries": 72,
+    "deleted_files": 0,
+    "frontend_unchanged": true,
+    "dependency_files_unchanged": true
+  },
+  "pytest": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "123",
+    "time": "24.926",
+    "timestamp": "2026-12-01T22:33:44.115512+07:00"
+  },
+  "graphify": {
+    "command": "graphify update .",
+    "exit_code": 1,
+    "status": "NOT_UPDATED",
+    "stderr": "error: uv trampoline failed to canonicalize script path"
+  },
+  "physical_camera_capture": "NOT_TESTED",
+  "frontend_e2e": "NOT_TESTED",
+  "independent_phase4_review": "NOT_PERFORMED",
+  "readiness": "READY_FOR_FRONTEND_INTEGRATION"
+}

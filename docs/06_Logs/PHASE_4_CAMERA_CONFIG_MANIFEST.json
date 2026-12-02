@@ -1,0 +1,116 @@
+{
+  "scope": "Cấu hình camera Phase4",
+  "branch": "integration/phase-4",
+  "files": [
+    {
+      "path": ".env.example",
+      "change": "modified",
+      "sha256": "5f0443a80b6c322ea0cf631ba0169c6663cfdd667a9075db11e2ea139c8be87e"
+    },
+    {
+      "path": "backend/README.md",
+      "change": "modified",
+      "sha256": "d3390ea80413c6c9a218aea8c1ebab5f89c607893e6cd3d10ba43b601e02194f"
+    },
+    {
+      "path": "backend/app/config.py",
+      "change": "modified",
+      "sha256": "fade4d333eeee26a854da80e2bb1476eabc2042b0ceb04b597dadecbce18609e"
+    },
+    {
+      "path": "docs/00_Dashboard/HOME.md",
+      "change": "modified",
+      "sha256": "a37b813c354ab6f91a8c446ca91b17388b718b2646ff3b91e32072dad39cb636"
+    },
+    {
+      "path": "docs/00_Dashboard/KANBAN.md",
+      "change": "modified",
+      "sha256": "0ee5b0ce3076e9e833ea7a3af869b3f1a7476799a7355aa7cd2ff63a03719e5f"
+    },
+    {
+      "path": "docs/00_Dashboard/PROGRESS.md",
+      "change": "modified",
+      "sha256": "b7605525d35681757f54879375ab1b4a44311ccac3d98e7eac2d2d3754193c45"
+    },
+    {
+      "path": "docs/02_Architecture/CAMERA_ARCHITECTURE.md",
+      "change": "modified",
+      "sha256": "447a40f788f99c8b795563086e894cddd82496a6e32a8c68d015f4e891a748c2"
+    },
+    {
+      "path": "docs/05_Tasks/COMPLETED_TASKS.md",
+      "change": "modified",
+      "sha256": "e9f796845a661bffc69d429bf0e866b04b96cf82227147f38c3f7f229dcf6fdd"
+    },
+    {
+      "path": "docs/05_Tasks/CURRENT_TASK.md",
+      "change": "modified",
+      "sha256": "e49704d861c97c44f9e1f44817608b54b41801adbcbc86e30dbf80cb79380e13"
+    },
+    {
+      "path": "docs/05_Tasks/PHASE_4_CAMERA_CONFIG_TASK.md",
+      "change": "added",
+      "sha256": "ec13512b29a2803df61d9eece2baa9b0e42d6e2f2ed3d47314f225864e170464"
+    },
+    {
+      "path": "docs/06_Logs/BUGS.md",
+      "change": "modified",
+      "sha256": "6088b6ebf83a4a3fc83d4f28f493b92f59722cf0770d49e53647f51dbaa7f406"
+    },
+    {
+      "path": "docs/06_Logs/CHANGELOG.md",
+      "change": "modified",
+      "sha256": "2cc3b7f5aa0100ceb8afb3545d504ca30c9a2b851ff8f05108a9a475dfcb59cf"
+    },
+    {
+      "path": "docs/06_Logs/DECISIONS.md",
+      "change": "modified",
+      "sha256": "044509e84b83f9e2281ae235e77d4f13045fb39fecf6dcfe73ff674c15abb102"
+    },
+    {
+      "path": "docs/06_Logs/HANDOFF.md",
+      "change": "modified",
+      "sha256": "cdc4d1a1b3d51e04d767c0f7239d1942a4b419e0001dff8b78b673ca8f392634"
+    },
+    {
+      "path": "docs/06_Logs/PHASE_4_BACKEND_HANDOFF.md",
+      "change": "modified",
+      "sha256": "5b832f7e93b2247651062b59b833980f8f025954e357463af27652b23f6ecdb3"
+    },
+    {
+      "path": "docs/06_Logs/PHASE_4_CAMERA_CONFIG_FIX.md",
+      "change": "added",
+      "sha256": "aa402f138cbeb2274cafabeb7bf701ededb8a34e00910b51d3d7964c9f2b3eb3"
+    },
+    {
+      "path": "docs/07_Testing/PHASE_4_CAMERA_CONFIG_EVIDENCE.json",
+      "change": "added",
+      "sha256": "88dafac3d6cf5f9789afd30e51224b21bc985ef1950268cbc4436226f90c2b6c"
+    },
+    {
+      "path": "docs/07_Testing/PHASE_4_CAMERA_CONFIG_RESULTS.md",
+      "change": "added",
+      "sha256": "64c8bdb245f698dfe8acec7c38f10986c9d7d17a8a62f51e5acbe0db9adad833"
+    },
+    {
+      "path": "docs/07_Testing/TEST_RESULTS.md",
+      "change": "modified",
+      "sha256": "fb22320eafa75fe2d3f5fbc709340b198eb1a85619578bfa460969dd533ae7c6"
+    },
+    {
+      "path": "scripts/start_backend.ps1",
+      "change": "modified",
+      "sha256": "348f7f10163cf5da582ff5f823b8c4cb87f0b4da3a36832bdc162329f59ba8a9"
+    },
+    {
+      "path": "tests/backend/test_camera_config.py",
+      "change": "added",
+      "sha256": "f7e414322837fef0668efbd003bb09024263f47b75f71ac2e7265dda315c8d0a"
+    }
+  ],
+  "local_file": ".env (Git ignored, chỉ cờ camera; không lưu nội dung hoặc secrets vào manifest)",
+  "self_excluded": [
+    "docs/06_Logs/PHASE_4_CAMERA_CONFIG_MANIFEST.json",
+    "docs/07_Testing/PHASE_4_CAMERA_CONFIG_CHECKS.json"
+  ]
+}

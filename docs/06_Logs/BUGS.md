@@ -32,3 +32,34 @@ Không dùng pip check đơn thuần làm bằng chứng tương thích runtime 
 
 Không có lỗi chức năng `/health` đang được xác nhận sau kiểm thử; đây không phải cam kết các module chưa làm hoạt động.
 Xem [[TEST_RESULTS]], [[TECH_STACK]], [[BUG_TEMPLATE]].
+
+## Bàn giao Phase 2 — 2026-12-01
+Vấn đề Backend đã sửa và giới hạn mở được theo dõi tại [[PHASE_2_BUGS]].
+Đáng chú ý: native cooperative stop, local-only chưa auth, Frontend contract gaps và Graphify wrapper theo môi trường.
+
+## Bàn giao Phase 4 bước 1 — 2026-12-01
+Các lỗi raceWScleanup và stop/terminal đã táihiện/sửa/regressionPASS; vấn đề còn mở [[PHASE_4_BUGS]].
+Camera vật lý/FrontendE2E NOTTESTED riêng, GraphifyNOTUPDATED, PS5policyBLOCKED; khôngđánhđồng các mốcPhase0 cũ với mãhiện tại.
+
+## Sửa cấu hình camera Phase 4 — 2026-12-01
+
+P4-CFG-01 đã xử lý: thiếu .env và process flag khiến defaultfalse; sau .env=true/restart live enabled=true.
+Nếu tái hiện, kiểm gốc checkout và override process trước khi sửa .env. Camera chưa đọc được hình sau mở chủ động
+là vấn đề driver/quyền/thiết bị riêng, chưa kiểm ở nhiệm vụ này. [[PHASE_4_CAMERA_CONFIG_FIX]].
+
+## Phase 5 — 2026-12-02
+
+CameraDroidCamnativeopenFAIL, dataset nhãnthiếu, reviewthiếu, Graphifyuvtrampoline vàHTTPXwarning tiếp tục mở.
+Warmupfailureownershipđãsửa/test. [[PHASE_5_BUGS]], khôngREADYtoàn Phase 5.
+
+## Bật web cục bộ — 2026-12-02
+
+Không phát hiện lỗi khởi chạy trong kiểm tra HTTP. Lỗi capture DroidCam và blocker dataset của Phase5 chưa thay đổi. Chi tiết [[WEB_RUN_2026_12_02]].
+
+## Google Colab setup — 2026-12-02
+
+Colabnative/dependencygraph/clone/Drive chưa kiểm; Python3.13 bị guard để chọn3.12. Datasettraining thực thiếu; Graphifyuvtrampoline và cameraDirectShow cũ chưa thay đổi.166pytest không regression. [[COLAB_SETUP_RESULTS]].
+
+## Đưa mã nguồn lên GitHub — 2026-12-02
+
+Không phát hiện issue trong scanner trước publish; heuristic có giới hạn. BundleFrontend>500kB và Graphify lỗi uvtrampoline giữ nguyên; camera/dataset/Colabnative vẫn chưa nghiệm thu. [[GITHUB_PUBLISH_RESULTS]].

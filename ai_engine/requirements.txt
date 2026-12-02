@@ -1,0 +1,8 @@
+# Cài torch/torchvision từ index CUDA hoặc CPU chính thức trước; xem README.
+torch==2.7.1
+torchvision==0.22.1
+ultralytics==8.4.223
+mediapipe==0.10.31
+opencv-python==4.11.0.86
+numpy==2.2.6
+pytest==8.3.5

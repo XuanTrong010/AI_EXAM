@@ -1,0 +1,61 @@
+{
+  "platform": "Windows",
+  "python": "3.11.9",
+  "colab_executed": false,
+  "nbformat_validation": "PASS",
+  "compiled_code_cells": 14,
+  "method": "Windows local bootstrap; giữ nguyên code các cell được chọn, không chạy clone/install/upload/Drive.",
+  "cells": {
+    "runtime-and-gpu": {
+      "status": "PASS",
+      "elapsed_s": 2.7321172999800183
+    },
+    "download-models": {
+      "status": "PASS",
+      "elapsed_s": 0.02915959997335449
+    },
+    "engine-smoke": {
+      "status": "PASS",
+      "elapsed_s": 0.7648100000224076
+    },
+    "process-simulation": {
+      "status": "PASS",
+      "elapsed_s": 1.695084400009364
+    },
+    "benchmark-cpu-gpu": {
+      "status": "PASS",
+      "elapsed_s": 9.619278799975291
+    },
+    "independent-action-prototype": {
+      "status": "PASS",
+      "elapsed_s": 0.9046463999547996
+    },
+    "validate-and-train": {
+      "status": "PASS",
+      "elapsed_s": 0.0006086000357754529
+    },
+    "evaluate-models": {
+      "status": "PASS",
+      "elapsed_s": 0.0007748000207357109
+    },
+    "export-models": {
+      "status": "PASS",
+      "elapsed_s": 2.479196000029333
+    }
+  },
+  "not_tested": [
+    "GitHub clone trong Colab",
+    "Cài requirements trong Colab",
+    "Linux native runtime",
+    "GPU do Colab cấp",
+    "Upload bằng Google Colab",
+    "Mount/copy Google Drive",
+    "Training/evaluation dataset thật có nhãn"
+  ],
+  "run_directory": "colab_outputs\\20261202T063327Z-c6ae2a42",
+  "benchmark_scenarios": 15,
+  "processed_frames": 60,
+  "onnx_status": "exported_and_smoke_checked",
+  "action_training": "BLOCKED_NO_DATASET",
+  "device": "0"
+}

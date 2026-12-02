@@ -1,0 +1,375 @@
+{
+  "date": "2026-12-01",
+  "branch": "integration/phase-4",
+  "head": "dcb4f7ecb0667b540bb3d5255bd43931d35e4aed",
+  "baseline_file_count": 221,
+  "baseline_files_preserved": 188,
+  "deleted_files": [],
+  "phase4_files": [
+    {
+      "path": "README.md",
+      "change": "modified",
+      "sha256": "21dca39ef30cb3c38dc4a818d5acc05d830504969843b1406ee7b7985514f1f2"
+    },
+    {
+      "path": "ai_engine/README.md",
+      "change": "modified",
+      "sha256": "03f323ae98c8d2c5697d0a5764993d0b2222793f63d782b6e942aa493fd11d24"
+    },
+    {
+      "path": "ai_engine/camera_sources.py",
+      "change": "added",
+      "sha256": "30c4168401703e8d305c103b31ee6114907c1ba30fb7fbbbb3c952c6103bc8a5"
+    },
+    {
+      "path": "ai_engine/config.py",
+      "change": "modified",
+      "sha256": "0336c4fd3eecd1226f96d886841c292f121cc5a3c3a9ad04bf2e1dd835be8e6b"
+    },
+    {
+      "path": "ai_engine/video_capture.py",
+      "change": "modified",
+      "sha256": "a02895115a2765989d79f9eaa6ff025ab2a9d5c115482ec55cab52d96ff2a4e4"
+    },
+    {
+      "path": "ai_engine/visualization.py",
+      "change": "modified",
+      "sha256": "4a562f1f1f53cb0ea5434fe89bd20f0a3a4a057dd8273eab3427d306e9c76335"
+    },
+    {
+      "path": "backend/README.md",
+      "change": "modified",
+      "sha256": "98df42b26a3a927335608df818c5dcbfc0b7b1e3733333d43b1484a710011650"
+    },
+    {
+      "path": "backend/app/ai_adapter.py",
+      "change": "modified",
+      "sha256": "0d250dc38dcc844b131398dd6b7cde0e9d79c66f53fdad6f91266f227c33de04"
+    },
+    {
+      "path": "backend/app/catalog.py",
+      "change": "modified",
+      "sha256": "b8d66834aa056f504869e6b3359b4eddaf5f56cf522eaedf33ac19f6328ccdb9"
+    },
+    {
+      "path": "backend/app/config.py",
+      "change": "modified",
+      "sha256": "2eb6ba7be54059c7ea7c44d51d6a91de4ef4a4aa88f4fb75f90853604fcd3293"
+    },
+    {
+      "path": "backend/app/main.py",
+      "change": "modified",
+      "sha256": "a1eb69e6fc4815e895de678df85fb5381c034332198d1e36eba6a0af790b8eaa"
+    },
+    {
+      "path": "backend/app/preview.py",
+      "change": "added",
+      "sha256": "a065714b19435e453ca7d00cfb5a5655acdfd1068449305b56a0cbb07a59b8de"
+    },
+    {
+      "path": "backend/app/routers.py",
+      "change": "modified",
+      "sha256": "3e9598050ac2ce72b4069b092bbdf0708d7c3c3fe984c8b7410f435aa721d6a2"
+    },
+    {
+      "path": "backend/app/schemas.py",
+      "change": "modified",
+      "sha256": "c470406d536415220c220b744f8cd0204cc4da0967ad04971fbd5e96d7080efd"
+    },
+    {
+      "path": "backend/app/services.py",
+      "change": "modified",
+      "sha256": "1990b857bf6dd946242608b87d231915ff655b09af099cdb2b9ee4f5a21c2f74"
+    },
+    {
+      "path": "backend/app/sources.py",
+      "change": "added",
+      "sha256": "c2455eb3464a572498ae8cab891be0206b3dac91f1c43916a15ec4a8ace599c0"
+    },
+    {
+      "path": "backend/app/websocket.py",
+      "change": "modified",
+      "sha256": "ba0092a079fd9a7c2211e06e5ab2dbebc7ccd61a3d44530e2100e952c0cce31e"
+    },
+    {
+      "path": "backend/app/worker.py",
+      "change": "modified",
+      "sha256": "4171be49abbddffa53b1addacf721b4f9eebd1842367ee5f3f6a99c13ac821fd"
+    },
+    {
+      "path": "backend/environment.py",
+      "change": "added",
+      "sha256": "fbec517529522edf2093b6e4233a51e5b5c493750ef7c3c105b6927c3eac06b0"
+    },
+    {
+      "path": "backend/openapi.json",
+      "change": "modified",
+      "sha256": "95f75c0e625a96475d000c8ada882cb3f684217535660c7ecf019017f81b57d2"
+    },
+    {
+      "path": "docs/00_Dashboard/HOME.md",
+      "change": "modified",
+      "sha256": "6d0a6341a1a79d79c25c7ee1aee4ab2cf87269b51ab8a47e520c2c85014a63e0"
+    },
+    {
+      "path": "docs/00_Dashboard/KANBAN.md",
+      "change": "modified",
+      "sha256": "4a8d0939034ca602eb9ace3db7ec0be49d084bec947f529bf4f0b718abcb57d1"
+    },
+    {
+      "path": "docs/00_Dashboard/PHASE_4_PROGRESS.md",
+      "change": "added",
+      "sha256": "56e4ab598ef72af57a44d0e18779aa4a4ca66044ad160f4daadf4e5374504f8b"
+    },
+    {
+      "path": "docs/00_Dashboard/PROGRESS.md",
+      "change": "modified",
+      "sha256": "c3b9ef3c0110f5dc1e658ed902875ff16dc73ffcad9f98322d7128c02f5301f4"
+    },
+    {
+      "path": "docs/02_Architecture/API_CONTRACT.md",
+      "change": "modified",
+      "sha256": "b8f0b608ce2921c57c275bbebdb97bbbd95bf7d32b84304b646c727b20434227"
+    },
+    {
+      "path": "docs/02_Architecture/CAMERA_ARCHITECTURE.md",
+      "change": "added",
+      "sha256": "570e02c47f8325f3ae52f82b2e97dde65c4d08d0ae5564e55824c57f6a1513f6"
+    },
+    {
+      "path": "docs/02_Architecture/DATABASE.md",
+      "change": "modified",
+      "sha256": "e56c9bcb98ed7582739630bc6c23f3eee4b186cee69252a0737e77fc43e9c700"
+    },
+    {
+      "path": "docs/02_Architecture/INTEGRATED_ARCHITECTURE.md",
+      "change": "added",
+      "sha256": "19fa08f6461a22d8c6021a28c1a9f9b4e7c9be0ce647f26034b3591841191b43"
+    },
+    {
+      "path": "docs/02_Architecture/INTEGRATION_DATA_FLOW.md",
+      "change": "added",
+      "sha256": "15d934462f7c200ae0c74c117b83494a9c9d6ce2605840144d124b9509e944ec"
+    },
+    {
+      "path": "docs/02_Architecture/PHASE_4_API_COMPATIBILITY.md",
+      "change": "added",
+      "sha256": "8d368e8ed1df564b9412b9072b60addb34f5dacb34779824993a60c15b37b46b"
+    },
+    {
+      "path": "docs/02_Architecture/SYSTEM_ARCHITECTURE.canvas",
+      "change": "modified",
+      "sha256": "522909e1450d0a060846bcad28e9bc0cf2493c66bfb2c3168dbe01b04cd54a22"
+    },
+    {
+      "path": "docs/02_Architecture/WEBSOCKET_PROTOCOL.md",
+      "change": "modified",
+      "sha256": "ff46110a950654acb74b759f4450e9226147efaa7b5dc1679700b650ff392adf"
+    },
+    {
+      "path": "docs/03_Knowledge/Camera_Streaming.md",
+      "change": "added",
+      "sha256": "f738c9f1c7debcead92e5f9d5c70dbf3a3c1fa4db2b97687019656d90618eec0"
+    },
+    {
+      "path": "docs/03_Knowledge/Mobile_Camera.md",
+      "change": "added",
+      "sha256": "52962d7e78a30dfeb64750ae6e27e141f2c416d008e72056473aa6b429faeaaf"
+    },
+    {
+      "path": "docs/03_Knowledge/Multi_Object_Detection.md",
+      "change": "added",
+      "sha256": "52fae725bd84f6f11110abfcfd2d4f506d0ac020a3877096ee5169e96d515251"
+    },
+    {
+      "path": "docs/03_Knowledge/System_Integration.md",
+      "change": "added",
+      "sha256": "401d4fff2fc7e5d35f3d0c1fd8edadd960c010bcf6b77825b6a9cfadbfdf91b4"
+    },
+    {
+      "path": "docs/03_Knowledge/Video_Source_Manager.md",
+      "change": "added",
+      "sha256": "cdaadd00824ee24cc31317538f50e7fbd960f85e84de6fda2d31ea56e20bdf2b"
+    },
+    {
+      "path": "docs/03_Knowledge/Video_Synchronization.md",
+      "change": "added",
+      "sha256": "d63f87ff498723f482c0dfafd2b43f1fa12fe71936f4e2cc181702a864056e78"
+    },
+    {
+      "path": "docs/03_Knowledge/Virtual_Camera.md",
+      "change": "added",
+      "sha256": "d5f814f345c33e7620c75fbfbdc01f6252e6086e3cdb80bd67935dca3e38c1d9"
+    },
+    {
+      "path": "docs/05_Tasks/COMPLETED_TASKS.md",
+      "change": "modified",
+      "sha256": "e2d0f77c2c99385a26c348783d428d7336d3276a14e879843118da0b7ff33b12"
+    },
+    {
+      "path": "docs/05_Tasks/CURRENT_TASK.md",
+      "change": "modified",
+      "sha256": "dcbf4badd166d499199cc70030a7dc23c1d6fcddac5e2228381bbe141de03cf2"
+    },
+    {
+      "path": "docs/05_Tasks/PHASE_4_TASKS.md",
+      "change": "added",
+      "sha256": "70fa543d96b9fa0847e9ff82da6505cbd8bdcdd839f3cac2e8333124532e1a6e"
+    },
+    {
+      "path": "docs/06_Logs/BUGS.md",
+      "change": "modified",
+      "sha256": "f24ac8cc6dcb0256af5e63618500238c5f595c449e7f57f3890778e08bbff4ca"
+    },
+    {
+      "path": "docs/06_Logs/CHANGELOG.md",
+      "change": "modified",
+      "sha256": "a6848bd378cacee76745c487b618aac1d809ca97b79314bcc6f0f2e880b14033"
+    },
+    {
+      "path": "docs/06_Logs/DECISIONS.md",
+      "change": "modified",
+      "sha256": "1cc53b2e0beea774fdafc104d9d3c0d19535dbd4223160f8b4c8e243ff75d2bf"
+    },
+    {
+      "path": "docs/06_Logs/HANDOFF.md",
+      "change": "modified",
+      "sha256": "2532fd1ded256d78243499ddd53d81d8d6a6c85d58787514e54ab996ad311ecc"
+    },
+    {
+      "path": "docs/06_Logs/PHASE_4_BACKEND_HANDOFF.md",
+      "change": "added",
+      "sha256": "200a2cc82ae12822817fbb5bb7af6bed45c23b8fe224074c919e01bfc94d903a"
+    },
+    {
+      "path": "docs/06_Logs/PHASE_4_BACKEND_REPORT.md",
+      "change": "added",
+      "sha256": "f92cfb73557a496e0fb36103ed5f2d02fe48a241bea632bece1b80d94ae1f96d"
+    },
+    {
+      "path": "docs/06_Logs/PHASE_4_BUGS.md",
+      "change": "added",
+      "sha256": "1fc8f6bdc1c2d6b6d90b742f3ce79b287bfdf9ae690ffce37a76b1af7023de1d"
+    },
+    {
+      "path": "docs/06_Logs/PHASE_4_CHANGELOG.md",
+      "change": "added",
+      "sha256": "1105373a1ba89fd442231369a7557e229505c13773985ceb21442f800fcbca76"
+    },
+    {
+      "path": "docs/06_Logs/PHASE_4_DECISIONS.md",
+      "change": "added",
+      "sha256": "95d9283b618db9faf569f1277af6dd2a1b3844d2ec214b9239017beb91d70703"
+    },
+    {
+      "path": "docs/07_Testing/MOBILE_CAMERA_TEST.md",
+      "change": "added",
+      "sha256": "e1902fe51ec51fd5a9f5b17fa59bb2e5dee67c3545cce42886c540b63d36d574"
+    },
+    {
+      "path": "docs/07_Testing/MULTI_OBJECT_RAW.json",
+      "change": "added",
+      "sha256": "94843327f370ac24dc77afc47e2e5403a12a8d18a42c3a8e6daeb4b2b3a65dd8"
+    },
+    {
+      "path": "docs/07_Testing/MULTI_OBJECT_TEST.md",
+      "change": "added",
+      "sha256": "82cec49e49ebf2e0c6ec7d3b37b5e9b9229bf87dc957431e19c50edf0a2cdd16"
+    },
+    {
+      "path": "docs/07_Testing/PHASE_4_BACKEND_BENCHMARK.md",
+      "change": "added",
+      "sha256": "44c563351d07a6ad51a8aeee8b79ec7b4aed973bf4886b35d9ecd477e0302c8d"
+    },
+    {
+      "path": "docs/07_Testing/PHASE_4_BACKEND_RESULTS.md",
+      "change": "added",
+      "sha256": "9d8083e547d8b67b387bdda3abcdd192e888b4222d25f5bf0e49548ba5610a33"
+    },
+    {
+      "path": "docs/07_Testing/PHASE_4_BENCHMARK_RAW.json",
+      "change": "added",
+      "sha256": "a878bc0fc1c6686a1755323a7b12e7f0186007a3a0b72d57db99a203b2acb73b"
+    },
+    {
+      "path": "docs/07_Testing/PHASE_4_TEST_SUMMARY.json",
+      "change": "added",
+      "sha256": "b2e1cd58a31a7a7ff258db78127082531d0fe35f7cf417c4cb0b47d690dd33ce"
+    },
+    {
+      "path": "docs/07_Testing/TEST_RESULTS.md",
+      "change": "modified",
+      "sha256": "3d0835187592ec248943c9759fcd49c152a6899b1879adb2db64a91eab7c1186"
+    },
+    {
+      "path": "scripts/benchmark_phase4.py",
+      "change": "added",
+      "sha256": "1c575c4c6ffed8ee5a9b31726ca170e12391cb5212c4fbd69e179ee666269cbe"
+    },
+    {
+      "path": "scripts/check_environment.ps1",
+      "change": "added",
+      "sha256": "c2dae56b52e92d0980bcdbe9f9e88bd0791eb9c9091fa99e99265afef702b584"
+    },
+    {
+      "path": "scripts/check_multi_object.py",
+      "change": "added",
+      "sha256": "ab6598d350aa5e700a5f1b923823a83dd6ffeb4734bb4efc98bba00b9a057486"
+    },
+    {
+      "path": "scripts/common.ps1",
+      "change": "added",
+      "sha256": "07d587475aa19bbb3365fef0a8a60b168cad82763e84ff07db8cac80266888ee"
+    },
+    {
+      "path": "scripts/setup.ps1",
+      "change": "added",
+      "sha256": "7c5d1b55014d8378e6bd8aa313e19ae2ccafeb77b43568defa17ea907e3ee8cd"
+    },
+    {
+      "path": "scripts/start_backend.ps1",
+      "change": "added",
+      "sha256": "e0677867fcba7509c04800e44aa9c8ec9fc782425c9c1cb795f695b518fb784b"
+    },
+    {
+      "path": "scripts/start_dev.ps1",
+      "change": "added",
+      "sha256": "8268c31a5b278f0c4363561aefca5ccb327f3322fa0c443568af6ab405a2a5eb"
+    },
+    {
+      "path": "scripts/start_frontend.ps1",
+      "change": "added",
+      "sha256": "abb828a56939eb52132578759fe8c472f5710144f159c571005ae11103db9af3"
+    },
+    {
+      "path": "tests/ai_engine/test_visualization.py",
+      "change": "modified",
+      "sha256": "25efde068db288e851462196cac0b609ba664cd897fbb058fa29a740fee994e7"
+    },
+    {
+      "path": "tests/backend/test_cli.py",
+      "change": "modified",
+      "sha256": "6de11e2775df90dede561551635dddd97725e919255e758198098f180162f908"
+    },
+    {
+      "path": "tests/backend/test_real_preview.py",
+      "change": "added",
+      "sha256": "d14d8840eae73e1a040020131fab34141a4272c9b45454c54bbd44521317a679"
+    },
+    {
+      "path": "tests/backend/test_sources_and_preview.py",
+      "change": "added",
+      "sha256": "efc767dedf58d35f014a3fcd95474c4250332f7177579ce0efa0955ac72072ea"
+    },
+    {
+      "path": "tests/backend/test_worker_and_websocket.py",
+      "change": "modified",
+      "sha256": "34835231ce5366bdde4738d468e0c87ccadb3b617cb715047de3bd0b5813788e"
+    }
+  ],
+  "self_excluded": [
+    "docs/06_Logs/PHASE_4_FILE_MANIFEST.json",
+    "docs/07_Testing/PHASE_4_FINAL_CHECKS.json"
+  ],
+  "note": "Chỉ liệt kê phần thay đổi từ snapshot đầu Phase4; phần Phase1/2 có trước không tự coi thành file mới Phase4. Manifest/finalchecks tự loại khỏi hash để tránh đệ quy."
+}

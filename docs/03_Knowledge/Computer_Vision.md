@@ -34,3 +34,30 @@ Một frame có hộp quanh vật giống điện thoại chỉ tạo quan sát 
 
 ## Liên quan
 [[OpenCV]], [[Object_Detection]], [[Pose_Estimation]], [[ARCHITECTURE]]
+
+
+## Bổ sung triển khai Phase 1 — 2026-12-01
+
+## Khái niệm
+Ảnh là ma trận tín hiệu; model biến tín hiệu thành quan sát, không xác định ý định.
+
+## Nguyên lý
+Nguồn → frame → detector/pose → thống kê → người xem xét.
+
+## Công thức và quy ước
+Không có công thức đơn lẻ đại diện mọi pipeline.
+
+## Ví dụ
+Ảnh CGI phát hiện person chỉ xác nhận adapter chạy.
+
+## Vai trò Phase 1
+ai_engine/pipeline.py; chỉ nghiên cứu dữ liệu mô phỏng/có đồng ý.
+
+## Hạn chế
+Khác biệt dữ liệu, ánh sáng và che khuất làm sai; không thay giám thị.
+
+## Nguồn kiểm chứng
+[Tài liệu gốc](https://docs.opencv.org/4.x/d6/d00/tutorial_py_root.html), truy cập2026-12-01.
+
+## Liên kết
+[[AI_Pipeline]], [[Object_Detection]], [[PHASE_1_PROGRESS]].

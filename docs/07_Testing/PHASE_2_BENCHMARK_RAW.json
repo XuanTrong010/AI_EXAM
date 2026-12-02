@@ -1,0 +1,258 @@
+{
+  "metadata_mock": {
+    "profile": "metadata_mock",
+    "cycles": 8,
+    "method": "HTTPX và websockets qua TCP loopback Uvicorn thật; database tạm; không Frontend.",
+    "limitations": [
+      "Không phải end-to-end latency toàn hệ thống Frontend/AI.",
+      "Benchmark ngắn trên một máy; không kiểm soát toàn bộ tải hệ thống.",
+      "WS heartbeat RTT gồm rate limit 50ms trong profile benchmark."
+    ],
+    "server_startup_ms": 204.3718000059016,
+    "api_response_time": {
+      "/health": {
+        "samples": 30,
+        "mean_ms": 1.1354266685278465,
+        "p50_ms": 1.1192499950993806,
+        "p95_ms": 1.228799985256046,
+        "max_ms": 1.2605000229086727
+      },
+      "/api/v1/sessions": {
+        "samples": 30,
+        "mean_ms": 1.8677266673572983,
+        "p50_ms": 1.8515500123612583,
+        "p95_ms": 2.0006000122521073,
+        "max_ms": 2.089799992972985
+      },
+      "/api/v1/dashboard/summary": {
+        "samples": 30,
+        "mean_ms": 3.303766663884744,
+        "p50_ms": 3.3169499947689474,
+        "p95_ms": 3.603999997721985,
+        "max_ms": 3.6302999942563474
+      },
+      "/api/v1/metrics": {
+        "samples": 30,
+        "mean_ms": 1.832169997699869,
+        "p50_ms": 1.8515999981900677,
+        "p95_ms": 1.9614000048022717,
+        "max_ms": 2.059899998130277
+      }
+    },
+    "database_count_query_including_session": {
+      "samples": 30,
+      "mean_ms": 0.16990333194068322,
+      "p50_ms": 0.15129998791962862,
+      "p95_ms": 0.21040000137872994,
+      "max_ms": 0.5922999989707023
+    },
+    "websocket_heartbeat_round_trip": {
+      "samples": 8,
+      "mean_ms": 51.532550001866184,
+      "p50_ms": 62.17720001586713,
+      "p95_ms": 64.02299998444505,
+      "max_ms": 64.02299998444505
+    },
+    "session_trials": [
+      {
+        "start_post_ms": 50.15779999666847,
+        "start_to_ready_ms": 53.05310001131147,
+        "stop_post_ms": 3.6884000001009554,
+        "stop_to_completed_ms": 20.406600000569597,
+        "processed_frames": 1,
+        "mean_worker_packet_ms": 17.67989998916164,
+        "mean_backend_ingest_ms": 1.2968000082764775,
+        "mean_queue_wait_ms": 0.458099995739758,
+        "model_pipeline_latency_ms": null,
+        "is_mock": true
+      },
+      {
+        "start_post_ms": 45.82460000528954,
+        "start_to_ready_ms": 48.554500011960045,
+        "stop_post_ms": 3.5564999852795154,
+        "stop_to_completed_ms": 6.144799990579486,
+        "processed_frames": 1,
+        "mean_worker_packet_ms": 10.491599998204038,
+        "mean_backend_ingest_ms": 0.7111000013537705,
+        "mean_queue_wait_ms": 0.22980000358074903,
+        "model_pipeline_latency_ms": null,
+        "is_mock": true
+      },
+      {
+        "start_post_ms": 45.927600003778934,
+        "start_to_ready_ms": 48.74199998448603,
+        "stop_post_ms": 4.265800002031028,
+        "stop_to_completed_ms": 6.727200001478195,
+        "processed_frames": 2,
+        "mean_worker_packet_ms": 15.95035000354983,
+        "mean_backend_ingest_ms": 1.3952499866718426,
+        "mean_queue_wait_ms": 0.5780500068794936,
+        "model_pipeline_latency_ms": null,
+        "is_mock": true
+      },
+      {
+        "start_post_ms": 44.836999994004145,
+        "start_to_ready_ms": 47.96510000596754,
+        "stop_post_ms": 3.3645000075921416,
+        "stop_to_completed_ms": 6.022999994456768,
+        "processed_frames": 1,
+        "mean_worker_packet_ms": 3.472099982900545,
+        "mean_backend_ingest_ms": 0.8938999962992966,
+        "mean_queue_wait_ms": 0.8748999971430749,
+        "model_pipeline_latency_ms": null,
+        "is_mock": true
+      },
+      {
+        "start_post_ms": 45.294800016563386,
+        "start_to_ready_ms": 48.099700012244284,
+        "stop_post_ms": 3.4063000057358295,
+        "stop_to_completed_ms": 6.127800006652251,
+        "processed_frames": 1,
+        "mean_worker_packet_ms": 8.744099992327392,
+        "mean_backend_ingest_ms": 0.6155000010039657,
+        "mean_queue_wait_ms": 0.25460001779720187,
+        "model_pipeline_latency_ms": null,
+        "is_mock": true
+      },
+      {
+        "start_post_ms": 45.35090000717901,
+        "start_to_ready_ms": 48.31039998680353,
+        "stop_post_ms": 3.680900001199916,
+        "stop_to_completed_ms": 6.157900003017858,
+        "processed_frames": 1,
+        "mean_worker_packet_ms": 14.628500008257106,
+        "mean_backend_ingest_ms": 0.7058999908622354,
+        "mean_queue_wait_ms": 0.541499990504235,
+        "model_pipeline_latency_ms": null,
+        "is_mock": true
+      },
+      {
+        "start_post_ms": 43.82979997899383,
+        "start_to_ready_ms": 46.571999992011115,
+        "stop_post_ms": 3.5410000127740204,
+        "stop_to_completed_ms": 6.309599993983284,
+        "processed_frames": 1,
+        "mean_worker_packet_ms": 5.257999990135431,
+        "mean_backend_ingest_ms": 0.6410999922081828,
+        "mean_queue_wait_ms": 0.1443000219296664,
+        "model_pipeline_latency_ms": null,
+        "is_mock": true
+      },
+      {
+        "start_post_ms": 45.078600000124425,
+        "start_to_ready_ms": 47.86950000561774,
+        "stop_post_ms": 3.9742999942973256,
+        "stop_to_completed_ms": 6.479999981820583,
+        "processed_frames": 1,
+        "mean_worker_packet_ms": 11.124399985419586,
+        "mean_backend_ingest_ms": 0.6846000032965094,
+        "mean_queue_wait_ms": 0.13010000111535192,
+        "model_pipeline_latency_ms": null,
+        "is_mock": true
+      }
+    ],
+    "worker_queue_capacity": 8,
+    "worker_max_queue_depth": 1,
+    "worker_alive_after_trials": false,
+    "active_session_after_trials": null,
+    "websocket_clients_after_trials": 0,
+    "rss_before_server_mb": 69.625,
+    "rss_after_trials_mb": 83.3515625,
+    "synthetic_adapters_created": 8,
+    "synthetic_adapters_closed": 8,
+    "server_stopped": true,
+    "database_scope": "TemporaryDirectory; không dùng database người dùng."
+  },
+  "real_ai": {
+    "profile": "real_ai",
+    "cycles": 2,
+    "method": "HTTPX và websockets qua TCP loopback Uvicorn thật; database tạm; không Frontend.",
+    "limitations": [
+      "Không phải end-to-end latency toàn hệ thống Frontend/AI.",
+      "Benchmark ngắn trên một máy; không kiểm soát toàn bộ tải hệ thống.",
+      "WS heartbeat RTT gồm rate limit 50ms trong profile benchmark."
+    ],
+    "server_startup_ms": 204.27710001240484,
+    "api_response_time": {
+      "/health": {
+        "samples": 30,
+        "mean_ms": 1.0878233336067449,
+        "p50_ms": 1.0980499937431887,
+        "p95_ms": 1.1790000135079026,
+        "max_ms": 1.2635999883059412
+      },
+      "/api/v1/sessions": {
+        "samples": 30,
+        "mean_ms": 1.8223966675577685,
+        "p50_ms": 1.8038000125670806,
+        "p95_ms": 2.015699981711805,
+        "max_ms": 2.373199997236952
+      },
+      "/api/v1/dashboard/summary": {
+        "samples": 30,
+        "mean_ms": 3.2548399991355836,
+        "p50_ms": 3.2001000072341412,
+        "p95_ms": 3.652599989436567,
+        "max_ms": 3.658299974631518
+      },
+      "/api/v1/metrics": {
+        "samples": 30,
+        "mean_ms": 1.934033331538861,
+        "p50_ms": 1.9069499976467341,
+        "p95_ms": 2.3056000063661486,
+        "max_ms": 2.3591999779455364
+      }
+    },
+    "database_count_query_including_session": {
+      "samples": 30,
+      "mean_ms": 0.1563899995138248,
+      "p50_ms": 0.14260000898502767,
+      "p95_ms": 0.1951000012923032,
+      "max_ms": 0.454699998954311
+    },
+    "websocket_heartbeat_round_trip": {
+      "samples": 8,
+      "mean_ms": 50.91746250036522,
+      "p50_ms": 60.945950011955574,
+      "p95_ms": 63.52569998125546,
+      "max_ms": 63.52569998125546
+    },
+    "session_trials": [
+      {
+        "start_post_ms": 58.14820001251064,
+        "start_to_ready_ms": 1937.8310999891255,
+        "stop_post_ms": 3.899300005286932,
+        "stop_to_completed_ms": 62.47770000481978,
+        "processed_frames": 1,
+        "mean_worker_packet_ms": 3583.799700019881,
+        "mean_backend_ingest_ms": 2.040599996689707,
+        "mean_queue_wait_ms": 0.16690001939423382,
+        "model_pipeline_latency_ms": 3580.313600017689,
+        "is_mock": false
+      },
+      {
+        "start_post_ms": 59.918199985986575,
+        "start_to_ready_ms": 285.1756000018213,
+        "stop_post_ms": 3.820099984295666,
+        "stop_to_completed_ms": 49.29419999825768,
+        "processed_frames": 1,
+        "mean_worker_packet_ms": 140.439199982211,
+        "mean_backend_ingest_ms": 2.049700007773936,
+        "mean_queue_wait_ms": 0.3908999788109213,
+        "model_pipeline_latency_ms": 139.08210000954568,
+        "is_mock": false
+      }
+    ],
+    "worker_queue_capacity": 8,
+    "worker_max_queue_depth": 1,
+    "worker_alive_after_trials": false,
+    "active_session_after_trials": null,
+    "websocket_clients_after_trials": 0,
+    "rss_before_server_mb": 69.87109375,
+    "rss_after_trials_mb": 711.203125,
+    "synthetic_adapters_created": null,
+    "synthetic_adapters_closed": null,
+    "server_stopped": true,
+    "database_scope": "TemporaryDirectory; không dùng database người dùng."
+  }
+}

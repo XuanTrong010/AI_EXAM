@@ -1,0 +1,13 @@
+{
+  "source": "official_pretrained_yolo26n",
+  "project_finetuned": false,
+  "onnx_status": "exported_and_smoke_checked",
+  "action_checkpoint_available": false,
+  "onnx_output_shapes": [
+    [
+      1,
+      84,
+      2100
+    ]
+  ]
+}
